@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+Report*.pdf
+Report*.docx
+*.zip
+AUDIT_REPORT.md
+AI_USAGE_NOTES.md
+ROADMAP_*.md
