@@ -1,0 +1,4 @@
+# Core solver uses Python standard library only (Python >= 3.10).
+# Optional packages for testing and experiment charts:
+pytest>=8.0.0
+matplotlib>=3.8.0
