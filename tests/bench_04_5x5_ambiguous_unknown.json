@@ -1,0 +1,13 @@
+{
+  "name": "bench_04_5x5_ambiguous_unknown",
+  "category": "mixed_unknown",
+  "source": "Synthetic ground-truth 5x5 board (4 mines)",
+  "description": "5x5 board containing provably SAFE, provably MINE, and genuinely UNKNOWN cells.",
+  "board": [
+    "000??",
+    "001??",
+    "001??",
+    "11???",
+    "?????"
+  ]
+}

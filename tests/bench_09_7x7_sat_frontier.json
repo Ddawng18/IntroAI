@@ -1,0 +1,15 @@
+{
+  "name": "bench_09_7x7_sat_frontier",
+  "category": "sat_frontier",
+  "source": "Synthetic ground-truth 7x7 board (8 mines)",
+  "description": "7x7 board with multi-clue frontier showing DPLL efficiency vs Backtracking.",
+  "board": [
+    "00001??",
+    "0001???",
+    "0001???",
+    "0112???",
+    "12?????",
+    "???????",
+    "???????"
+  ]
+}

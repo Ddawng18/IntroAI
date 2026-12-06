@@ -1,0 +1,12 @@
+{
+  "name": "bench_01_4x4_local_easy",
+  "category": "deterministic_local",
+  "source": "Synthetic ground-truth 4x4 board (3 mines)",
+  "description": "4x4 board where iterative local rules and SAT both deduce all frontier cells.",
+  "board": [
+    "001F",
+    "001?",
+    "111?",
+    "????"
+  ]
+}

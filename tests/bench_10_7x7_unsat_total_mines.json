@@ -1,0 +1,16 @@
+{
+  "name": "bench_10_7x7_unsat_total_mines",
+  "category": "unsat_global_T",
+  "source": "Perturbed 7x7 board (local clues need >=4 mines, total_mines=2)",
+  "description": "Locally satisfiable clues (local rules report SAT), but total_mines=2 makes global KB UNSAT.",
+  "board": [
+    "00001??",
+    "00001??",
+    "00002??",
+    "00001??",
+    "11212??",
+    "???????",
+    "???????"
+  ],
+  "total_mines": 2
+}

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P04 -- Minesweeper Logic Solver &amp; Replay GUI</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      padding: 14px 22px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    header .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 20px 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 18px;
+    }
+    @media (max-width: 980px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    label {
+      font-size: 12px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    select, input[type="number"], input[type="text"] {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 13px;
+    }
+    input[type="number"] { width: 68px; }
+    button {
+      background: #334155;
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+    button:hover { background: #475569; }
+    button:active { transform: translateY(1px); }
+    button.primary { background: var(--blue); border-color: #2563eb; }
+    button.primary:hover { background: #2563eb; }
+    button.purple { background: var(--purple); border-color: #9333ea; }
+    button.purple:hover { background: #9333ea; }
+    button.active-tool {
+      background: var(--blue);
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+    }
+    .palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .palette button {
+      min-width: 34px;
+      padding: 5px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .board-wrap {
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      padding: 10px 4px;
+    }
+    .board-grid {
+      display: grid;
+      gap: 4px;
+      background: var(--panel-2);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .cell {
+      width: 46px;
+      height: 46px;
+      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      border: 2px solid transparent;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+    }
+    .cell:hover { transform: scale(1.04); }
+    .cell .coord {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      font-size: 8px;
+      font-weight: 500;
+      opacity: 0.65;
+    }
+    .cell.open { background: #e2e8f0; color: #0f172a; }
+    .cell.open.n0 { color: #94a3b8; }
+    .cell.open.n1 { color: #1d4ed8; }
+    .cell.open.n2 { color: #15803d; }
+    .cell.open.n3 { color: #b91c1c; }
+    .cell.open.n4 { color: #4338ca; }
+    .cell.open.n5 { color: #9a3412; }
+    .cell.open.n6 { color: #0f766e; }
+    .cell.flag { background: #7f1d1d; color: #fecaca; border-color: #ef4444; }
+    .cell.unk { background: #334155; color: #cbd5e1; }
+    .cell.inferred-SAFE { background: #065f46; color: #d1fae5; border-color: #10b981; }
+    .cell.inferred-MINE { background: #991b1b; color: #fee2e2; border-color: #ef4444; }
+    .cell.inferred-UNKNOWN { background: #78350f; color: #fef3c7; border-color: #f59e0b; }
+    .cell.focus {
+      border-color: #60a5fa !important;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.55);
+      z-index: 2;
+    }
+    .cell.selected {
+      outline: 2px solid #f8fafc;
+      outline-offset: 1px;
+    }
+    .cell .tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-top: -1px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      justify-content: center;
+      margin-top: 6px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .replay-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .replay-bar input[type="range"] {
+      flex: 1;
+      min-width: 140px;
+      accent-color: var(--blue);
+    }
+    .step-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      min-height: 40px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge.SAT { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+    .badge.UNSAT { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
+    .badge.TIMEOUT, .badge.OUT_OF_MEMORY { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
+    .badge.INVALID { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid #64748b; }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .metric-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .metric-box .k { font-size: 11px; color: var(--muted); }
+    .metric-box .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tabs button.active { background: var(--blue); border-color: #2563eb; }
+    .trace-list {
+      max-height: 360px;
+      overflow-y: auto;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .trace-item {
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      margin-bottom: 3px;
+    }
+    .trace-item:hover { background: #1e293b; }
+    .trace-item.current {
+      background: rgba(59, 130, 246, 0.22);
+      border-left-color: var(--blue);
+    }
+    .trace-item .act {
+      font-weight: 700;
+      margin-right: 6px;
+      color: #93c5fd;
+    }
+    .trace-item.conflict .act { color: #f87171; }
+    .trace-item.sat .act { color: #34d399; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>P04 -- Minesweeper Logic Solver &amp; Interactive Replay GUI</h1>
+      <div class="subtitle">Propositional KB &bull; CNF (ExactlyK / Sequential Counter) &bull; Self-Implemented DPLL &bull; Safe Entailment</div>
+    </div>
+    <div id="statusBadges"></div>
+  </header>
+
+  <div class="container">
+    <!-- Left Column: Controls + Board + Replay -->
+    <div>
+      <div class="card">
+        <h2>1. Board &amp; Solver Controls</h2>
+        <div class="row">
+          <label>Preset:
+            <select id="presetSelect" style="max-width: 280px;"></select>
+          </label>
+          <label>H:<input type="number" id="rowsInput" min="1" max="12" value="4"></label>
+          <label>W:<input type="number" id="colsInput" min="1" max="12" value="4"></label>
+          <label>Total Mines (T):<input type="text" id="totalMinesInput" placeholder="None" style="width:68px;"></label>
+          <button id="resizeBtn">Apply Size</button>
+        </div>
+        <div id="presetDesc" class="desc"></div>
+
+        <div class="row" style="margin-top: 10px;">
+          <label>Click Mode:</label>
+          <div class="palette" id="palette">
+            <button data-tool="inspect" class="active-tool" title="Click a solved cell to inspect its SAT/UNSAT proof">🔍 Inspect</button>
+            <button data-tool="?">?</button>
+            <button data-tool="F">F</button>
+            <button data-tool="0">0</button>
+            <button data-tool="1">1</button>
+            <button data-tool="2">2</button>
+            <button data-tool="3">3</button>
+            <button data-tool="4">4</button>
+            <button data-tool="5">5</button>
+            <button data-tool="6">6</button>
+            <button data-tool="7">7</button>
+            <button data-tool="8">8</button>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top: 10px;">
+          <label>Algorithm:
+            <select id="algoSelect">
+              <option value="dpll">DPLL SAT Solver</option>
+              <option value="backtracking">Exhaustive Backtracking</option>
+              <option value="local">Local Rules</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="pureLiteralChk" checked> Pure Literal</label>
+          <label>Timeout (s):<input type="number" id="timeoutInput" min="0.5" max="30" step="0.5" value="5"></label>
+          <button id="solveBtn" class="primary">▶ Solve &amp; Replay</button>
+          <button id="compareBtn" class="purple">⚖ Compare All 3</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Interactive Minesweeper Board</h2>
+        <div class="board-wrap">
+          <div id="boardGrid" class="board-grid"></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:#e2e8f0"></i>Opened (0..8)</span>
+          <span><i class="dot" style="background:#ef4444"></i>Flag (F)</span>
+          <span><i class="dot" style="background:#334155"></i>Unexplored (?)</span>
+          <span><i class="dot" style="background:#10b981"></i>Proved SAFE</span>
+          <span><i class="dot" style="background:#991b1b; border:1px solid #ef4444"></i>Proved MINE</span>
+          <span><i class="dot" style="background:#f59e0b"></i>UNKNOWN</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Step-by-Step Replay Controls</h2>
+        <div class="replay-bar">
+          <button id="btnReset">⏮</button>
+          <button id="btnPrev">◀</button>
+          <button id="btnPlay" class="primary">▶ Play</button>
+          <button id="btnNext">▶</button>
+          <button id="btnEnd">⏭</button>
+          <input type="range" id="stepSlider" min="0" max="0" value="0" />
+          <span id="stepCounter" style="font-size:12px; min-width:74px; text-align:right;">Step 0 / 0</span>
+          <select id="speedSelect" title="Replay speed">
+            <option value="900">0.5x</option>
+            <option value="450" selected>1x</option>
+            <option value="200">2x</option>
+            <option value="80">4x</option>
+          </select>
+        </div>
+        <div id="stepBanner" class="step-banner">
+          Load a preset or edit the board, then click <b>Solve &amp; Replay</b> to step through the logical deductions.
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Metrics + Trace / Proof Inspector / Compare -->
+    <div>
+      <div class="card">
+        <h2>Metrics &amp; Validation</h2>
+        <div id="errorBox" style="color:#f87171; font-size:13px; margin-bottom:6px; display:none;"></div>
+        <div class="metrics-grid">
+          <div class="metric-box"><div class="k">Variables</div><div class="v" id="mVars">-</div></div>
+          <div class="metric-box"><div class="k">Clauses</div><div class="v" id="mClauses">-</div></div>
+          <div class="metric-box"><div class="k">SAT Calls</div><div class="v" id="mSatCalls">-</div></div>
+          <div class="metric-box"><div class="k">Propagations</div><div class="v" id="mProp">-</div></div>
+          <div class="metric-box"><div class="k">Branches</div><div class="v" id="mBranches">-</div></div>
+          <div class="metric-box"><div class="k">Time (ms)</div><div class="v" id="mTime">-</div></div>
+          <div class="metric-box"><div class="k">Peak RAM (KB)</div><div class="v" id="mRam">-</div></div>
+          <div class="metric-box"><div class="k">SAFE / MINE / UNK</div><div class="v" id="mSummary">-</div></div>
+        </div>
+        <div id="valBox" class="desc" style="margin-top:8px;">Validator: -</div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button id="tabTrace" class="active">Replay Trace</button>
+          <button id="tabProof">Cell Proof Inspector</button>
+          <button id="tabCompare">Compare All 3</button>
+        </div>
+
+        <div id="paneTrace">
+          <div id="traceList" class="trace-list">No trace yet. Click Solve &amp; Replay.</div>
+        </div>
+
+        <div id="paneProof" style="display:none;">
+          <div id="proofHeader" class="desc" style="margin-bottom:8px;">
+            Switch to <b>🔍 Inspect</b> mode and click any inferred cell on the board to view its SAT/UNSAT evidence &amp; DPLL proof-by-contradiction trace.
+          </div>
+          <div id="proofList" class="trace-list">No cell selected.</div>
+        </div>
+
+        <div id="paneCompare" style="display:none;">
+          <div id="compareContent" class="desc">Click <b>⚖ Compare All 3</b> to run DPLL, Backtracking, and Local Rules side-by-side on the current board.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let presets = [];
+    let board = ["0000", "0000", "121?", "????"];
+    let totalMines = null;
+    let activeTool = "inspect";
+    let lastResult = null;
+    let replaySteps = []; // [{label, action, focusCell, revealed: { "(r,c)": conclusion }}]
+    let currentStep = 0;
+    let playTimer = null;
+    let selectedCell = null;
+
+    const els = {
+      presetSelect: document.getElementById("presetSelect"),
+      presetDesc: document.getElementById("presetDesc"),
+      rowsInput: document.getElementById("rowsInput"),
+      colsInput: document.getElementById("colsInput"),
+      totalMinesInput: document.getElementById("totalMinesInput"),
+      boardGrid: document.getElementById("boardGrid"),
+      algoSelect: document.getElementById("algoSelect"),
+      pureLiteralChk: document.getElementById("pureLiteralChk"),
+      timeoutInput: document.getElementById("timeoutInput"),
+      stepSlider: document.getElementById("stepSlider"),
+      stepCounter: document.getElementById("stepCounter"),
+      stepBanner: document.getElementById("stepBanner"),
+      btnPlay: document.getElementById("btnPlay"),
+      speedSelect: document.getElementById("speedSelect"),
+      traceList: document.getElementById("traceList"),
+      proofHeader: document.getElementById("proofHeader"),
+      proofList: document.getElementById("proofList"),
+      compareContent: document.getElementById("compareContent"),
+      statusBadges: document.getElementById("statusBadges"),
+      errorBox: document.getElementById("errorBox"),
+      valBox: document.getElementById("valBox"),
+    };
+
+    function parseTotalMinesInput() {
+      const v = els.totalMinesInput.value.trim();
+      if (!v) return null;
+      const n = Number(v);
+      return Number.isInteger(n) ? n : v;
+    }
+
+    function stopPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        els.btnPlay.textContent = "▶ Play";
+      }
+    }
+
+    function setTab(name) {
+      ["Trace", "Proof", "Compare"].forEach(t => {
+        document.getElementById("tab" + t).classList.toggle("active", t === name);
+        document.getElementById("pane" + t).style.display = t === name ? "block" : "none";
+      });
+    }
+    document.getElementById("tabTrace").onclick = () => setTab("Trace");
+    document.getElementById("tabProof").onclick = () => setTab("Proof");
+    document.getElementById("tabCompare").onclick = () => setTab("Compare");
+
+    document.querySelectorAll("#palette button").forEach(btn => {
+      btn.onclick = () => {
+        activeTool = btn.dataset.tool;
+        document.querySelectorAll("#palette button").forEach(b => b.classList.remove("active-tool"));
+        btn.classList.add("active-tool");
+      };
+    });
+
+    function renderBoard() {
+      const H = board.length;
+      const W = board[0].length;
+      els.rowsInput.value = H;
+      els.colsInput.value = W;
+      els.boardGrid.style.gridTemplateColumns = `repeat(${W}, 46px)`;
+      els.boardGrid.innerHTML = "";
+
+      const stepObj = replaySteps[currentStep] || { revealed: {}, focusCell: null };
+      const revealed = stepObj.revealed || {};
+      const focusCell = stepObj.focusCell;
+
+      for (let r = 0; r < H; r++) {
+        for (let c = 0; c < W; c++) {
+          const ch = board[r][c];
+          const key = `(${r},${c})`;
+          const div = document.createElement("div");
+          div.className = "cell";
+
+          if (ch === "F") {
+            div.classList.add("flag");
+            div.innerHTML = `<span class="coord">${r},${c}</span>🚩`;
+          } else if (ch !== "?") {
+            div.classList.add("open", "n" + ch);
+            div.innerHTML = `<span class="coord">${r},${c}</span>${ch}`;
+          } else if (revealed[key]) {
+            const conc = revealed[key];
+            div.classList.add("inferred-" + conc);
+            const icon = conc === "SAFE" ? "✓" : conc === "MINE" ? "💣" : "?";
+            div.innerHTML = `<span class="coord">${r},${c}</span>${icon}<span class="tag">${conc === "UNKNOWN" ? "UNK" : conc}</span>`;
+          } else {
+            div.classList.add("unk");
+            div.innerHTML = `<span class="coord">${r},${c}</span>?`;
+          }
+
+          if (focusCell === key) div.classList.add("focus");
+          if (selectedCell === key) div.classList.add("selected");
+
+          div.onclick = () => onCellClick(r, c);
+          els.boardGrid.appendChild(div);
+        }
+      }
+    }
+
+    async function onCellClick(r, c) {
+      const key = `(${r},${c})`;
+      if (activeTool === "inspect") {
+        selectedCell = key;
+        if (!lastResult) {
+          await solveCurrent();
+        }
+        renderBoard();
+        showCellProof(key);
+        setTab("Proof");
+        return;
+      }
+      stopPlay();
+      const rowChars = board[r].split("");
+      rowChars[c] = activeTool;
+      board[r] = rowChars.join("");
+      lastResult = null;
+      replaySteps = [];
+      currentStep = 0;
+      updateReplayUI();
+      renderBoard();
+    }
+
+    function showCellProof(key) {
+      const m = key.match(/\((\d+),(\d+)\)/);
+      const r = m ? Number(m[1]) : 0;
+      const c = m ? Number(m[2]) : 0;
+      const ch = board[r] && board[r][c] ? board[r][c] : "?";
+
+      if (ch !== "?") {
+        const desc = ch === "F"
+          ? `Flagged cell <b>${key}</b>: encoded as unit clause <code>M_${r}_${c}</code> (confirmed mine).`
+          : `Opened clue cell <b>${key} = ${ch}</b>: encoded as unit clause <code>¬M_${r}_${c}</code> + constraint <code>ExactlyK(neighbors, ${ch})</code>.`;
+        els.proofHeader.innerHTML = desc;
+        els.proofList.innerHTML = `<div class="trace-item"><span class="act">[observation]</span> Click any green (SAFE), red (MINE), or yellow (UNK) cell to inspect its SAT/UNSAT queries &amp; proof-by-contradiction trace.</div>`;
+        return;
+      }
+
+      if (!lastResult || !lastResult.inferences || !lastResult.inferences[key]) {
+        els.proofHeader.innerHTML = `Cell <b>${key}</b> has no inference data (status: <b>${lastResult ? lastResult.status : "not solved"}</b>).`;
+        els.proofList.innerHTML = "No proof data (e.g., KB is UNSAT or TIMEOUT).";
+        return;
+      }
+      const inf = lastResult.inferences[key];
+      const ev = inf.evidence || {};
+      els.proofHeader.innerHTML = `
+        Cell <b>${key}</b> &rarr; <span class="badge ${inf.conclusion === 'SAFE' ? 'SAT' : inf.conclusion === 'MINE' ? 'UNSAT' : 'TIMEOUT'}">${inf.conclusion}</span><br/>
+        <b>Query Mine (KB &and; M):</b> ${ev.query_mine || '-'} &nbsp;|&nbsp;
+        <b>Query Safe (KB &and; &not;M):</b> ${ev.query_safe || '-'}<br/>
+        <b>Reason:</b> ${ev.reason || '-'}
+      `;
+      const pTrace = ev.trace || [];
+      if (!pTrace.length) {
+        els.proofList.innerHTML = "No DPLL proof-by-contradiction trace for this cell (either UNKNOWN or non-DPLL solver).";
+        return;
+      }
+      els.proofList.innerHTML = pTrace.map(item => {
+        const cls = item.action === "conflict" || item.action === "unsat" ? "conflict" : item.action === "sat" ? "sat" : "";
+        return `<div class="trace-item ${cls}"><span class="act">[${item.action}]</span> (d=${item.depth ?? 0}) ${item.detail}</div>`;
+      }).join("");
+    }
+
+    function buildReplaySteps(result) {
+      const steps = [];
+      const revealed = {};
+      steps.push({
+        action: "start",
+        detail: `Initial board (${result.board_size ? result.board_size.join("x") : "-"}) ready for ${result.algorithm.toUpperCase()}.`,
+        focusCell: null,
+        revealed: { ...revealed },
+      });
+
+      const trace = result.trace || [];
+      const cellRegex = /\((\d+),(\d+)\)/;
+
+      for (const ev of trace) {
+        let focus = null;
+        const m = (ev.detail || "").match(cellRegex);
+        if (m) {
+          focus = `(${m[1]},${m[2]})`;
+          if (result.inferences && result.inferences[focus]) {
+            revealed[focus] = result.inferences[focus].conclusion;
+          }
+        }
+        steps.push({
+          action: ev.action,
+          detail: ev.detail,
+          focusCell: focus,
+          revealed: { ...revealed },
+        });
+      }
+
+      // Ensure final step shows all inferred cells (e.g., for backtracking)
+      if (result.inferences) {
+        for (const [k, v] of Object.entries(result.inferences)) {
+          revealed[k] = v.conclusion;
+        }
+      }
+      steps.push({
+        action: "done",
+        detail: `Finished with status ${result.status}. SAFE=${result.summary.safe_count}, MINE=${result.summary.mine_count}, UNKNOWN=${result.summary.unknown_count}.`,
+        focusCell: null,
+        revealed: { ...revealed },
+      });
+      return steps;
+    }
+
+    function updateReplayUI() {
+      const maxStep = Math.max(0, replaySteps.length - 1);
+      els.stepSlider.max = maxStep;
+      els.stepSlider.value = currentStep;
+      els.stepCounter.textContent = `Step ${currentStep} / ${maxStep}`;
+      const cur = replaySteps[currentStep];
+      els.stepBanner.innerHTML = cur
+        ? `<b>[${cur.action}]</b> ${cur.detail}`
+        : "Click <b>Solve &amp; Replay</b> to run the solver.";
+
+      if (!replaySteps.length) {
+        els.traceList.innerHTML = "No trace yet.";
+        return;
+      }
+      els.traceList.innerHTML = replaySteps.map((s, idx) => {
+        const curCls = idx === currentStep ? "current" : "";
+        return `<div class="trace-item ${curCls}" data-step="${idx}"><span class="act">#${idx} [${s.action}]</span>${s.detail}</div>`;
+      }).join("");
+      els.traceList.querySelectorAll(".trace-item").forEach(item => {
+        item.onclick = () => {
+          stopPlay();
+          currentStep = Number(item.dataset.step);
+          if (replaySteps[currentStep].focusCell) {
+            selectedCell = replaySteps[currentStep].focusCell;
+            showCellProof(selectedCell);
+          }
+          updateReplayUI();
+          renderBoard();
+        };
+      });
+    }
+
+    function updateMetrics(result) {
+      els.statusBadges.innerHTML = `<span class="badge ${result.status}">${result.algorithm.toUpperCase()}: ${result.status}</span>`;
+      if (result.error) {
+        els.errorBox.style.display = "block";
+        els.errorBox.textContent = result.error;
+      } else {
+        els.errorBox.style.display = "none";
+      }
+      const m = result.metrics || {};
+      const s = result.summary || {};
+      document.getElementById("mVars").textContent = m.num_variables ?? "-";
+      document.getElementById("mClauses").textContent = m.num_clauses ?? "-";
+      document.getElementById("mSatCalls").textContent = m.sat_calls ?? "-";
+      document.getElementById("mProp").textContent = m.propagations ?? "-";
+      document.getElementById("mBranches").textContent = m.branches ?? "-";
+      document.getElementById("mTime").textContent = m.time_ms != null ? m.time_ms.toFixed(2) : "-";
+      document.getElementById("mRam").textContent = m.peak_ram_kb != null ? m.peak_ram_kb.toFixed(1) : "-";
+      document.getElementById("mSummary").textContent = `${s.safe_count ?? 0} / ${s.mine_count ?? 0} / ${s.unknown_count ?? 0}`;
+      const v = result.validation || {};
+      els.valBox.textContent = `Validator: ${v.valid === true ? "PASS" : v.valid === false ? "FAIL" : "-"} (${v.details || ""})`;
+    }
+
+    async function solveCurrent() {
+      stopPlay();
+      els.stepBanner.textContent = "Running solver...";
+      const res = await fetch("/api/solve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          board,
+          total_mines: parseTotalMinesInput(),
+          algo: els.algoSelect.value,
+          timeout: Number(els.timeoutInput.value) || 5.0,
+          use_pure_literal: els.pureLiteralChk.checked,
+        }),
+      });
+      lastResult = await res.json();
+      updateMetrics(lastResult);
+      replaySteps = buildReplaySteps(lastResult);
+      currentStep = replaySteps.length - 1;
+      updateReplayUI();
+      renderBoard();
+      setTab("Trace");
+    }
+
+    async function compareAll() {
+      stopPlay();
+      els.compareContent.textContent = "Running DPLL, Backtracking, and Local Rules...";
+      setTab("Compare");
+      const res = await fetch("/api/solve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          board,
+          total_mines: parseTotalMinesInput(),
+          algo: "all",
+          timeout: Number(els.timeoutInput.value) || 5.0,
+          use_pure_literal: els.pureLiteralChk.checked,
+        }),
+      });
+      const data = await res.json();
+      if (!data.results) {
+        els.compareContent.textContent = data.error || "Comparison failed.";
+        return;
+      }
+      lastResult = data.results[els.algoSelect.value] || data.results.dpll;
+      updateMetrics(lastResult);
+      replaySteps = buildReplaySteps(lastResult);
+      currentStep = replaySteps.length - 1;
+      updateReplayUI();
+      renderBoard();
+      const rows = ["dpll", "backtracking", "local"].map(k => {
+        const r = data.results[k];
+        return `<tr>
+          <td><b>${k}</b></td>
+          <td><span class="badge ${r.status}">${r.status}</span></td>
+          <td>${r.summary.safe_count}</td>
+          <td>${r.summary.mine_count}</td>
+          <td>${r.summary.unknown_count}</td>
+          <td>${r.metrics.sat_calls}</td>
+          <td>${r.metrics.branches}</td>
+          <td>${r.metrics.time_ms.toFixed(2)}</td>
+          <td>${r.metrics.peak_ram_kb.toFixed(1)}</td>
+        </tr>`;
+      }).join("");
+      els.compareContent.innerHTML = `
+        <table>
+          <thead><tr><th>Algo</th><th>Status</th><th>SAFE</th><th>MINE</th><th>UNK</th><th>SAT</th><th>Branch</th><th>ms</th><th>KB</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    document.getElementById("solveBtn").onclick = solveCurrent;
+    document.getElementById("compareBtn").onclick = compareAll;
+
+    document.getElementById("resizeBtn").onclick = () => {
+      stopPlay();
+      const H = Math.max(1, Math.min(12, Number(els.rowsInput.value) || 4));
+      const W = Math.max(1, Math.min(12, Number(els.colsInput.value) || 4));
+      const next = [];
+      for (let r = 0; r < H; r++) {
+        let row = "";
+        for (let c = 0; c < W; c++) {
+          row += (board[r] && board[r][c]) ? board[r][c] : "?";
+        }
+        next.push(row);
+      }
+      board = next;
+      lastResult = null;
+      replaySteps = [];
+      currentStep = 0;
+      updateReplayUI();
+      renderBoard();
+    };
+
+    document.getElementById("btnReset").onclick = () => { stopPlay(); currentStep = 0; updateReplayUI(); renderBoard(); };
+    document.getElementById("btnEnd").onclick = () => { stopPlay(); currentStep = Math.max(0, replaySteps.length - 1); updateReplayUI(); renderBoard(); };
+    document.getElementById("btnPrev").onclick = () => { stopPlay(); currentStep = Math.max(0, currentStep - 1); updateReplayUI(); renderBoard(); };
+    document.getElementById("btnNext").onclick = () => { stopPlay(); currentStep = Math.min(Math.max(0, replaySteps.length - 1), currentStep + 1); updateReplayUI(); renderBoard(); };
+    els.stepSlider.oninput = () => { stopPlay(); currentStep = Number(els.stepSlider.value); updateReplayUI(); renderBoard(); };
+    els.btnPlay.onclick = () => {
+      if (!replaySteps.length) return;
+      if (playTimer) { stopPlay(); return; }
+      if (currentStep >= replaySteps.length - 1) currentStep = 0;
+      els.btnPlay.textContent = "⏸ Pause";
+      playTimer = setInterval(() => {
+        if (currentStep >= replaySteps.length - 1) {
+          stopPlay();
+          return;
+        }
+        currentStep += 1;
+        updateReplayUI();
+        renderBoard();
+      }, Number(els.speedSelect.value));
+    };
+
+    els.presetSelect.onchange = () => {
+      stopPlay();
+      const p = presets[els.presetSelect.selectedIndex];
+      if (!p) return;
+      board = p.board.slice();
+      totalMines = p.total_mines;
+      els.totalMinesInput.value = totalMines == null ? "" : String(totalMines);
+      els.presetDesc.textContent = p.description || "";
+      lastResult = null;
+      replaySteps = [];
+      currentStep = 0;
+      selectedCell = null;
+      updateReplayUI();
+      renderBoard();
+    };
+
+    async function init() {
+      const res = await fetch("/api/tests");
+      const data = await res.json();
+      presets = data.boards || [];
+      els.presetSelect.innerHTML = presets.map(p => `<option value="${p.filename}">${p.name} (${p.board.length}x${p.board[0].length}${p.total_mines != null ? ', T=' + p.total_mines : ''})</option>`).join("");
+      const defaultIdx = presets.findIndex(p => p.filename.includes("bench_02_4x4_sat_only_121"));
+      if (defaultIdx >= 0) {
+        els.presetSelect.selectedIndex = defaultIdx;
+        els.presetSelect.onchange();
+      } else if (presets.length) {
+        els.presetSelect.onchange();
+      } else {
+        renderBoard();
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

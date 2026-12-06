@@ -1,0 +1,19 @@
+{
+  "name": "bench_14_10x10_with_T_flags",
+  "category": "scale_10x10_with_T",
+  "source": "Synthetic ground-truth 10x10 board (12 mines, 2 flagged, total_mines=12)",
+  "description": "10x10 board with total_mines=12 and flags F; stresses Sequential Counter and shows Backtracking timeout.",
+  "board": [
+    "000000????",
+    "000000?F??",
+    "000000????",
+    "000000????",
+    "000000????",
+    "000001????",
+    "011212F???",
+    "12????????",
+    "??????????",
+    "??????????"
+  ],
+  "total_mines": 12
+}

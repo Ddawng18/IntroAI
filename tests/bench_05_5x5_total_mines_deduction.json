@@ -1,0 +1,14 @@
+{
+  "name": "bench_05_5x5_total_mines_deduction",
+  "category": "global_total_mines",
+  "source": "Synthetic ground-truth 5x5 board with total_mines=2",
+  "description": "Local clue (1,1)=2 accounts for all 2 mines on the board; global T proves all non-adjacent cells SAFE.",
+  "board": [
+    "01???",
+    "12???",
+    "?????",
+    "?????",
+    "?????"
+  ],
+  "total_mines": 2
+}

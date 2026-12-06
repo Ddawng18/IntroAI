@@ -1,0 +1,10 @@
+{
+  "name": "invalid_board",
+  "category": "invalid_input",
+  "description": "Malformed board with invalid character 'X' and ragged row lengths.",
+  "board": [
+    "01X",
+    "??"
+  ],
+  "total_mines": -1
+}

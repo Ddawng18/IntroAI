@@ -1,0 +1,15 @@
+{
+  "name": "bench_08_6x6_with_total_mines",
+  "category": "global_total_mines",
+  "source": "Synthetic ground-truth 6x6 board (5 mines, total_mines=5)",
+  "description": "6x6 board with total_mines=5 encoded via Sequential Counter.",
+  "board": [
+    "0001??",
+    "0002??",
+    "0001??",
+    "1122??",
+    "??????",
+    "??????"
+  ],
+  "total_mines": 5
+}

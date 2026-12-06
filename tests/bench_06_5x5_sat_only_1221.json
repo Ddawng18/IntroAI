@@ -1,0 +1,13 @@
+{
+  "name": "bench_06_5x5_sat_only_1221",
+  "category": "sat_only_pattern",
+  "source": "Classic Minesweeper 1-2-2-1 pattern embedded in 5x5 board",
+  "description": "1-2-2-1 frontier where local rules infer nothing, while DPLL deduces mines at (3,1) and (3,2) and safe at (3,0), (3,3).",
+  "board": [
+    "00000",
+    "00000",
+    "12210",
+    "?????",
+    "?????"
+  ]
+}
