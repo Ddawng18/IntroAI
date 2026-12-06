@@ -1,0 +1,81 @@
+{
+  "algorithm": "backtracking",
+  "status": "SAT",
+  "error": null,
+  "board_size": [
+    4,
+    4
+  ],
+  "total_mines": null,
+  "inferences": {
+    "(2,3)": {
+      "row": 2,
+      "col": 3,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Cell (2,3) is SAFE in all 1 valid model(s)."
+      }
+    },
+    "(3,0)": {
+      "row": 3,
+      "col": 0,
+      "conclusion": "MINE",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "UNSAT",
+        "reason": "Cell (3,0) is MINE in all 1 valid model(s)."
+      }
+    },
+    "(3,1)": {
+      "row": 3,
+      "col": 1,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Cell (3,1) is SAFE in all 1 valid model(s)."
+      }
+    },
+    "(3,2)": {
+      "row": 3,
+      "col": 2,
+      "conclusion": "MINE",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "UNSAT",
+        "reason": "Cell (3,2) is MINE in all 1 valid model(s)."
+      }
+    },
+    "(3,3)": {
+      "row": 3,
+      "col": 3,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Cell (3,3) is SAFE in all 1 valid model(s)."
+      }
+    }
+  },
+  "summary": {
+    "safe_count": 3,
+    "mine_count": 2,
+    "unknown_count": 0
+  },
+  "metrics": {
+    "num_variables": 5,
+    "num_clauses": 11,
+    "sat_calls": 0,
+    "propagations": 0,
+    "branches": 7,
+    "time_ms": 0.524,
+    "peak_ram_kb": 7.279
+  },
+  "validation": {
+    "checked": true,
+    "valid": true,
+    "details": "Validated 1 witness assignment(s) against all clues."
+  }
+}

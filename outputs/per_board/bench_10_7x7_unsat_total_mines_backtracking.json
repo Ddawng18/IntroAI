@@ -1,0 +1,30 @@
+{
+  "algorithm": "backtracking",
+  "status": "UNSAT",
+  "error": "No valid mine assignment satisfies all clues.",
+  "board_size": [
+    7,
+    7
+  ],
+  "total_mines": 2,
+  "inferences": {},
+  "summary": {
+    "safe_count": 0,
+    "mine_count": 0,
+    "unknown_count": 0
+  },
+  "metrics": {
+    "num_variables": 24,
+    "num_clauses": 25,
+    "sat_calls": 0,
+    "propagations": 0,
+    "branches": 29,
+    "time_ms": 0.706,
+    "peak_ram_kb": 11.623
+  },
+  "validation": {
+    "checked": true,
+    "valid": true,
+    "details": "No SAT witness models to validate (e.g., UNSAT/local-only run)."
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "algorithm": "dpll",
+  "status": "SAT",
+  "error": null,
+  "board_size": [
+    5,
+    5
+  ],
+  "total_mines": null,
+  "inferences": {
+    "(3,0)": {
+      "row": 3,
+      "col": 0,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "KB ∧ M_3_0 is UNSAT (proved safe by contradiction)."
+      }
+    },
+    "(3,1)": {
+      "row": 3,
+      "col": 1,
+      "conclusion": "MINE",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "UNSAT",
+        "reason": "KB ∧ ¬M_3_1 is UNSAT (proved mine by contradiction)."
+      }
+    },
+    "(3,2)": {
+      "row": 3,
+      "col": 2,
+      "conclusion": "MINE",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "UNSAT",
+        "reason": "KB ∧ ¬M_3_2 is UNSAT (proved mine by contradiction)."
+      }
+    },
+    "(3,3)": {
+      "row": 3,
+      "col": 3,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "KB ∧ M_3_3 is UNSAT (proved safe by contradiction)."
+      }
+    },
+    "(3,4)": {
+      "row": 3,
+      "col": 4,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "KB ∧ M_3_4 is UNSAT (proved safe by contradiction)."
+      }
+    },
+    "(4,0)": {
+      "row": 4,
+      "col": 0,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Both KB ∧ M_4_0 and KB ∧ ¬M_4_0 are SAT."
+      }
+    },
+    "(4,1)": {
+      "row": 4,
+      "col": 1,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Both KB ∧ M_4_1 and KB ∧ ¬M_4_1 are SAT."
+      }
+    },
+    "(4,2)": {
+      "row": 4,
+      "col": 2,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Both KB ∧ M_4_2 and KB ∧ ¬M_4_2 are SAT."
+      }
+    },
+    "(4,3)": {
+      "row": 4,
+      "col": 3,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Both KB ∧ M_4_3 and KB ∧ ¬M_4_3 are SAT."
+      }
+    },
+    "(4,4)": {
+      "row": 4,
+      "col": 4,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Both KB ∧ M_4_4 and KB ∧ ¬M_4_4 are SAT."
+      }
+    }
+  },
+  "summary": {
+    "safe_count": 3,
+    "mine_count": 2,
+    "unknown_count": 5
+  },
+  "metrics": {
+    "num_variables": 25,
+    "num_clauses": 29,
+    "sat_calls": 21,
+    "propagations": 384,
+    "branches": 0,
+    "time_ms": 4.459,
+    "peak_ram_kb": 46.742
+  },
+  "validation": {
+    "checked": true,
+    "valid": true,
+    "details": "Validated 16 witness assignment(s) against all clues."
+  }
+}

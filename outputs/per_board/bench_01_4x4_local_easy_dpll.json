@@ -1,0 +1,91 @@
+{
+  "algorithm": "dpll",
+  "status": "SAT",
+  "error": null,
+  "board_size": [
+    4,
+    4
+  ],
+  "total_mines": null,
+  "inferences": {
+    "(1,3)": {
+      "row": 1,
+      "col": 3,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "KB ∧ M_1_3 is UNSAT (proved safe by contradiction)."
+      }
+    },
+    "(2,3)": {
+      "row": 2,
+      "col": 3,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "KB ∧ M_2_3 is UNSAT (proved safe by contradiction)."
+      }
+    },
+    "(3,0)": {
+      "row": 3,
+      "col": 0,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Both KB ∧ M_3_0 and KB ∧ ¬M_3_0 are SAT."
+      }
+    },
+    "(3,1)": {
+      "row": 3,
+      "col": 1,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Both KB ∧ M_3_1 and KB ∧ ¬M_3_1 are SAT."
+      }
+    },
+    "(3,2)": {
+      "row": 3,
+      "col": 2,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "KB ∧ M_3_2 is UNSAT (proved safe by contradiction)."
+      }
+    },
+    "(3,3)": {
+      "row": 3,
+      "col": 3,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Both KB ∧ M_3_3 and KB ∧ ¬M_3_3 are SAT."
+      }
+    }
+  },
+  "summary": {
+    "safe_count": 3,
+    "mine_count": 0,
+    "unknown_count": 3
+  },
+  "metrics": {
+    "num_variables": 16,
+    "num_clauses": 27,
+    "sat_calls": 13,
+    "propagations": 171,
+    "branches": 5,
+    "time_ms": 2.769,
+    "peak_ram_kb": 30.494
+  },
+  "validation": {
+    "checked": true,
+    "valid": true,
+    "details": "Validated 10 witness assignment(s) against all clues."
+  }
+}

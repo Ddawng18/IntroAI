@@ -1,0 +1,441 @@
+{
+  "algorithm": "backtracking",
+  "status": "SAT",
+  "error": null,
+  "board_size": [
+    8,
+    8
+  ],
+  "total_mines": null,
+  "inferences": {
+    "(0,5)": {
+      "row": 0,
+      "col": 5,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Cell (0,5) takes both True and False across valid models."
+      }
+    },
+    "(1,5)": {
+      "row": 1,
+      "col": 5,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Cell (1,5) takes both True and False across valid models."
+      }
+    },
+    "(2,5)": {
+      "row": 2,
+      "col": 5,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Cell (2,5) is SAFE in all 2 valid model(s)."
+      }
+    },
+    "(3,4)": {
+      "row": 3,
+      "col": 4,
+      "conclusion": "MINE",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "UNSAT",
+        "reason": "Cell (3,4) is MINE in all 2 valid model(s)."
+      }
+    },
+    "(3,5)": {
+      "row": 3,
+      "col": 5,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Cell (3,5) takes both True and False across valid models."
+      }
+    },
+    "(4,4)": {
+      "row": 4,
+      "col": 4,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Cell (4,4) is SAFE in all 2 valid model(s)."
+      }
+    },
+    "(5,0)": {
+      "row": 5,
+      "col": 0,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Cell (5,0) is SAFE in all 2 valid model(s)."
+      }
+    },
+    "(5,1)": {
+      "row": 5,
+      "col": 1,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Cell (5,1) is SAFE in all 2 valid model(s)."
+      }
+    },
+    "(5,2)": {
+      "row": 5,
+      "col": 2,
+      "conclusion": "MINE",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "UNSAT",
+        "reason": "Cell (5,2) is MINE in all 2 valid model(s)."
+      }
+    },
+    "(5,3)": {
+      "row": 5,
+      "col": 3,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Cell (5,3) is SAFE in all 2 valid model(s)."
+      }
+    },
+    "(5,4)": {
+      "row": 5,
+      "col": 4,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Cell (5,4) is SAFE in all 2 valid model(s)."
+      }
+    },
+    "(0,6)": {
+      "row": 0,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(0,7)": {
+      "row": 0,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(1,6)": {
+      "row": 1,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(1,7)": {
+      "row": 1,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(2,6)": {
+      "row": 2,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(2,7)": {
+      "row": 2,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(3,6)": {
+      "row": 3,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(3,7)": {
+      "row": 3,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(4,5)": {
+      "row": 4,
+      "col": 5,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(4,6)": {
+      "row": 4,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(4,7)": {
+      "row": 4,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(5,5)": {
+      "row": 5,
+      "col": 5,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(5,6)": {
+      "row": 5,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(5,7)": {
+      "row": 5,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(6,0)": {
+      "row": 6,
+      "col": 0,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(6,1)": {
+      "row": 6,
+      "col": 1,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(6,2)": {
+      "row": 6,
+      "col": 2,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(6,3)": {
+      "row": 6,
+      "col": 3,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(6,4)": {
+      "row": 6,
+      "col": 4,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(6,5)": {
+      "row": 6,
+      "col": 5,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(6,6)": {
+      "row": 6,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(6,7)": {
+      "row": 6,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(7,0)": {
+      "row": 7,
+      "col": 0,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(7,1)": {
+      "row": 7,
+      "col": 1,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(7,2)": {
+      "row": 7,
+      "col": 2,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(7,3)": {
+      "row": 7,
+      "col": 3,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(7,4)": {
+      "row": 7,
+      "col": 4,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(7,5)": {
+      "row": 7,
+      "col": 5,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(7,6)": {
+      "row": 7,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    },
+    "(7,7)": {
+      "row": 7,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "SAT",
+        "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
+      }
+    }
+  },
+  "summary": {
+    "safe_count": 6,
+    "mine_count": 2,
+    "unknown_count": 33
+  },
+  "metrics": {
+    "num_variables": 11,
+    "num_clauses": 23,
+    "sat_calls": 0,
+    "propagations": 0,
+    "branches": 21,
+    "time_ms": 2.111,
+    "peak_ram_kb": 28.117
+  },
+  "validation": {
+    "checked": true,
+    "valid": true,
+    "details": "Validated 2 witness assignment(s) against all clues."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "algorithm": "local",
+  "status": "UNSAT",
+  "error": "Local contradiction at (1,1)=2: needs 1 mines in 0 remaining unknown neighbor(s).",
+  "board_size": [
+    4,
+    4
+  ],
+  "total_mines": null,
+  "inferences": {},
+  "summary": {
+    "safe_count": 0,
+    "mine_count": 0,
+    "unknown_count": 0
+  },
+  "metrics": {
+    "num_variables": 8,
+    "num_clauses": 8,
+    "sat_calls": 0,
+    "propagations": 4,
+    "branches": 0,
+    "time_ms": 0.127,
+    "peak_ram_kb": 1.643
+  },
+  "validation": {
+    "checked": true,
+    "valid": true,
+    "details": "No SAT witness models to validate (e.g., UNSAT/local-only run)."
+  }
+}

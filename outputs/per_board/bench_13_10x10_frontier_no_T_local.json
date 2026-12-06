@@ -1,0 +1,691 @@
+{
+  "algorithm": "local",
+  "status": "SAT",
+  "error": null,
+  "board_size": [
+    10,
+    10
+  ],
+  "total_mines": null,
+  "inferences": {
+    "(0,6)": {
+      "row": 0,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(0,7)": {
+      "row": 0,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(0,8)": {
+      "row": 0,
+      "col": 8,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(0,9)": {
+      "row": 0,
+      "col": 9,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(1,6)": {
+      "row": 1,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(1,7)": {
+      "row": 1,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(1,8)": {
+      "row": 1,
+      "col": 8,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(1,9)": {
+      "row": 1,
+      "col": 9,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(2,6)": {
+      "row": 2,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(2,7)": {
+      "row": 2,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(2,8)": {
+      "row": 2,
+      "col": 8,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(2,9)": {
+      "row": 2,
+      "col": 9,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(3,5)": {
+      "row": 3,
+      "col": 5,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Local rule from (2,4)=0: 0 mines remaining."
+      }
+    },
+    "(3,6)": {
+      "row": 3,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(3,7)": {
+      "row": 3,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(3,8)": {
+      "row": 3,
+      "col": 8,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(3,9)": {
+      "row": 3,
+      "col": 9,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(4,5)": {
+      "row": 4,
+      "col": 5,
+      "conclusion": "MINE",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "UNSAT",
+        "reason": "Local rule from (3,4)=1: 1 mines needed in 1 unknown neighbor(s)."
+      }
+    },
+    "(4,6)": {
+      "row": 4,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(4,7)": {
+      "row": 4,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(4,8)": {
+      "row": 4,
+      "col": 8,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(4,9)": {
+      "row": 4,
+      "col": 9,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(5,5)": {
+      "row": 5,
+      "col": 5,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Local rule from (4,4)=1: 0 mines remaining."
+      }
+    },
+    "(5,6)": {
+      "row": 5,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(5,7)": {
+      "row": 5,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(5,8)": {
+      "row": 5,
+      "col": 8,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(5,9)": {
+      "row": 5,
+      "col": 9,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(6,1)": {
+      "row": 6,
+      "col": 1,
+      "conclusion": "MINE",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "UNSAT",
+        "reason": "Local rule from (5,0)=1: 1 mines needed in 1 unknown neighbor(s)."
+      }
+    },
+    "(6,2)": {
+      "row": 6,
+      "col": 2,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Local rule from (5,1)=1: 0 mines remaining."
+      }
+    },
+    "(6,3)": {
+      "row": 6,
+      "col": 3,
+      "conclusion": "MINE",
+      "evidence": {
+        "query_mine": "SAT",
+        "query_safe": "UNSAT",
+        "reason": "Local rule from (5,2)=2: 1 mines needed in 1 unknown neighbor(s)."
+      }
+    },
+    "(6,4)": {
+      "row": 6,
+      "col": 4,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Local rule from (5,3)=1: 0 mines remaining."
+      }
+    },
+    "(6,5)": {
+      "row": 6,
+      "col": 5,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Local rule from (5,4)=2: 0 mines remaining."
+      }
+    },
+    "(6,6)": {
+      "row": 6,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(6,7)": {
+      "row": 6,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(6,8)": {
+      "row": 6,
+      "col": 8,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(6,9)": {
+      "row": 6,
+      "col": 9,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(7,0)": {
+      "row": 7,
+      "col": 0,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Local rule from (6,0)=1: 0 mines remaining."
+      }
+    },
+    "(7,1)": {
+      "row": 7,
+      "col": 1,
+      "conclusion": "SAFE",
+      "evidence": {
+        "query_mine": "UNSAT",
+        "query_safe": "SAT",
+        "reason": "Local rule from (6,0)=1: 0 mines remaining."
+      }
+    },
+    "(7,2)": {
+      "row": 7,
+      "col": 2,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(7,3)": {
+      "row": 7,
+      "col": 3,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(7,4)": {
+      "row": 7,
+      "col": 4,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(7,5)": {
+      "row": 7,
+      "col": 5,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(7,6)": {
+      "row": 7,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(7,7)": {
+      "row": 7,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(7,8)": {
+      "row": 7,
+      "col": 8,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(7,9)": {
+      "row": 7,
+      "col": 9,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(8,0)": {
+      "row": 8,
+      "col": 0,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(8,1)": {
+      "row": 8,
+      "col": 1,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(8,2)": {
+      "row": 8,
+      "col": 2,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(8,3)": {
+      "row": 8,
+      "col": 3,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(8,4)": {
+      "row": 8,
+      "col": 4,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(8,5)": {
+      "row": 8,
+      "col": 5,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(8,6)": {
+      "row": 8,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(8,7)": {
+      "row": 8,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(8,8)": {
+      "row": 8,
+      "col": 8,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(8,9)": {
+      "row": 8,
+      "col": 9,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(9,0)": {
+      "row": 9,
+      "col": 0,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(9,1)": {
+      "row": 9,
+      "col": 1,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(9,2)": {
+      "row": 9,
+      "col": 2,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(9,3)": {
+      "row": 9,
+      "col": 3,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(9,4)": {
+      "row": 9,
+      "col": 4,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(9,5)": {
+      "row": 9,
+      "col": 5,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(9,6)": {
+      "row": 9,
+      "col": 6,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(9,7)": {
+      "row": 9,
+      "col": 7,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(9,8)": {
+      "row": 9,
+      "col": 8,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    },
+    "(9,9)": {
+      "row": 9,
+      "col": 9,
+      "conclusion": "UNKNOWN",
+      "evidence": {
+        "query_mine": "UNKNOWN",
+        "query_safe": "UNKNOWN",
+        "reason": "Not deducible by local rules alone."
+      }
+    }
+  },
+  "summary": {
+    "safe_count": 7,
+    "mine_count": 3,
+    "unknown_count": 56
+  },
+  "metrics": {
+    "num_variables": 66,
+    "num_clauses": 34,
+    "sat_calls": 0,
+    "propagations": 10,
+    "branches": 0,
+    "time_ms": 1.648,
+    "peak_ram_kb": 25.955
+  },
+  "validation": {
+    "checked": true,
+    "valid": true,
+    "details": "No SAT witness models to validate (e.g., UNSAT/local-only run)."
+  }
+}

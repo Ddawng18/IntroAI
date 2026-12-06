@@ -1,0 +1,754 @@
+{
+  "environment": {
+    "python_version": "3.15.1",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "timeout_sec": 5.0,
+    "memory_limit_mb": 256.0,
+    "num_benchmarks": 14
+  },
+  "benchmarks": [
+    {
+      "name": "bench_01_4x4_local_easy",
+      "file": "tests/bench_01_4x4_local_easy.json",
+      "size": "4x4",
+      "total_mines": null,
+      "category": "deterministic_local",
+      "source": "Synthetic ground-truth 4x4 board (3 mines)",
+      "results": {
+        "dpll": {
+          "status": "SAT",
+          "safe": 3,
+          "mine": 0,
+          "unknown": 3,
+          "num_variables": 16,
+          "num_clauses": 27,
+          "sat_calls": 13,
+          "propagations": 171,
+          "branches": 5,
+          "time_ms": 2.769,
+          "peak_ram_kb": 30.494,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "SAT",
+          "safe": 3,
+          "mine": 0,
+          "unknown": 3,
+          "num_variables": 6,
+          "num_clauses": 9,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 9,
+          "time_ms": 0.619,
+          "peak_ram_kb": 11.35,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 2,
+          "mine": 0,
+          "unknown": 4,
+          "num_variables": 6,
+          "num_clauses": 9,
+          "sat_calls": 0,
+          "propagations": 2,
+          "branches": 0,
+          "time_ms": 0.212,
+          "peak_ram_kb": 4.316,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_02_4x4_sat_only_121",
+      "file": "tests/bench_02_4x4_sat_only_121.json",
+      "size": "4x4",
+      "total_mines": null,
+      "category": "sat_only_pattern",
+      "source": "Classic Minesweeper 1-2-1 pattern embedded in 4x4 board",
+      "results": {
+        "dpll": {
+          "status": "SAT",
+          "safe": 3,
+          "mine": 2,
+          "unknown": 0,
+          "num_variables": 16,
+          "num_clauses": 24,
+          "sat_calls": 11,
+          "propagations": 156,
+          "branches": 3,
+          "time_ms": 1.913,
+          "peak_ram_kb": 19.072,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "SAT",
+          "safe": 3,
+          "mine": 2,
+          "unknown": 0,
+          "num_variables": 5,
+          "num_clauses": 11,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 7,
+          "time_ms": 0.524,
+          "peak_ram_kb": 7.279,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 1,
+          "mine": 0,
+          "unknown": 4,
+          "num_variables": 5,
+          "num_clauses": 11,
+          "sat_calls": 0,
+          "propagations": 1,
+          "branches": 0,
+          "time_ms": 0.173,
+          "peak_ram_kb": 2.553,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_03_4x4_unsat_indirect",
+      "file": "tests/bench_03_4x4_unsat_indirect.json",
+      "size": "4x4",
+      "total_mines": null,
+      "category": "unsat_indirect",
+      "source": "Synthetic 4x4 contradictory frontier",
+      "results": {
+        "dpll": {
+          "status": "UNSAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 16,
+          "num_clauses": 16,
+          "sat_calls": 1,
+          "propagations": 11,
+          "branches": 0,
+          "time_ms": 0.225,
+          "peak_ram_kb": 7.258,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "UNSAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 4,
+          "num_clauses": 8,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 4,
+          "time_ms": 0.248,
+          "peak_ram_kb": 3.836,
+          "valid": true
+        },
+        "local": {
+          "status": "UNSAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 8,
+          "num_clauses": 8,
+          "sat_calls": 0,
+          "propagations": 4,
+          "branches": 0,
+          "time_ms": 0.127,
+          "peak_ram_kb": 1.643,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_04_5x5_ambiguous_unknown",
+      "file": "tests/bench_04_5x5_ambiguous_unknown.json",
+      "size": "5x5",
+      "total_mines": null,
+      "category": "mixed_unknown",
+      "source": "Synthetic ground-truth 5x5 board (4 mines)",
+      "results": {
+        "dpll": {
+          "status": "SAT",
+          "safe": 5,
+          "mine": 1,
+          "unknown": 8,
+          "num_variables": 25,
+          "num_clauses": 32,
+          "sat_calls": 29,
+          "propagations": 478,
+          "branches": 19,
+          "time_ms": 7.374,
+          "peak_ram_kb": 67.646,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "SAT",
+          "safe": 5,
+          "mine": 1,
+          "unknown": 8,
+          "num_variables": 8,
+          "num_clauses": 11,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 10,
+          "time_ms": 0.922,
+          "peak_ram_kb": 13.674,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 4,
+          "mine": 1,
+          "unknown": 9,
+          "num_variables": 14,
+          "num_clauses": 11,
+          "sat_calls": 0,
+          "propagations": 5,
+          "branches": 0,
+          "time_ms": 0.409,
+          "peak_ram_kb": 6.424,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_05_5x5_total_mines_deduction",
+      "file": "tests/bench_05_5x5_total_mines_deduction.json",
+      "size": "5x5",
+      "total_mines": 2,
+      "category": "global_total_mines",
+      "source": "Synthetic ground-truth 5x5 board with total_mines=2",
+      "results": {
+        "dpll": {
+          "status": "SAT",
+          "safe": 17,
+          "mine": 0,
+          "unknown": 4,
+          "num_variables": 445,
+          "num_clauses": 882,
+          "sat_calls": 43,
+          "propagations": 11777,
+          "branches": 61,
+          "time_ms": 1904.413,
+          "peak_ram_kb": 529.349,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "SAT",
+          "safe": 17,
+          "mine": 0,
+          "unknown": 4,
+          "num_variables": 21,
+          "num_clauses": 4,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 102,
+          "time_ms": 1.536,
+          "peak_ram_kb": 20.816,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 21,
+          "num_variables": 21,
+          "num_clauses": 4,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 0,
+          "time_ms": 0.391,
+          "peak_ram_kb": 7.924,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_06_5x5_sat_only_1221",
+      "file": "tests/bench_06_5x5_sat_only_1221.json",
+      "size": "5x5",
+      "total_mines": null,
+      "category": "sat_only_pattern",
+      "source": "Classic Minesweeper 1-2-2-1 pattern embedded in 5x5 board",
+      "results": {
+        "dpll": {
+          "status": "SAT",
+          "safe": 3,
+          "mine": 2,
+          "unknown": 5,
+          "num_variables": 25,
+          "num_clauses": 29,
+          "sat_calls": 21,
+          "propagations": 384,
+          "branches": 0,
+          "time_ms": 4.459,
+          "peak_ram_kb": 46.742,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "SAT",
+          "safe": 3,
+          "mine": 2,
+          "unknown": 5,
+          "num_variables": 5,
+          "num_clauses": 15,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 8,
+          "time_ms": 0.74,
+          "peak_ram_kb": 9.838,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 3,
+          "mine": 2,
+          "unknown": 5,
+          "num_variables": 10,
+          "num_clauses": 15,
+          "sat_calls": 0,
+          "propagations": 5,
+          "branches": 0,
+          "time_ms": 0.421,
+          "peak_ram_kb": 4.688,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_07_6x6_mixed_flags",
+      "file": "tests/bench_07_6x6_mixed_flags.json",
+      "size": "6x6",
+      "total_mines": null,
+      "category": "mixed_flags",
+      "source": "Synthetic ground-truth 6x6 board (6 mines, 2 flagged)",
+      "results": {
+        "dpll": {
+          "status": "SAT",
+          "safe": 6,
+          "mine": 0,
+          "unknown": 12,
+          "num_variables": 36,
+          "num_clauses": 31,
+          "sat_calls": 37,
+          "propagations": 825,
+          "branches": 27,
+          "time_ms": 10.314,
+          "peak_ram_kb": 101.885,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "SAT",
+          "safe": 6,
+          "mine": 0,
+          "unknown": 12,
+          "num_variables": 8,
+          "num_clauses": 16,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 10,
+          "time_ms": 1.315,
+          "peak_ram_kb": 15.316,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 5,
+          "mine": 0,
+          "unknown": 13,
+          "num_variables": 18,
+          "num_clauses": 16,
+          "sat_calls": 0,
+          "propagations": 5,
+          "branches": 0,
+          "time_ms": 0.487,
+          "peak_ram_kb": 7.598,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_08_6x6_with_total_mines",
+      "file": "tests/bench_08_6x6_with_total_mines.json",
+      "size": "6x6",
+      "total_mines": 5,
+      "category": "global_total_mines",
+      "source": "Synthetic ground-truth 6x6 board (5 mines, total_mines=5)",
+      "results": {
+        "dpll": {
+          "status": "SAT",
+          "safe": 5,
+          "mine": 4,
+          "unknown": 11,
+          "num_variables": 416,
+          "num_clauses": 827,
+          "sat_calls": 41,
+          "propagations": 11471,
+          "branches": 111,
+          "time_ms": 1034.262,
+          "peak_ram_kb": 385.158,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "SAT",
+          "safe": 5,
+          "mine": 4,
+          "unknown": 11,
+          "num_variables": 20,
+          "num_clauses": 16,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 174,
+          "time_ms": 2.11,
+          "peak_ram_kb": 26.749,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 20,
+          "num_variables": 20,
+          "num_clauses": 16,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 0,
+          "time_ms": 0.406,
+          "peak_ram_kb": 7.645,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_09_7x7_sat_frontier",
+      "file": "tests/bench_09_7x7_sat_frontier.json",
+      "size": "7x7",
+      "total_mines": null,
+      "category": "sat_frontier",
+      "source": "Synthetic ground-truth 7x7 board (8 mines)",
+      "results": {
+        "dpll": {
+          "status": "SAT",
+          "safe": 5,
+          "mine": 2,
+          "unknown": 23,
+          "num_variables": 49,
+          "num_clauses": 57,
+          "sat_calls": 61,
+          "propagations": 1672,
+          "branches": 100,
+          "time_ms": 26.302,
+          "peak_ram_kb": 237.916,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "SAT",
+          "safe": 5,
+          "mine": 2,
+          "unknown": 23,
+          "num_variables": 11,
+          "num_clauses": 19,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 25,
+          "time_ms": 1.816,
+          "peak_ram_kb": 27.205,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 4,
+          "mine": 2,
+          "unknown": 24,
+          "num_variables": 30,
+          "num_clauses": 19,
+          "sat_calls": 0,
+          "propagations": 6,
+          "branches": 0,
+          "time_ms": 0.757,
+          "peak_ram_kb": 12.465,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_10_7x7_unsat_total_mines",
+      "file": "tests/bench_10_7x7_unsat_total_mines.json",
+      "size": "7x7",
+      "total_mines": 2,
+      "category": "unsat_global_T",
+      "source": "Perturbed 7x7 board (local clues need >=4 mines, total_mines=2)",
+      "results": {
+        "dpll": {
+          "status": "UNSAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 601,
+          "num_clauses": 1192,
+          "sat_calls": 1,
+          "propagations": 147,
+          "branches": 1,
+          "time_ms": 20.607,
+          "peak_ram_kb": 226.657,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "UNSAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 24,
+          "num_clauses": 25,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 29,
+          "time_ms": 0.706,
+          "peak_ram_kb": 11.623,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 24,
+          "num_variables": 24,
+          "num_clauses": 25,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 0,
+          "time_ms": 0.497,
+          "peak_ram_kb": 9.863,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_11_8x8_mixed_no_T",
+      "file": "tests/bench_11_8x8_mixed_no_T.json",
+      "size": "8x8",
+      "total_mines": null,
+      "category": "large_no_T",
+      "source": "Synthetic ground-truth 8x8 board (10 mines, no total_mines)",
+      "results": {
+        "dpll": {
+          "status": "SAT",
+          "safe": 6,
+          "mine": 2,
+          "unknown": 33,
+          "num_variables": 64,
+          "num_clauses": 63,
+          "sat_calls": 83,
+          "propagations": 2682,
+          "branches": 70,
+          "time_ms": 41.908,
+          "peak_ram_kb": 379.027,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "SAT",
+          "safe": 6,
+          "mine": 2,
+          "unknown": 33,
+          "num_variables": 11,
+          "num_clauses": 23,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 21,
+          "time_ms": 2.111,
+          "peak_ram_kb": 28.117,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 5,
+          "mine": 2,
+          "unknown": 34,
+          "num_variables": 41,
+          "num_clauses": 23,
+          "sat_calls": 0,
+          "propagations": 7,
+          "branches": 0,
+          "time_ms": 0.99,
+          "peak_ram_kb": 16.002,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_12_8x8_with_T",
+      "file": "tests/bench_12_8x8_with_T.json",
+      "size": "8x8",
+      "total_mines": 9,
+      "category": "large_with_T",
+      "source": "Synthetic ground-truth 8x8 board (9 mines, total_mines=9)",
+      "results": {
+        "dpll": {
+          "status": "TIMEOUT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 1120,
+          "num_clauses": 2210,
+          "sat_calls": 26,
+          "propagations": 20501,
+          "branches": 118,
+          "time_ms": 5000.58,
+          "peak_ram_kb": 1274.187,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "SAT",
+          "safe": 8,
+          "mine": 3,
+          "unknown": 22,
+          "num_variables": 33,
+          "num_clauses": 30,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 127408,
+          "time_ms": 127.384,
+          "peak_ram_kb": 108.381,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 8,
+          "mine": 3,
+          "unknown": 22,
+          "num_variables": 33,
+          "num_clauses": 30,
+          "sat_calls": 0,
+          "propagations": 11,
+          "branches": 0,
+          "time_ms": 0.935,
+          "peak_ram_kb": 14.172,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_13_10x10_frontier_no_T",
+      "file": "tests/bench_13_10x10_frontier_no_T.json",
+      "size": "10x10",
+      "total_mines": null,
+      "category": "scale_10x10_no_T",
+      "source": "Synthetic ground-truth 10x10 board (13 mines, no total_mines)",
+      "results": {
+        "dpll": {
+          "status": "SAT",
+          "safe": 9,
+          "mine": 5,
+          "unknown": 52,
+          "num_variables": 100,
+          "num_clauses": 82,
+          "sat_calls": 133,
+          "propagations": 6180,
+          "branches": 116,
+          "time_ms": 96.957,
+          "peak_ram_kb": 995.66,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "SAT",
+          "safe": 9,
+          "mine": 5,
+          "unknown": 52,
+          "num_variables": 14,
+          "num_clauses": 34,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 17,
+          "time_ms": 3.301,
+          "peak_ram_kb": 41.227,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 7,
+          "mine": 3,
+          "unknown": 56,
+          "num_variables": 66,
+          "num_clauses": 34,
+          "sat_calls": 0,
+          "propagations": 10,
+          "branches": 0,
+          "time_ms": 1.648,
+          "peak_ram_kb": 25.955,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "bench_14_10x10_with_T_flags",
+      "file": "tests/bench_14_10x10_with_T_flags.json",
+      "size": "10x10",
+      "total_mines": 12,
+      "category": "scale_10x10_with_T",
+      "source": "Synthetic ground-truth 10x10 board (12 mines, 2 flagged, total_mines=12)",
+      "results": {
+        "dpll": {
+          "status": "TIMEOUT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 2962,
+          "num_clauses": 5854,
+          "sat_calls": 4,
+          "propagations": 5558,
+          "branches": 21,
+          "time_ms": 5000.87,
+          "peak_ram_kb": 5358.23,
+          "valid": true
+        },
+        "backtracking": {
+          "status": "TIMEOUT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 54,
+          "num_clauses": 44,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 3712592,
+          "time_ms": 5000.165,
+          "peak_ram_kb": 220.242,
+          "valid": true
+        },
+        "local": {
+          "status": "SAT",
+          "safe": 9,
+          "mine": 2,
+          "unknown": 43,
+          "num_variables": 54,
+          "num_clauses": 44,
+          "sat_calls": 0,
+          "propagations": 11,
+          "branches": 0,
+          "time_ms": 1.366,
+          "peak_ram_kb": 22.688,
+          "valid": true
+        }
+      }
+    }
+  ],
+  "edge_checks": {
+    "invalid_input": {
+      "status": "INVALID",
+      "error": "Invalid character 'X' at (0, 2). Allowed: '?', 'F', '0'..'8'."
+    },
+    "timeout_check": {
+      "status": "TIMEOUT",
+      "error": "Base KB check ended with TIMEOUT."
+    },
+    "oom_check": {
+      "status": "OUT_OF_MEMORY",
+      "error": "Base KB check ended with OUT_OF_MEMORY."
+    }
+  }
+}
