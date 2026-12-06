@@ -1,0 +1,10 @@
+{
+  "name": "b04_4x5_chi_sat_suy_ra",
+  "note": "Bảng 4x5, 4 mìn, sinh từ ván chơi với seed 100.",
+  "board": [
+    "00111",
+    "112??",
+    "2?422",
+    "2????"
+  ]
+}

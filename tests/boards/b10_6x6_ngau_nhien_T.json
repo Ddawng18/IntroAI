@@ -1,0 +1,13 @@
+{
+  "name": "b10_6x6_ngau_nhien_T",
+  "note": "Bảng 6x6, 10 mìn, sinh từ ván chơi với seed 10.",
+  "board": [
+    "01?3F?",
+    "1213?3",
+    "?3123F",
+    "??1??2",
+    "??????",
+    "??????"
+  ],
+  "total_mines": 10
+}

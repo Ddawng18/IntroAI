@@ -1,0 +1,18 @@
+{
+  "mines": [
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "seed": 1,
+  "note": "Vị trí mìn thật, chỉ bộ kiểm chứng dùng."
+}

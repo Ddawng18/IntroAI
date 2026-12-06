@@ -1,0 +1,12 @@
+{
+  "name": "b08_5x5_ngau_nhien_T",
+  "note": "Bảng 5x5, 7 mìn, sinh từ ván chơi với seed 4.",
+  "board": [
+    "013F?",
+    "12???",
+    "2?5??",
+    "2?3??",
+    "11???"
+  ],
+  "total_mines": 7
+}

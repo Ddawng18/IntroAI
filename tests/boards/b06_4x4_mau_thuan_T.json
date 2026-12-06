@@ -1,0 +1,11 @@
+{
+  "name": "b06_4x4_mau_thuan_T",
+  "note": "Tổng mìn bằng 0 nhưng các con số đòi có mìn.",
+  "board": [
+    "1111",
+    "????",
+    "????",
+    "????"
+  ],
+  "total_mines": 0
+}
