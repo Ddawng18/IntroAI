@@ -60,12 +60,8 @@ main.py
 Source/benchmark.py             16-board runner (JSON/CSV/MD/SVG)
 Source/gui.py + gui_static/     local web GUI, same solver functions
 Source/generate_tests.py        deterministic board generator
-Source/generate_report.py       Report_VI.md → HTML → PDF
 tests/                          unit, oracle, CLI, benchmark, GUI tests
 outputs/                        current results and charts
-Report_EN.md / Report_VI.md     English draft / Vietnamese source
-Report.pdf                      final Vietnamese report
-AI_USAGE_NOTES.md               running AI-assistance log
 DEMO_SCRIPT.md                  3–5 minute demo
 ```
 
@@ -220,7 +216,7 @@ Local does not use `T` to infer cells. It is incomplete, `scope="clue_only"`, `c
 
 ## 9. Install, run, test, benchmark, GUI
 
-Requires Python 3.10+ (verified on Python 3.12.5, Windows 11). Core/tests use the standard library. Report build needs `markdown` plus Chrome/Edge.
+Requires Python 3.10+ (verified on Python 3.12.5, Windows 11). Core/tests use the standard library. The public repository contains the solver, tests, and experiment outputs; the report sources are kept locally and are not required to run the project.
 
 ```bash
 pip install -r requirements.txt
@@ -243,7 +239,6 @@ On Linux/macOS, `python3` may replace `python`.
 ```bash
 python Source/generate_tests.py      # 16 boards + invalid fixture
 python -m Source.benchmark           # 30 s / 256 MB, 16 boards
-python Source/generate_report.py --lang vi
 ```
 
 ---
@@ -272,7 +267,7 @@ Key examples:
 | `bench_15` | — | UNSAT | UNSAT | UNSAT | contradictory flag |
 | `bench_16` | 0 | UNSAT | UNSAT | UNSAT | T=0 with clue 1 |
 
-Full results: `outputs/experiment_summary.md`; full table in `Report.pdf` Appendix A.
+Full results: `outputs/experiment_summary.md` (the report is kept locally).
 
 ---
 
@@ -293,6 +288,6 @@ Full results: `outputs/experiment_summary.md`; full table in `Report.pdf` Append
 
 **Team:** Ddawng18, congbao2006, Phunguyen11-02. All three contributed equally, 100% each. Student IDs/full names: `[STUDENT_ID_1]` `[FULL_NAME_1]`, `[STUDENT_ID_2]` `[FULL_NAME_2]`, `[STUDENT_ID_3]` `[FULL_NAME_3]` (to be supplied). Verification is at the instructor’s discretion under P04 §7. No per-person code ownership is claimed.
 
-AI was used for study support, theory lookup (Sinz counter), test design, code review, and language editing. See `AI_USAGE_NOTES.md`. The final submitted report is the Vietnamese `Report.pdf`; `Report_EN.md` is the English working draft.
+AI was used for study support, theory lookup (Sinz counter), test design, code review, and language editing. The team should be able to re-derive the CNF, explain the DPLL branches, and defend the local-rule gate in an oral exam.
 
 References: Russell & Norvig (2020) Chapter 7; Sinz (2005) CP 2005; Wikipedia DPLL; Wikipedia Minesweeper.
