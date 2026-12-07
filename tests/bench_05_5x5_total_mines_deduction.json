@@ -10,5 +10,6 @@
     "?????",
     "?????"
   ],
-  "total_mines": 2
+  "total_mines": 2,
+  "description_vi": "T=2; luật cục bộ không suy ra được, DPLL dùng tổng mìn suy ra 17 SAFE."
 }

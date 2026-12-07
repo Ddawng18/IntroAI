@@ -15,6 +15,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (0,4) is MINE in all 11 valid model(s)."
       }
     },
@@ -25,6 +26,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (0,5) takes both True and False across valid models."
       }
     },
@@ -35,6 +37,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (1,4) is SAFE in all 11 valid model(s)."
       }
     },
@@ -45,6 +48,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (1,5) takes both True and False across valid models."
       }
     },
@@ -55,6 +59,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (2,4) is MINE in all 11 valid model(s)."
       }
     },
@@ -65,6 +70,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (2,5) takes both True and False across valid models."
       }
     },
@@ -75,6 +81,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,4) is SAFE in all 11 valid model(s)."
       }
     },
@@ -85,6 +92,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,5) takes both True and False across valid models."
       }
     },
@@ -95,6 +103,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (4,0) is SAFE in all 11 valid model(s)."
       }
     },
@@ -105,6 +114,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (4,1) is MINE in all 11 valid model(s)."
       }
     },
@@ -115,6 +125,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (4,2) is SAFE in all 11 valid model(s)."
       }
     },
@@ -125,6 +136,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (4,3) is MINE in all 11 valid model(s)."
       }
     },
@@ -135,6 +147,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (4,4) is SAFE in all 11 valid model(s)."
       }
     },
@@ -145,6 +158,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (4,5) takes both True and False across valid models."
       }
     },
@@ -155,6 +169,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (5,0) takes both True and False across valid models."
       }
     },
@@ -165,6 +180,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (5,1) takes both True and False across valid models."
       }
     },
@@ -175,6 +191,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (5,2) takes both True and False across valid models."
       }
     },
@@ -185,6 +202,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (5,3) takes both True and False across valid models."
       }
     },
@@ -195,6 +213,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (5,4) takes both True and False across valid models."
       }
     },
@@ -205,6 +224,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (5,5) takes both True and False across valid models."
       }
     }
@@ -212,7 +232,8 @@
   "summary": {
     "safe_count": 5,
     "mine_count": 4,
-    "unknown_count": 11
+    "unknown_count": 11,
+    "classified": true
   },
   "metrics": {
     "num_variables": 20,
@@ -220,12 +241,14 @@
     "sat_calls": 0,
     "propagations": 0,
     "branches": 174,
-    "time_ms": 2.11,
-    "peak_ram_kb": 26.749
+    "time_ms": 8.168,
+    "peak_ram_kb": 26.327
   },
   "validation": {
     "checked": true,
     "valid": true,
     "details": "Validated 11 witness assignment(s) against all clues."
-  }
+  },
+  "scope": "full_kb",
+  "complete": true
 }

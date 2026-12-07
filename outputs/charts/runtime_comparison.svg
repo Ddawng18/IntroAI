@@ -1,80 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="988" height="420" viewBox="0 0 988 420" style="font-family: -apple-system, Arial, sans-serif; background: #ffffff;">
-<text x="494.0" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Runtime Comparison (ms): DPLL vs Backtracking vs Local Rules</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1112" height="420" viewBox="0 0 1112 420" style="font-family: -apple-system, Arial, sans-serif; background: #ffffff;">
+<text x="556.0" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">So sánh thời gian chạy (ms): DPLL vs Backtracking vs Local Rules</text>
 <rect x="75" y="38" width="12" height="12" fill="#2563eb" rx="2"/>
 <text x="92" y="48" font-size="12" fill="#374151">DPLL</text>
 <rect x="200" y="38" width="12" height="12" fill="#dc2626" rx="2"/>
 <text x="217" y="48" font-size="12" fill="#374151">Backtracking</text>
 <rect x="325" y="38" width="12" height="12" fill="#16a34a" rx="2"/>
 <text x="342" y="48" font-size="12" fill="#374151">Local Rules</text>
-<line x1="75" y1="305.0" x2="958" y2="305.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="75" y1="305.0" x2="1082" y2="305.0" stroke="#e5e7eb" stroke-width="1"/>
 <text x="67" y="309.0" text-anchor="end" font-size="11" fill="#4b5563">0.0</text>
-<line x1="75" y1="255.0" x2="958" y2="255.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="67" y="259.0" text-anchor="end" font-size="11" fill="#4b5563">1000.2</text>
-<line x1="75" y1="205.0" x2="958" y2="205.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="67" y="209.0" text-anchor="end" font-size="11" fill="#4b5563">2000.3</text>
-<line x1="75" y1="155.0" x2="958" y2="155.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="67" y="159.0" text-anchor="end" font-size="11" fill="#4b5563">3000.5</text>
-<line x1="75" y1="105.0" x2="958" y2="105.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="67" y="109.0" text-anchor="end" font-size="11" fill="#4b5563">4000.7</text>
-<line x1="75" y1="55.0" x2="958" y2="55.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="67" y="59.0" text-anchor="end" font-size="11" fill="#4b5563">5000.9</text>
+<line x1="75" y1="255.0" x2="1082" y2="255.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="259.0" text-anchor="end" font-size="11" fill="#4b5563">6001.9</text>
+<line x1="75" y1="205.0" x2="1082" y2="205.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="209.0" text-anchor="end" font-size="11" fill="#4b5563">12k</text>
+<line x1="75" y1="155.0" x2="1082" y2="155.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="159.0" text-anchor="end" font-size="11" fill="#4b5563">18k</text>
+<line x1="75" y1="105.0" x2="1082" y2="105.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="109.0" text-anchor="end" font-size="11" fill="#4b5563">24k</text>
+<line x1="75" y1="55.0" x2="1082" y2="55.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="59.0" text-anchor="end" font-size="11" fill="#4b5563">30k</text>
 <line x1="75" y1="55" x2="75" y2="305" stroke="#374151" stroke-width="1.2"/>
-<line x1="75" y1="305" x2="958" y2="305" stroke="#374151" stroke-width="1.2"/>
-<text x="18" y="180.0" text-anchor="middle" font-size="12" fill="#374151" transform="rotate(-90 18 180.0)">Time (ms)</text>
-<rect x="83.8" y="304.9" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>01_4x4_local_e: 2.77</title></rect>
-<rect x="99.0" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>01_4x4_local_e: 0.62</title></rect>
-<rect x="114.1" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>01_4x4_local_e: 0.21</title></rect>
-<text x="106.5" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 106.5 319.0)">01_4x4_local_e</text>
-<rect x="146.9" y="304.9" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>02_4x4_sat_onl: 1.91</title></rect>
-<rect x="162.0" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>02_4x4_sat_onl: 0.52</title></rect>
-<rect x="177.2" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>02_4x4_sat_onl: 0.17</title></rect>
-<text x="169.6" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 169.6 319.0)">02_4x4_sat_onl</text>
-<rect x="210.0" y="305.0" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>03_4x4_unsat_i: 0.23</title></rect>
-<rect x="225.1" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>03_4x4_unsat_i: 0.25</title></rect>
-<rect x="240.2" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>03_4x4_unsat_i: 0.13</title></rect>
-<text x="232.7" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 232.7 319.0)">03_4x4_unsat_i</text>
-<rect x="273.0" y="304.6" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>04_5x5_ambiguo: 7.37</title></rect>
-<rect x="288.2" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>04_5x5_ambiguo: 0.92</title></rect>
-<rect x="303.3" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>04_5x5_ambiguo: 0.41</title></rect>
-<text x="295.8" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 295.8 319.0)">04_5x5_ambiguo</text>
-<rect x="336.1" y="209.8" width="13.1" height="95.2" fill="#2563eb" rx="2"><title>05_5x5_total_m: 1904.41</title></rect>
-<rect x="351.3" y="304.9" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>05_5x5_total_m: 1.54</title></rect>
-<rect x="366.4" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>05_5x5_total_m: 0.39</title></rect>
-<text x="358.8" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 358.8 319.0)">05_5x5_total_m</text>
-<rect x="399.2" y="304.8" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>06_5x5_sat_onl: 4.46</title></rect>
-<rect x="414.3" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>06_5x5_sat_onl: 0.74</title></rect>
-<rect x="429.5" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>06_5x5_sat_onl: 0.42</title></rect>
-<text x="421.9" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 421.9 319.0)">06_5x5_sat_onl</text>
-<rect x="462.3" y="304.5" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>07_6x6_mixed_f: 10.31</title></rect>
-<rect x="477.4" y="304.9" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>07_6x6_mixed_f: 1.31</title></rect>
-<rect x="492.5" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>07_6x6_mixed_f: 0.49</title></rect>
-<text x="485.0" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 485.0 319.0)">07_6x6_mixed_f</text>
-<rect x="525.3" y="253.3" width="13.1" height="51.7" fill="#2563eb" rx="2"><title>08_6x6_with_to: 1034.26</title></rect>
-<rect x="540.5" y="304.9" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>08_6x6_with_to: 2.11</title></rect>
-<rect x="555.6" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>08_6x6_with_to: 0.41</title></rect>
-<text x="548.0" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 548.0 319.0)">08_6x6_with_to</text>
-<rect x="588.4" y="303.7" width="13.1" height="1.3" fill="#2563eb" rx="2"><title>09_7x7_sat_fro: 26.30</title></rect>
-<rect x="603.5" y="304.9" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>09_7x7_sat_fro: 1.82</title></rect>
-<rect x="618.7" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>09_7x7_sat_fro: 0.76</title></rect>
-<text x="611.1" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 611.1 319.0)">09_7x7_sat_fro</text>
-<rect x="651.5" y="304.0" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>10_7x7_unsat_t: 20.61</title></rect>
-<rect x="666.6" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>10_7x7_unsat_t: 0.71</title></rect>
-<rect x="681.7" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>10_7x7_unsat_t: 0.50</title></rect>
-<text x="674.2" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 674.2 319.0)">10_7x7_unsat_t</text>
-<rect x="714.5" y="302.9" width="13.1" height="2.1" fill="#2563eb" rx="2"><title>11_8x8_mixed_n: 41.91</title></rect>
-<rect x="729.7" y="304.9" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>11_8x8_mixed_n: 2.11</title></rect>
-<rect x="744.8" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>11_8x8_mixed_n: 0.99</title></rect>
-<text x="737.2" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 737.2 319.0)">11_8x8_mixed_n</text>
-<rect x="777.6" y="55.0" width="13.1" height="250.0" fill="#2563eb" rx="2"><title>12_8x8_with_T: 5000.58</title></rect>
-<rect x="792.8" y="298.6" width="13.1" height="6.4" fill="#dc2626" rx="2"><title>12_8x8_with_T: 127.38</title></rect>
-<rect x="807.9" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>12_8x8_with_T: 0.94</title></rect>
-<text x="800.3" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 800.3 319.0)">12_8x8_with_T</text>
-<rect x="840.7" y="300.2" width="13.1" height="4.8" fill="#2563eb" rx="2"><title>13_10x10_front: 96.96</title></rect>
-<rect x="855.8" y="304.8" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>13_10x10_front: 3.30</title></rect>
-<rect x="871.0" y="304.9" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>13_10x10_front: 1.65</title></rect>
-<text x="863.4" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 863.4 319.0)">13_10x10_front</text>
-<rect x="903.8" y="55.0" width="13.1" height="250.0" fill="#2563eb" rx="2"><title>14_10x10_with_: 5000.87</title></rect>
-<rect x="918.9" y="55.0" width="13.1" height="250.0" fill="#dc2626" rx="2"><title>14_10x10_with_: 5000.16</title></rect>
-<rect x="934.0" y="304.9" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>14_10x10_with_: 1.37</title></rect>
-<text x="926.5" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 926.5 319.0)">14_10x10_with_</text>
+<line x1="75" y1="305" x2="1082" y2="305" stroke="#374151" stroke-width="1.2"/>
+<text x="18" y="180.0" text-anchor="middle" font-size="12" fill="#374151" transform="rotate(-90 18 180.0)">Thời gian (ms)</text>
+<rect x="83.8" y="305.0" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>01 (4x4): 4.08</title></rect>
+<rect x="98.9" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>01 (4x4): 0.81</title></rect>
+<rect x="114.0" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>01 (4x4): 0.97</title></rect>
+<text x="106.5" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 106.5 319.0)">01 (4x4)</text>
+<rect x="146.7" y="305.0" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>02 (4x4): 2.88</title></rect>
+<rect x="161.9" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>02 (4x4): 0.70</title></rect>
+<rect x="177.0" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>02 (4x4): 0.99</title></rect>
+<text x="169.4" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 169.4 319.0)">02 (4x4)</text>
+<rect x="209.7" y="305.0" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>03 (4x4): 0.46</title></rect>
+<rect x="224.8" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>03 (4x4): 0.53</title></rect>
+<rect x="239.9" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>03 (4x4): 0.47</title></rect>
+<text x="232.3" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 232.3 319.0)">03 (4x4)</text>
+<rect x="272.6" y="304.9" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>04 (5x5): 10.75</title></rect>
+<rect x="287.7" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>04 (5x5): 1.29</title></rect>
+<rect x="302.8" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>04 (5x5): 1.22</title></rect>
+<text x="295.3" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 295.3 319.0)">04 (5x5)</text>
+<rect x="335.6" y="269.2" width="13.1" height="35.8" fill="#2563eb" rx="2"><title>05 (5x5): 4293.14</title></rect>
+<rect x="350.7" y="304.9" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>05 (5x5): 10.02</title></rect>
+<rect x="365.8" y="303.5" width="13.1" height="1.5" fill="#16a34a" rx="2"><title>05 (5x5): 185.76</title></rect>
+<text x="358.2" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 358.2 319.0)">05 (5x5)</text>
+<rect x="398.5" y="304.7" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>06 (5x5): 40.10</title></rect>
+<rect x="413.6" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>06 (5x5): 3.75</title></rect>
+<rect x="428.7" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>06 (5x5): 3.12</title></rect>
+<text x="421.2" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 421.2 319.0)">06 (5x5)</text>
+<rect x="461.4" y="304.6" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>07 (6x6): 45.55</title></rect>
+<rect x="476.5" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>07 (6x6): 3.88</title></rect>
+<rect x="491.6" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>07 (6x6): 5.50</title></rect>
+<text x="484.1" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 484.1 319.0)">07 (6x6)</text>
+<rect x="524.4" y="254.3" width="13.1" height="50.7" fill="#2563eb" rx="2"><title>08 (6x6): 6086.02</title></rect>
+<rect x="539.5" y="304.9" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>08 (6x6): 8.17</title></rect>
+<rect x="554.6" y="303.5" width="13.1" height="1.5" fill="#16a34a" rx="2"><title>08 (6x6): 179.97</title></rect>
+<text x="547.0" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 547.0 319.0)">08 (6x6)</text>
+<rect x="587.3" y="304.0" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>09 (7x7): 114.42</title></rect>
+<rect x="602.4" y="304.9" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>09 (7x7): 7.10</title></rect>
+<rect x="617.5" y="304.9" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>09 (7x7): 7.16</title></rect>
+<text x="610.0" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 610.0 319.0)">09 (7x7)</text>
+<rect x="650.2" y="304.1" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>10 (7x7): 106.55</title></rect>
+<rect x="665.4" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>10 (7x7): 2.97</title></rect>
+<rect x="680.5" y="304.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>10 (7x7): 125.86</title></rect>
+<text x="672.9" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 672.9 319.0)">10 (7x7)</text>
+<rect x="713.2" y="303.4" width="13.1" height="1.6" fill="#2563eb" rx="2"><title>11 (8x8): 190.63</title></rect>
+<rect x="728.3" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>11 (8x8): 5.84</title></rect>
+<rect x="743.4" y="304.9" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>11 (8x8): 6.68</title></rect>
+<text x="735.8" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 735.8 319.0)">11 (8x8)</text>
+<rect x="776.1" y="55.0" width="13.1" height="250.0" fill="#2563eb" rx="2"><title>12 (8x8): 30006.26</title></rect>
+<rect x="791.2" y="278.0" width="13.1" height="27.0" fill="#dc2626" rx="2"><title>12 (8x8): 3241.49</title></rect>
+<rect x="806.3" y="294.3" width="13.1" height="10.7" fill="#16a34a" rx="2"><title>12 (8x8): 1283.27</title></rect>
+<text x="798.8" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 798.8 319.0)">12 (8x8)</text>
+<rect x="839.1" y="301.6" width="13.1" height="3.4" fill="#2563eb" rx="2"><title>13 (10x10): 412.75</title></rect>
+<rect x="854.2" y="304.8" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>13 (10x10): 20.12</title></rect>
+<rect x="869.3" y="304.9" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>13 (10x10): 9.07</title></rect>
+<text x="861.7" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 861.7 319.0)">13 (10x10)</text>
+<rect x="902.0" y="55.0" width="13.1" height="250.0" fill="#2563eb" rx="2"><title>14 (10x10): 30009.60</title></rect>
+<rect x="917.1" y="55.1" width="13.1" height="249.9" fill="#dc2626" rx="2"><title>14 (10x10): 30000.81</title></rect>
+<rect x="932.2" y="219.7" width="13.1" height="85.3" fill="#16a34a" rx="2"><title>14 (10x10): 10234.91</title></rect>
+<text x="924.7" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 924.7 319.0)">14 (10x10)</text>
+<rect x="964.9" y="305.0" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>15 (4x4): 0.60</title></rect>
+<rect x="980.0" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>15 (4x4): 0.00</title></rect>
+<rect x="995.1" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>15 (4x4): 0.39</title></rect>
+<text x="987.6" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 987.6 319.0)">15 (4x4)</text>
+<rect x="1027.9" y="305.0" width="13.1" height="1.0" fill="#2563eb" rx="2"><title>16 (4x4): 0.83</title></rect>
+<rect x="1043.0" y="305.0" width="13.1" height="1.0" fill="#dc2626" rx="2"><title>16 (4x4): 0.72</title></rect>
+<rect x="1058.1" y="305.0" width="13.1" height="1.0" fill="#16a34a" rx="2"><title>16 (4x4): 0.73</title></rect>
+<text x="1050.5" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 1050.5 319.0)">16 (4x4)</text>
 </svg>

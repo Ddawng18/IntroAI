@@ -15,6 +15,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (0,2) takes both True and False across valid models."
       }
     },
@@ -25,6 +26,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (0,3) is SAFE in all 4 valid model(s)."
       }
     },
@@ -35,6 +37,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (0,4) is SAFE in all 4 valid model(s)."
       }
     },
@@ -45,6 +48,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (1,2) takes both True and False across valid models."
       }
     },
@@ -55,6 +59,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (1,3) is SAFE in all 4 valid model(s)."
       }
     },
@@ -65,6 +70,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (1,4) is SAFE in all 4 valid model(s)."
       }
     },
@@ -75,6 +81,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (2,0) takes both True and False across valid models."
       }
     },
@@ -85,6 +92,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (2,1) takes both True and False across valid models."
       }
     },
@@ -95,6 +103,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (2,2) is SAFE in all 4 valid model(s)."
       }
     },
@@ -105,6 +114,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (2,3) is SAFE in all 4 valid model(s)."
       }
     },
@@ -115,6 +125,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (2,4) is SAFE in all 4 valid model(s)."
       }
     },
@@ -125,6 +136,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,0) is SAFE in all 4 valid model(s)."
       }
     },
@@ -135,6 +147,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,1) is SAFE in all 4 valid model(s)."
       }
     },
@@ -145,6 +158,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,2) is SAFE in all 4 valid model(s)."
       }
     },
@@ -155,6 +169,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,3) is SAFE in all 4 valid model(s)."
       }
     },
@@ -165,6 +180,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,4) is SAFE in all 4 valid model(s)."
       }
     },
@@ -175,6 +191,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (4,0) is SAFE in all 4 valid model(s)."
       }
     },
@@ -185,6 +202,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (4,1) is SAFE in all 4 valid model(s)."
       }
     },
@@ -195,6 +213,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (4,2) is SAFE in all 4 valid model(s)."
       }
     },
@@ -205,6 +224,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (4,3) is SAFE in all 4 valid model(s)."
       }
     },
@@ -215,6 +235,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (4,4) is SAFE in all 4 valid model(s)."
       }
     }
@@ -222,7 +243,8 @@
   "summary": {
     "safe_count": 17,
     "mine_count": 0,
-    "unknown_count": 4
+    "unknown_count": 4,
+    "classified": true
   },
   "metrics": {
     "num_variables": 21,
@@ -230,12 +252,14 @@
     "sat_calls": 0,
     "propagations": 0,
     "branches": 102,
-    "time_ms": 1.536,
-    "peak_ram_kb": 20.816
+    "time_ms": 10.015,
+    "peak_ram_kb": 20.496
   },
   "validation": {
     "checked": true,
     "valid": true,
     "details": "Validated 4 witness assignment(s) against all clues."
-  }
+  },
+  "scope": "full_kb",
+  "complete": true
 }

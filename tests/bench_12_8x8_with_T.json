@@ -13,5 +13,6 @@
     "????????",
     "????????"
   ],
-  "total_mines": 9
+  "total_mines": 9,
+  "description_vi": "8×8 T=9; DPLL hết thời gian 30 s, quay lui giải 8/3/22."
 }

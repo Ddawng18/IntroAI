@@ -1,0 +1,13 @@
+{
+  "name": "bench_15_4x4_contradictory_flag",
+  "category": "unsat_contradictory_flag",
+  "source": "Synthetic 4x4 board with flag adjacent to a 0 clue",
+  "description": "Flag F at (0,1) contradicts opened 0 at (0,0); full KB is UNSAT.",
+  "board": [
+    "0F??",
+    "????",
+    "????",
+    "????"
+  ],
+  "description_vi": "Cờ F kề ô 0: KB vô nghiệm; không phân loại ô."
+}

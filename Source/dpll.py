@@ -84,7 +84,7 @@ class _DPLLContext:
             raise SolverTimeoutError("DPLL exceeded configured timeout.")
         if (
             self.memory_limit_bytes is not None
-            and (self.checks & 63) == 0
+            and (self.checks == 1 or (self.checks & 63) == 0)
             and tracemalloc.is_tracing()
         ):
             current_bytes, _ = tracemalloc.get_traced_memory()
@@ -317,6 +317,39 @@ def dpll_solve(
     """
     deadline = (time.perf_counter() + timeout_sec) if timeout_sec is not None else None
     mem_bytes = int(memory_limit_mb * 1024 * 1024) if memory_limit_mb is not None else None
+
+    # A memory limit must work even if the caller does not already have
+    # tracemalloc enabled.  If tracing was already active, leave it active for
+    # the caller (measure_resources owns it in that case).
+    started_tracing = False
+    if mem_bytes is not None and not tracemalloc.is_tracing():
+        tracemalloc.start()
+        started_tracing = True
+
+    try:
+        return _dpll_solve_with_context(
+            clauses=clauses,
+            vm=vm,
+            use_pure_literal=use_pure_literal,
+            deadline=deadline,
+            mem_bytes=mem_bytes,
+            record_trace=record_trace,
+            max_trace_events=max_trace_events,
+        )
+    finally:
+        if started_tracing:
+            tracemalloc.stop()
+
+
+def _dpll_solve_with_context(
+    clauses: Sequence[Clause],
+    vm: VariableManager | None,
+    use_pure_literal: bool,
+    deadline: float | None,
+    mem_bytes: int | None,
+    record_trace: bool,
+    max_trace_events: int,
+) -> DPLLResult:
     ctx = _DPLLContext(
         vm=vm,
         use_pure_literal=use_pure_literal,

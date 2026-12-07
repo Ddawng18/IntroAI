@@ -16,7 +16,7 @@ from Source.models import (
     Status,
     load_board_file,
 )
-from Source.validator import validate_witness_models
+from Source.validator import validate_run
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -98,7 +98,7 @@ def _run_algorithm(
             record_trace=args.trace,
             save_sat_path=args.save_sat,
         )
-        output.validation = validate_witness_models(board, witnesses)
+        output.validation = validate_run(board, output, witnesses)
         return output
 
     if algo == "backtracking":
@@ -108,12 +108,17 @@ def _run_algorithm(
             memory_limit_mb=args.memory_limit,
             record_trace=args.trace,
         )
-        output.validation = validate_witness_models(board, witnesses)
+        output.validation = validate_run(board, output, witnesses)
         return output
 
     if algo == "local":
-        output = solve_with_local_rules(board, record_trace=args.trace)
-        output.validation = validate_witness_models(board, [])
+        output = solve_with_local_rules(
+            board,
+            timeout_sec=args.timeout,
+            memory_limit_mb=args.memory_limit,
+            record_trace=args.trace,
+        )
+        output.validation = validate_run(board, output, [])
         return output
 
     return SolverOutput(
@@ -126,6 +131,16 @@ def _run_algorithm(
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Keep JSON output valid UTF-8 even when the host console uses a legacy
+    # code page (e.g. cp932 on Japanese Windows).
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (AttributeError, OSError, ValueError):
+                pass
+
     parser = build_parser()
     args = parser.parse_args(argv)
 

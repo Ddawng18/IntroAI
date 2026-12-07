@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Sequence
 
-from Source.models import BoardInput, ValidationReport
+from Source.models import BoardInput, SolverOutput, Status, ValidationReport
 
 
 def validate_assignment(
@@ -67,9 +67,9 @@ def validate_witness_models(
     """Validate every witness assignment returned during a solver run."""
     if not models:
         return ValidationReport(
-            checked=True,
-            valid=True,
-            details="No SAT witness models to validate (e.g., UNSAT/local-only run).",
+            checked=False,
+            valid=None,
+            details="No SAT witness models to validate (UNSAT/TIMEOUT or a non-SAT baseline).",
         )
 
     for idx, model in enumerate(models):
@@ -86,3 +86,29 @@ def validate_witness_models(
         valid=True,
         details=f"Validated {len(models)} witness assignment(s) against all clues.",
     )
+
+
+def validate_run(
+    board: BoardInput,
+    output: SolverOutput,
+    models: Sequence[dict[str, bool]],
+) -> ValidationReport:
+    """Validate witnesses only for a completed SAT result.
+
+    UNSAT/TIMEOUT/OUT_OF_MEMORY and incomplete local runs produce no
+    conclusion that a witness validator can confirm, so their validation
+    status is explicitly N/A rather than a misleading PASS.
+    """
+    if output.status != Status.SAT:
+        return ValidationReport(
+            checked=False,
+            valid=None,
+            details=f"No validation: solver status is {output.status.value}.",
+        )
+    if not models:
+        return ValidationReport(
+            checked=False,
+            valid=None,
+            details="No witness models were returned for this SAT result.",
+        )
+    return validate_witness_models(board, models)

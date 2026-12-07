@@ -8,5 +8,6 @@
     "0000",
     "121?",
     "????"
-  ]
+  ],
+  "description_vi": "Mẫu 1-2-1 cổ điển: luật cục bộ bỏ sót; DPLL chứng minh (3,0)=MINE, (3,1)=SAFE, (3,2)=MINE."
 }

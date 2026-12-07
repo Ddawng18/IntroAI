@@ -11,5 +11,6 @@
     "??????",
     "??????"
   ],
-  "total_mines": 5
+  "total_mines": 5,
+  "description_vi": "T=5; bộ đếm tuần tự; DPLL ra 5 SAFE + 4 MINE; luật cục bộ ra 0."
 }

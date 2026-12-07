@@ -15,6 +15,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "Both KB ∧ M_0_2 and KB ∧ ¬M_0_2 are SAT."
       }
     },
@@ -25,6 +26,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_0_3 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -35,6 +37,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_0_4 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -45,6 +48,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "Both KB ∧ M_1_2 and KB ∧ ¬M_1_2 are SAT."
       }
     },
@@ -55,6 +59,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_1_3 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -65,6 +70,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_1_4 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -75,6 +81,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "Both KB ∧ M_2_0 and KB ∧ ¬M_2_0 are SAT."
       }
     },
@@ -85,6 +92,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "Both KB ∧ M_2_1 and KB ∧ ¬M_2_1 are SAT."
       }
     },
@@ -95,6 +103,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_2_2 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -105,6 +114,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_2_3 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -115,6 +125,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_2_4 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -125,6 +136,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_3_0 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -135,6 +147,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_3_1 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -145,6 +158,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_3_2 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -155,6 +169,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_3_3 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -165,6 +180,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_3_4 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -175,6 +191,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_4_0 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -185,6 +202,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_4_1 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -195,6 +213,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_4_2 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -205,6 +224,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_4_3 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -215,6 +235,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_4_4 is UNSAT (proved safe by contradiction)."
       }
     }
@@ -222,7 +243,8 @@
   "summary": {
     "safe_count": 17,
     "mine_count": 0,
-    "unknown_count": 4
+    "unknown_count": 4,
+    "classified": true
   },
   "metrics": {
     "num_variables": 445,
@@ -230,12 +252,14 @@
     "sat_calls": 43,
     "propagations": 11777,
     "branches": 61,
-    "time_ms": 1904.413,
-    "peak_ram_kb": 529.349
+    "time_ms": 4293.142,
+    "peak_ram_kb": 554.692
   },
   "validation": {
     "checked": true,
     "valid": true,
     "details": "Validated 26 witness assignment(s) against all clues."
-  }
+  },
+  "scope": "full_kb",
+  "complete": true
 }

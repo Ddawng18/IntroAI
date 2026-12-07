@@ -51,24 +51,50 @@ def _write_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+VI_DESCRIPTIONS = {
+    "bench_01_4x4_local_easy.json": "Bảng 4×4: luật cục bộ suy ra 2 ô SAFE, DPLL suy ra 3 ô SAFE; không suy ra toàn bộ biên.",
+    "bench_02_4x4_sat_only_121.json": "Mẫu 1-2-1 cổ điển: luật cục bộ bỏ sót; DPLL chứng minh (3,0)=MINE, (3,1)=SAFE, (3,2)=MINE.",
+    "bench_03_4x4_unsat_indirect.json": "Không ô nào vi phạm cục bộ, nhưng tổ hợp (1,0)=1, (1,1)=2, (1,2)=0 vô nghiệm.",
+    "bench_04_5x5_ambiguous_unknown.json": "Bảng 5×5 có SAFE, MINE và UNKNOWN thật; cả hai giá trị đều có mô hình.",
+    "bench_05_5x5_total_mines_deduction.json": "T=2; luật cục bộ không suy ra được, DPLL dùng tổng mìn suy ra 17 SAFE.",
+    "bench_06_5x5_sat_only_1221.json": "Mẫu 1-2-2-1 thực sự chỉ SAT: luật cục bộ chỉ ra (1,4)=SAFE; DPLL ra 4 SAFE + 2 MINE.",
+    "bench_07_6x6_mixed_flags.json": "Bảng 6×6 có cờ F hợp lệ; kiểm tra trừ cờ và biên.",
+    "bench_08_6x6_with_total_mines.json": "T=5; bộ đếm tuần tự; DPLL ra 5 SAFE + 4 MINE; luật cục bộ ra 0.",
+    "bench_09_7x7_sat_frontier.json": "Biên 7×7 nhiều ô số; so sánh DPLL và luật cục bộ.",
+    "bench_10_7x7_unsat_total_mines.json": "T=2 mâu thuẫn toàn cục; DPLL/quay lui UNSAT, cổng luật cục bộ cũng UNSAT.",
+    "bench_11_8x8_mixed_no_T.json": "8×8 không T, có ô biệt lập; DPLL 6/2/33, luật cục bộ 5/2/34.",
+    "bench_12_8x8_with_T.json": "8×8 T=9; DPLL hết thời gian 30 s, quay lui giải 8/3/22.",
+    "bench_13_10x10_frontier_no_T.json": "10×10 không T, 52 UNKNOWN; DPLL 9/5/52.",
+    "bench_14_10x10_with_T_flags.json": "10×10 T=12, 2 cờ; DPLL và quay lui TIMEOUT; luật cục bộ 9/2/43 nhưng không đầy đủ.",
+    "bench_15_4x4_contradictory_flag.json": "Cờ F kề ô 0: KB vô nghiệm; không phân loại ô.",
+    "bench_16_4x4_zero_total_mines.json": "T=0 nhưng ô số 1 cần mìn: KB vô nghiệm; cổng luật cục bộ dừng.",
+    "invalid_board.json": "Bảng sai ký tự X và không chữ nhật; đầu vào không hợp lệ.",
+}
+
+
 def generate_all_benchmarks(tests_dir: Path = Path("tests")) -> list[Path]:
     created: list[Path] = []
 
     def add_case(filename: str, payload: dict) -> None:
+        payload = dict(payload)
+        payload.setdefault("description_vi", VI_DESCRIPTIONS.get(filename, payload.get("description", "")))
         p = tests_dir / filename
         _write_json(p, payload)
         created.append(p)
 
-    # 1. 4x4 local easy (with flags, no T)
+    # 1. 4x4 local-partial board (with a flag, no T)
     mines_1 = {(0, 3), (3, 0), (3, 3)}
     opened_1 = _rect(0, 2, 0, 2)
     add_case(
         "bench_01_4x4_local_easy.json",
         {
             "name": "bench_01_4x4_local_easy",
-            "category": "deterministic_local",
+            "category": "local_partial",
             "source": "Synthetic ground-truth 4x4 board (3 mines)",
-            "description": "4x4 board where iterative local rules and SAT both deduce all frontier cells.",
+            "description": (
+                "4x4 board where local rules infer 2 SAFE cells and DPLL infers 3 SAFE cells; "
+                "neither deduces every frontier cell."
+            ),
             "board": _build_board_from_ground_truth(4, 4, mines_1, opened_1, flagged={(0, 3)}),
         },
     )
@@ -139,18 +165,21 @@ def generate_all_benchmarks(tests_dir: Path = Path("tests")) -> list[Path]:
         },
     )
 
-    # 6. 5x5 SAT-only 1-2-2-1 pattern
+    # 6. 5x5 SAT-only 1-2-2-1 pattern; the row-1 right end has no 0 clue.
     add_case(
         "bench_06_5x5_sat_only_1221.json",
         {
             "name": "bench_06_5x5_sat_only_1221",
             "category": "sat_only_pattern",
             "source": "Classic Minesweeper 1-2-2-1 pattern embedded in 5x5 board",
-            "description": "1-2-2-1 frontier where local rules infer nothing, while DPLL deduces mines at (3,1) and (3,2) and safe at (3,0), (3,3).",
+            "description": (
+                "1-2-2-1 frontier with a boundary 0; local rules infer only (1,4)=SAFE, "
+                "while DPLL proves 4 SAFE + 2 MINE frontier cells."
+            ),
             "board": [
                 "00000",
-                "00000",
-                "12210",
+                "1221?",
+                "?????",
                 "?????",
                 "?????",
             ],
@@ -289,7 +318,32 @@ def generate_all_benchmarks(tests_dir: Path = Path("tests")) -> list[Path]:
         },
     )
 
-    # 15. Invalid input test case (for INVALID status verification)
+    # 15. Contradictory flag: a verified flag is adjacent to an opened 0.
+    add_case(
+        "bench_15_4x4_contradictory_flag.json",
+        {
+            "name": "bench_15_4x4_contradictory_flag",
+            "category": "unsat_contradictory_flag",
+            "source": "Synthetic 4x4 board with flag adjacent to a 0 clue",
+            "description": "Flag F at (0,1) contradicts opened 0 at (0,0); full KB is UNSAT.",
+            "board": ["0F??", "????", "????", "????"],
+        },
+    )
+
+    # 16. T=0 with a clue that requires a mine: full KB is UNSAT, local gate must stop.
+    add_case(
+        "bench_16_4x4_zero_total_mines.json",
+        {
+            "name": "bench_16_4x4_zero_total_mines",
+            "category": "unsat_zero_total",
+            "source": "Synthetic 4x4 board with opened 1 and total_mines=0",
+            "description": "total_mines=0 contradicts opened 1; full KB is UNSAT and local rules must not claim a mine.",
+            "board": ["1???", "????", "????", "????"],
+            "total_mines": 0,
+        },
+    )
+
+    # 17. Invalid input test case (for INVALID status verification)
     add_case(
         "invalid_board.json",
         {

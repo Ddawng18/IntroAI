@@ -1,162 +1,298 @@
-# P04 -- Minesweeper Logic Solver
+# P04 — Minesweeper Logic Solver
 
-Chương trình suy luận Minesweeper bằng cơ sở tri thức mệnh đề (Propositional KB), mã hóa CNF (`ExactlyK` & Sequential Counter), tự cài đặt **DPLL SAT Solver** và so sánh với hai thuật toán đối chứng (**Exhaustive Backtracking** và **Local Rules**).
+A self-contained propositional-logic Minesweeper solver for **CSC14003 — Introduction to AI, Project P04**. It builds a propositional knowledge base (KB), encodes `ExactlyK` as CNF, implements **DPLL from scratch**, and compares DPLL with **exhaustive backtracking** and **local rules**. Local rules are deliberately incomplete and are gated by one full-KB satisfiability check, so they cannot present a false proof on an UNSAT input.
 
-## 1. Cấu trúc thư mục
+No packaged SAT solver (PySAT, pycosat, Z3, etc.) is used for primary results. Core runtime code uses the Python standard library only.
+
+---
+
+## 1. Logical model
+
+For each cell `(r, c)`, `M_r_c` is true iff the cell contains a mine. Input characters:
+
+| Character | Meaning | KB contribution |
+|---|---|---|
+| `?` | unopened | variable only |
+| `F` | verified flag | unit `(M_r_c)` |
+| `0`..`8` | opened clue | unit `(¬M_r_c)` + `ExactlyK(neighbours, k)` |
+
+Only valid in-board neighbours count: 3 at a corner, 5 on an edge, 8 in the interior.
+
+### 1.1 ExactlyK
+
+For scope `X` of size `n`:
+
+- `AtMostK(X,k)` = for every subset of size `k+1`, at least one literal is false.
+- `AtLeastK(X,k)` = for every subset of size `n−k+1`, at least one literal is true.
+- `ExactlyK = AtLeastK ∧ AtMostK`.
+
+For `ExactlyK([M00,M01,M02],1)`:
+
+1. `(M00 ∨ M01 ∨ M02)`
+2. `(¬M00 ∨ ¬M01)`
+3. `(¬M00 ∨ ¬M02)`
+4. `(¬M01 ∨ ¬M02)`
+
+Exactly one true literal satisfies all four; zero fails clause 1; two or more fail one of clauses 2–4.
+
+### 1.2 Total mines and sequential counter
+
+When `total_mines=T` is supplied, add `ExactlyK(U_all, T−|F|)` over all `?` cells. For more than 8 unknowns, use the Sinz (2005) sequential counter with `s[i][j]` = “at least `j` of the first `i` literals are true”. `AtLeastK(X,k)` is encoded as `AtMostK(¬X,n−k)`. The counter is `O(n·k)` clauses and is equisatisfiable; auxiliary variables are existentially quantified. The test suite checks the projection with truth tables.
+
+If `T` is absent, no global cardinality constraint is added; isolated `?` cells remain `UNKNOWN`. If `T` conflicts with flags/clues, the KB is UNSAT and no cell is classified.
+
+---
+
+## 2. Architecture
 
 ```text
-.
-├── main.py                  # Điểm vào CLI chính
-├── requirements.txt         # Thư viện phụ trợ (core dùng Python stdlib)
-├── README.md                # Tài liệu hướng dẫn và schema JSON
-├── Source/
-│   ├── __init__.py
-│   ├── models.py            # Schema dữ liệu và kiểm tra đầu vào (INVALID)
-│   ├── metrics.py           # Đo thời gian (ms) và peak RAM (KB)
-│   ├── cnf.py               # Quản lý biến & mã hóa CNF (Subset & Sequential Counter)
-│   ├── kb.py                # Xây dựng Knowledge Base từ bảng Minesweeper
-│   ├── dpll.py              # DPLL SAT Solver tự cài đặt (UP, Pure Literal, Trace)
-│   ├── entailment.py        # Suy luận SAFE/MINE/UNKNOWN bằng 2 truy vấn SAT
-│   ├── baselines.py         # Thuật toán đối chứng: Exhaustive Backtracking & Local Rules
-│   ├── validator.py         # Bộ kiểm chứng độc lập assignment với toàn bộ clue
-│   ├── generate_tests.py    # Sinh bộ 14 benchmark (4x4..10x10) + test INVALID
-│   ├── benchmark.py         # Chạy thực nghiệm đồng nhất, xuất JSON/CSV/MD và biểu đồ SVG
-│   ├── gui.py               # Local Web GUI tương tác + phát lại từng bước (+10 điểm cộng)
-│   ├── gui_static/index.html# Giao diện web thuần HTML/CSS/JS (không cần cài thư viện ngoài)
-│   └── cli.py               # Giao diện dòng lệnh
-├── tests/                   # Bộ test JSON (tối thiểu 12 bảng 4x4..10x10)
-└── outputs/                 # Kết quả chạy thực nghiệm (JSON/biểu đồ)
+main.py
+└── Source/cli.py
+    ├── models.py       schema, Status, output serialization
+    ├── cnf.py          VariableManager, subset/sequential ExactlyK
+    ├── kb.py           build_kb, scopes, isolated unknowns, T
+    ├── dpll.py         DPLL, UP, pure literal, branching, trace, limits
+    ├── entailment.py   base check + two queries per unknown
+    ├── baselines.py    backtracking + gated local rules
+    ├── validator.py    assignment validation / N/A policy
+    └── metrics.py      time / tracemalloc peak
+
+Source/benchmark.py             16-board runner (JSON/CSV/MD/SVG)
+Source/gui.py + gui_static/     local web GUI, same solver functions
+Source/generate_tests.py        deterministic board generator
+Source/generate_report.py       Report_VI.md → HTML → PDF
+tests/                          unit, oracle, CLI, benchmark, GUI tests
+outputs/                        current results and charts
+Report_EN.md / Report_VI.md     English draft / Vietnamese source
+Report.pdf                      final Vietnamese report
+AI_USAGE_NOTES.md               running AI-assistance log
+DEMO_SCRIPT.md                  3–5 minute demo
 ```
 
-## 2. Yêu cầu môi trường & cài đặt
+CLI, benchmark, and GUI call the same solver functions. The GUI contains no inference logic. The three orchestration layers use the same `validate_run` policy.
 
-- Python >= 3.10 (lõi thuật toán không dùng thư viện SAT đóng gói).
-- Cài đặt thư viện tùy chọn cho kiểm thử & vẽ biểu đồ:
+---
 
-```bash
-pip install -r requirements.txt
-```
-
-## 3. Schema JSON
-
-### 3.1. Đầu vào (Input JSON)
-
-Tọa độ đánh từ `0` theo dạng `(row, col)`.
+## 3. Input schema
 
 ```json
 {
-  "board": [
-    "1?"
-  ],
+  "board": ["1?"],
   "total_mines": 1
 }
 ```
 
-- `board` *(bắt buộc)*: danh sách chuỗi có độ dài bằng nhau, mỗi ký tự thuộc:
-  - `?`: ô chưa mở
-  - `F`: ô đã cắm cờ (xác thực là mìn)
-  - `0`..`8`: ô đã mở với số mìn trong 8 ô lân cận hợp lệ
-- `total_mines` *(tùy chọn)*: số nguyên trong đoạn `[0, H * W]` hoặc `null` / bỏ qua nếu không biết tổng số mìn.
-- Input sai cú pháp JSON, bảng rỗng/không chữ nhật, ký tự lạ, hoặc `total_mines` ngoài miền hợp lệ sẽ trả về `status: "INVALID"`.
+- `board` (required): non-empty list of equal-length strings over `?`, `F`, `0..8`.
+- `total_mines` (optional): integer in `[0, H*W]`, or `null`/omitted.
+- Invalid JSON/UTF-8, missing/ragged/empty board, bad char, directory path, or out-of-range `T` → `status="INVALID"`.
 
-### 3.2. Đầu ra (Output JSON)
+---
+
+## 4. Output schema
+
+A single run returns:
 
 ```json
 {
   "algorithm": "dpll",
-  "status": "SAT | UNSAT | TIMEOUT | OUT_OF_MEMORY | INVALID",
+  "status": "SAT",
   "error": null,
   "board_size": [1, 2],
   "total_mines": 1,
   "inferences": {
     "(0,1)": {
-      "row": 0,
-      "col": 1,
-      "conclusion": "SAFE | MINE | UNKNOWN",
+      "row": 0, "col": 1, "conclusion": "MINE",
       "evidence": {
-        "query_mine": "SAT | UNSAT",
-        "query_safe": "SAT | UNSAT",
-        "reason": "...",
-        "trace": []
+        "query_mine": "SAT", "query_safe": "UNSAT",
+        "kind": "SAT_QUERY",
+        "reason": "KB ∧ ¬M_0_1 is UNSAT (proved mine by contradiction)."
       }
     }
   },
-  "summary": {
-    "safe_count": 0,
-    "mine_count": 1,
-    "unknown_count": 0
-  },
-  "metrics": {
-    "num_variables": 0,
-    "num_clauses": 0,
-    "sat_calls": 0,
-    "propagations": 0,
-    "branches": 0,
-    "time_ms": 0.0,
-    "peak_ram_kb": 0.0
-  },
-  "validation": {
-    "checked": true,
-    "valid": true,
-    "details": null
-  }
+  "summary": {"safe_count": 0, "mine_count": 1, "unknown_count": 0, "classified": true},
+  "metrics": {"num_variables": 2, "num_clauses": 2, "sat_calls": 3,
+              "propagations": 4, "branches": 0, "time_ms": 0.3, "peak_ram_kb": 6.8},
+  "validation": {"checked": true, "valid": true, "details": "..."},
+  "scope": "full_kb",
+  "complete": true
 }
 ```
 
-## 4. Mã hóa KB & CNF
+- `status ∈ {SAT, UNSAT, TIMEOUT, OUT_OF_MEMORY, INVALID}`.
+- `conclusion ∈ {SAFE, MINE, UNKNOWN}`.
+- `evidence.kind ∈ {SAT_QUERY, ENUMERATION, LOCAL_RULE}`. Local uses `LOCAL_RULE`, `query_mine/query_safe="N/A"`, `scope="clue_only"`, `complete=false` for SAT.
+- `validation.valid` is true/false only when assignments were checked. UNSAT/TIMEOUT/OOM/local runs are `null` (N/A), not PASS.
+- `--algo all` returns `{"results": [dpll, backtracking, local]}`.
+- `--save-sat PATH` writes DPLL base/query models.
 
-- **Biến mệnh đề:** Mỗi ô $(r, c)$ ứng với biến $M_{r,c}$ (`True` = có mìn). Ô đã mở `0..8` thêm mệnh đề đơn vị $\neg M_{r,c}$; ô cờ `F` thêm $M_{r,c}$.
-- **Ràng buộc cục bộ `ExactlyK` ($n \le 8$ ô lân cận):** Mã hóa bằng liệt kê tập con:
-  - $\text{AtLeastK}(X, k)$: mọi tập con kích thước $n - k + 1$ phải có ít nhất 1 biến `True`.
-  - $\text{AtMostK}(X, k)$: mọi tập con kích thước $k + 1$ phải có ít nhất 1 biến `False`.
-  - **Ví dụ `ExactlyK([M_0_0, M_0_1, M_0_2], k = 1)`** (4 mệnh đề):
-    1. $(M_{0,0} \lor M_{0,1} \lor M_{0,2})$ *(ít nhất 1 mìn)*
-    2. $(\neg M_{0,0} \lor \neg M_{0,1})$ *(không cùng là mìn)*
-    3. $(\neg M_{0,0} \lor \neg M_{0,2})$
-    4. $(\neg M_{0,1} \lor \neg M_{0,2})$
-- **Ràng buộc tổng số mìn `T` (tùy chọn):** Khi số ô `?` $> 8$, sử dụng **Sinz (2005) Sequential Counter** để giữ số mệnh đề ở mức $O(n \cdot k)$ thay vì bùng nổ tổ hợp $\binom{n}{k}$, kết hợp đối ngẫu $\text{AtLeastK}(X, k) \equiv \text{AtMostK}(\neg X, n - k)$.
-- **Khi không biết `T`:** Không thêm ràng buộc toàn cục; các ô `?` biệt lập (không kề ô số nào) được đánh dấu là `isolated_unknowns` và không bị đoán mò.
-- Kiểm chứng tương đương CNF bằng unit test:
+---
 
-```bash
-python3 -m unittest discover -s tests -p "test_*.py" -v
+## 5. DPLL
+
+`Source/dpll.py` implements:
+
+1. Batch unit propagation, conflict detection, simplification to fixpoint.
+2. Pure literal elimination (optional, default on).
+3. MOMs-style branching on shortest clauses, deterministic tie-break.
+4. Chronological backtracking.
+5. Deadline and optional `tracemalloc` memory limit; overflow returns TIMEOUT/OUT_OF_MEMORY, never UNSAT.
+
+```text
+DPLL(clauses, assignment, depth):
+    check_limits()
+    (clauses, assignment) = UNIT_PROPAGATE(clauses, assignment)
+    if conflict: return UNSAT
+    if clauses empty: return SAT(assignment)
+    if use_pure_literal:
+        (clauses, assignment) = ELIMINATE_PURE_LITERALS(clauses, assignment)
+        if clauses empty: return SAT(assignment)
+    lit = CHOOSE_MOST_FREQUENT_IN_SHORTEST_CLAUSES(clauses)
+    for candidate in (lit, -lit):
+        next = SIMPLIFY(clauses, candidate)
+        if next != conflict:
+            result = DPLL(next, assignment ∪ {candidate}, depth+1)
+            if result is SAT: return result
+    return UNSAT
 ```
 
-## 5. Cách chạy CLI
+Every SAT model is checked by the validator against all clues, flags, and `T`.
+
+---
+
+## 6. Entailment
+
+For every `?` cell `x`:
+
+| `KB ∧ M_x` | `KB ∧ ¬M_x` | Result |
+|---|---|---|
+| UNSAT | SAT | SAFE |
+| SAT | UNSAT | MINE |
+| SAT | SAT | UNKNOWN |
+| UNSAT | UNSAT | defensive UNSAT |
+
+The base KB is checked first. UNSAT → no inferences; TIMEOUT/OOM → same status, no inferences. This avoids ex falso and prevents a timeout from being reported as UNSAT. A single SAT model is never used to claim SAFE/MINE.
+
+---
+
+## 7. Baselines and validator
+
+### 7.1 Exhaustive backtracking
+
+Enumerates assignments over constrained unknown cells, prunes with per-clue bounds and `T`, and classifies a cell only if all valid models agree. Complete but exponential; returns TIMEOUT/OOM without conclusions.
+
+### 7.2 Local rules (gated, incomplete)
+
+Applies exactly two P04 rules:
+
+1. clue needs 0 more mines → unknown neighbours SAFE;
+2. clue needs as many mines as unknown neighbours → all MINE;
+3. count outside `[0, |unknown neighbours|]` → local contradiction.
+
+Before local inference, one full-KB DPLL base check runs:
+
+- UNSAT → local returns UNSAT, no inferences;
+- TIMEOUT/OOM → same status, no inferences;
+- SAT → local rules run; remaining cells UNKNOWN.
+
+Local does not use `T` to infer cells. It is incomplete, `scope="clue_only"`, `complete=false` for SAT, `evidence.kind="LOCAL_RULE"`, query fields `N/A`. The gate's one DPLL call is included in local timing and `sat_calls`.
+
+### 7.3 Validator
+
+`validate_assignment` checks opened cells false, flags true, every clue count, and `T`. `validate_run` returns true only for a SAT run with checked witnesses; UNSAT/TIMEOUT/OOM/local runs are N/A.
+
+---
+
+## 8. Metrics
+
+| Metric | DPLL | Backtracking | Local (gated) |
+|---|---|---|---|
+| `num_variables` | CNF variables + aux | constrained search cells | full-KB CNF variables |
+| `num_clauses` | CNF clauses | clue constraints | full-KB CNF clauses |
+| `sat_calls` | base + 2 per unknown | 0 | 1 gate call (0 if direct contradiction) |
+| `propagations` | unit assignments | 0 (pruning only) | gate propagations + rule firings |
+| `branches` | branch decisions | recursive nodes | gate branch decisions |
+| `time_ms` | build + all queries | search | build + gate + local loop |
+| `peak_ram_kb` | tracemalloc peak | tracemalloc peak | tracemalloc peak |
+
+`peak_ram_kb` is not process RSS. Do not compare raw columns without these definitions.
+
+---
+
+## 9. Install, run, test, benchmark, GUI
+
+Requires Python 3.10+ (verified on Python 3.12.5, Windows 11). Core/tests use the standard library. Report build needs `markdown` plus Chrome/Edge.
 
 ```bash
-python3 main.py --input tests/sample_mine.json --algo dpll --trace
+pip install -r requirements.txt
+
+python -m unittest discover -s tests -p "test_*.py" -v
+
+python main.py --input tests/sample_mine.json --algo dpll --trace
+python main.py --input tests/sample_safe.json --algo dpll
+python main.py --input tests/invalid_board.json --algo dpll
+python main.py --input tests/bench_05_5x5_total_mines_deduction.json --algo all
+python main.py --input tests/bench_02_4x4_sat_only_121.json --algo dpll \
+  --trace --save-sat outputs/sat_log.json --output outputs/result.json
+python main.py --gui
 ```
 
-Các tùy chọn chính:
-- `--input, -i`: đường dẫn file JSON đầu vào (bắt buộc).
-- `--output, -o`: đường dẫn file JSON lưu kết quả đầu ra.
-- `--algo`: `dpll` (mặc định), `backtracking`, `local`, hoặc `all`.
-- `--timeout`: giới hạn thời gian (giây, mặc định `30.0`).
-- `--memory-limit`: giới hạn bộ nhớ (MB, tùy chọn).
-- `--save-sat`: đường dẫn lưu kết quả truy vấn SAT và assignment.
-- `--trace`: xuất chi tiết vết suy luận / proof-by-contradiction.
-- `--no-pure-literal`: tắt tối ưu Pure Literal trong DPLL.
-- `--gui`: mở giao diện GUI tương tác + phát lại từng bước suy luận (mặc định tại `http://127.0.0.1:8765`, đổi cổng bằng `--port`).
+The GUI is Vietnamese, uses a 30 s / 256 MB default, and opens `http://127.0.0.1:8765`; use `--port 8766` if the port is busy.
+
+On Linux/macOS, `python3` may replace `python`.
 
 ```bash
-python3 main.py --gui
+python Source/generate_tests.py      # 16 boards + invalid fixture
+python -m Source.benchmark           # 30 s / 256 MB, 16 boards
+python Source/generate_report.py --lang vi
 ```
 
-## 6. Tái lập toàn bộ thí nghiệm
+---
 
-```bash
-# 1. Chạy toàn bộ unit test & cross-check DPLL vs Backtracking
-python3 -m unittest discover -s tests -p "test_*.py" -v
+## 10. Current experiments
 
-# 2. (Tùy chọn) Sinh lại 14 bảng benchmark (4x4..10x10) và test INVALID
-python3 Source/generate_tests.py
+Environment: **Python 3.12.5, Windows 11 (10.0.26200), Intel64**, timeout **30 s**, memory **256 MB**, 16 valid boards.
 
-# 3. Chạy thực nghiệm đồng nhất và xuất bảng + biểu đồ vào outputs/
-python3 -m Source.benchmark
-```
+| Algorithm | SAT | UNSAT | TIMEOUT | Note |
+|---|---:|---:|---:|---|
+| DPLL | 10 | 4 | 2 | complete; T-heavy boards timeout |
+| Backtracking | 11 | 4 | 1 | complete; 10×10 T board timeout |
+| Local (gated) | 12 | 4 | 0 | incomplete; N/A validation |
 
-Kết quả được lưu tại:
-- `outputs/experiment_summary.md` & `outputs/experiment_summary.csv` & `outputs/experiment_summary.json`
-- `outputs/per_board/<benchmark>_<algo>.json`
-- `outputs/charts/runtime_comparison.svg`, `inferred_cells_comparison.svg`, `branches_comparison.svg`
+Key examples:
+
+| Board | T | DPLL | Backtracking | Local | Lesson |
+|---|---:|---|---|---|---|
+| `bench_02` | — | SAT 3/2 | SAT 3/2 | SAT 1/0 | true SAT-only 1-2-1 |
+| `bench_06` | — | SAT 4/2 | SAT 4/2 | SAT 1/0 | true SAT-only 1-2-2-1 |
+| `bench_05` | 2 | SAT 17/0 (4.29 s) | SAT 17/0 (0.010 s) | SAT 0/0 (0.186 s) | T unlocks global SAFE |
+| `bench_08` | 5 | SAT 5/4 (6.09 s) | SAT 5/4 (0.008 s) | SAT 0/0 (0.180 s) | counter overhead |
+| `bench_10` | 2 | UNSAT | UNSAT | UNSAT | global T contradiction |
+| `bench_12` | 9 | TIMEOUT | SAT 8/3 | SAT 8/3 | backtracking wins |
+| `bench_14` | 12 | TIMEOUT | TIMEOUT | SAT 9/2 (10.23 s) | both complete solvers time out |
+| `bench_15` | — | UNSAT | UNSAT | UNSAT | contradictory flag |
+| `bench_16` | 0 | UNSAT | UNSAT | UNSAT | T=0 with clue 1 |
+
+Full results: `outputs/experiment_summary.md`; full table in `Report.pdf` Appendix A.
+
+---
+
+## 11. Limitations
+
+- DPLL is plain Python (no watched literals/CDCL); T-heavy instances can time out.
+- Backtracking is exponential and times out on `bench_14`.
+- Local rules are incomplete and do not use `T` to infer cells.
+- `peak_ram_kb` is tracemalloc, not RSS.
+- SAT calls/propagations have different semantics per algorithm.
+- GUI is a local demo, not hardened.
+- `--save-sat` is DPLL-only.
+- Benchmark timings are machine-dependent; statuses at 30 s are the reproducible result.
+
+---
+
+## 12. Team, AI, references
+
+**Team:** Ddawng18, congbao2006, Phunguyen11-02. All three contributed equally, 100% each. Student IDs/full names: `[STUDENT_ID_1]` `[FULL_NAME_1]`, `[STUDENT_ID_2]` `[FULL_NAME_2]`, `[STUDENT_ID_3]` `[FULL_NAME_3]` (to be supplied). Verification is at the instructor’s discretion under P04 §7. No per-person code ownership is claimed.
+
+AI was used for study support, theory lookup (Sinz counter), test design, code review, and language editing. See `AI_USAGE_NOTES.md`. The final submitted report is the Vietnamese `Report.pdf`; `Report_EN.md` is the English working draft.
+
+References: Russell & Norvig (2020) Chapter 7; Sinz (2005) CP 2005; Wikipedia DPLL; Wikipedia Minesweeper.

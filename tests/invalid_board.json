@@ -6,5 +6,6 @@
     "01X",
     "??"
   ],
-  "total_mines": -1
+  "total_mines": -1,
+  "description_vi": "Bảng sai ký tự X và không chữ nhật; đầu vào không hợp lệ."
 }

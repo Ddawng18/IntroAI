@@ -1,3 +1,4 @@
 {
-  "board": ["0?"]
+  "board": ["0?"],
+  "description_vi": "Ví dụ tối thiểu: ô 0 cạnh một ô chưa mở, nên ô đó là SAFE."
 }

@@ -13,8 +13,9 @@
       "col": 5,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -23,8 +24,9 @@
       "col": 6,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -33,8 +35,9 @@
       "col": 7,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -43,8 +46,9 @@
       "col": 5,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -53,8 +57,9 @@
       "col": 6,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -63,8 +68,9 @@
       "col": 7,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -73,8 +79,9 @@
       "col": 5,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -83,8 +90,9 @@
       "col": 6,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -93,8 +101,9 @@
       "col": 7,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -103,8 +112,9 @@
       "col": 4,
       "conclusion": "MINE",
       "evidence": {
-        "query_mine": "SAT",
-        "query_safe": "UNSAT",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Local rule from (2,3)=1: 1 mines needed in 1 unknown neighbor(s)."
       }
     },
@@ -113,8 +123,9 @@
       "col": 5,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -123,8 +134,9 @@
       "col": 6,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -133,8 +145,9 @@
       "col": 7,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -143,8 +156,9 @@
       "col": 4,
       "conclusion": "SAFE",
       "evidence": {
-        "query_mine": "UNSAT",
-        "query_safe": "SAT",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Local rule from (3,3)=1: 0 mines remaining."
       }
     },
@@ -153,8 +167,9 @@
       "col": 5,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -163,8 +178,9 @@
       "col": 6,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -173,8 +189,9 @@
       "col": 7,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -183,8 +200,9 @@
       "col": 0,
       "conclusion": "SAFE",
       "evidence": {
-        "query_mine": "UNSAT",
-        "query_safe": "SAT",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Local rule from (4,0)=0: 0 mines remaining."
       }
     },
@@ -193,8 +211,9 @@
       "col": 1,
       "conclusion": "SAFE",
       "evidence": {
-        "query_mine": "UNSAT",
-        "query_safe": "SAT",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Local rule from (4,0)=0: 0 mines remaining."
       }
     },
@@ -203,8 +222,9 @@
       "col": 2,
       "conclusion": "MINE",
       "evidence": {
-        "query_mine": "SAT",
-        "query_safe": "UNSAT",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Local rule from (4,1)=1: 1 mines needed in 1 unknown neighbor(s)."
       }
     },
@@ -213,8 +233,9 @@
       "col": 3,
       "conclusion": "SAFE",
       "evidence": {
-        "query_mine": "UNSAT",
-        "query_safe": "SAT",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Local rule from (4,2)=1: 0 mines remaining."
       }
     },
@@ -223,8 +244,9 @@
       "col": 4,
       "conclusion": "SAFE",
       "evidence": {
-        "query_mine": "UNSAT",
-        "query_safe": "SAT",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Local rule from (4,3)=2: 0 mines remaining."
       }
     },
@@ -233,8 +255,9 @@
       "col": 5,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -243,8 +266,9 @@
       "col": 6,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -253,8 +277,9 @@
       "col": 7,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -263,8 +288,9 @@
       "col": 0,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -273,8 +299,9 @@
       "col": 1,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -283,8 +310,9 @@
       "col": 2,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -293,8 +321,9 @@
       "col": 3,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -303,8 +332,9 @@
       "col": 4,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -313,8 +343,9 @@
       "col": 5,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -323,8 +354,9 @@
       "col": 6,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -333,8 +365,9 @@
       "col": 7,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -343,8 +376,9 @@
       "col": 0,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -353,8 +387,9 @@
       "col": 1,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -363,8 +398,9 @@
       "col": 2,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -373,8 +409,9 @@
       "col": 3,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -383,8 +420,9 @@
       "col": 4,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -393,8 +431,9 @@
       "col": 5,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -403,8 +442,9 @@
       "col": 6,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     },
@@ -413,8 +453,9 @@
       "col": 7,
       "conclusion": "UNKNOWN",
       "evidence": {
-        "query_mine": "UNKNOWN",
-        "query_safe": "UNKNOWN",
+        "query_mine": "N/A",
+        "query_safe": "N/A",
+        "kind": "LOCAL_RULE",
         "reason": "Not deducible by local rules alone."
       }
     }
@@ -422,20 +463,23 @@
   "summary": {
     "safe_count": 5,
     "mine_count": 2,
-    "unknown_count": 34
+    "unknown_count": 34,
+    "classified": true
   },
   "metrics": {
-    "num_variables": 41,
-    "num_clauses": 23,
-    "sat_calls": 0,
-    "propagations": 7,
-    "branches": 0,
-    "time_ms": 0.99,
-    "peak_ram_kb": 16.002
+    "num_variables": 64,
+    "num_clauses": 63,
+    "sat_calls": 1,
+    "propagations": 40,
+    "branches": 1,
+    "time_ms": 6.676,
+    "peak_ram_kb": 26.789
   },
   "validation": {
-    "checked": true,
-    "valid": true,
-    "details": "No SAT witness models to validate (e.g., UNSAT/local-only run)."
-  }
+    "checked": false,
+    "valid": null,
+    "details": "No witness models were returned for this SAT result."
+  },
+  "scope": "clue_only",
+  "complete": false
 }

@@ -223,6 +223,7 @@ def solve_with_dpll(
                             query_safe=res_safe.status.value,
                             reason=reason,
                             trace=proof_trace,
+                            kind="SAT_QUERY",
                         ),
                     )
                     add_trace("infer", f"Cell {cell_key} -> {conclusion.value}: {reason}")
@@ -241,6 +242,8 @@ def solve_with_dpll(
         metrics=metrics,
         trace=trace_events,
         error=error_msg,
+        scope="full_kb",
+        complete=final_status in (Status.SAT, Status.UNSAT),
     )
     return output, witness_models
 

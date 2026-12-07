@@ -1,19 +1,19 @@
 {
   "environment": {
-    "python_version": "3.15.1",
-    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
-    "processor": "arm",
-    "timeout_sec": 5.0,
+    "python_version": "3.12.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "timeout_sec": 30.0,
     "memory_limit_mb": 256.0,
-    "num_benchmarks": 14
+    "num_benchmarks": 16
   },
   "benchmarks": [
     {
       "name": "bench_01_4x4_local_easy",
-      "file": "tests/bench_01_4x4_local_easy.json",
+      "file": "tests\\bench_01_4x4_local_easy.json",
       "size": "4x4",
       "total_mines": null,
-      "category": "deterministic_local",
+      "category": "local_partial",
       "source": "Synthetic ground-truth 4x4 board (3 mines)",
       "results": {
         "dpll": {
@@ -26,8 +26,8 @@
           "sat_calls": 13,
           "propagations": 171,
           "branches": 5,
-          "time_ms": 2.769,
-          "peak_ram_kb": 30.494,
+          "time_ms": 4.076,
+          "peak_ram_kb": 30.604,
           "valid": true
         },
         "backtracking": {
@@ -40,8 +40,8 @@
           "sat_calls": 0,
           "propagations": 0,
           "branches": 9,
-          "time_ms": 0.619,
-          "peak_ram_kb": 11.35,
+          "time_ms": 0.813,
+          "peak_ram_kb": 10.92,
           "valid": true
         },
         "local": {
@@ -49,20 +49,20 @@
           "safe": 2,
           "mine": 0,
           "unknown": 4,
-          "num_variables": 6,
-          "num_clauses": 9,
-          "sat_calls": 0,
-          "propagations": 2,
-          "branches": 0,
-          "time_ms": 0.212,
-          "peak_ram_kb": 4.316,
-          "valid": true
+          "num_variables": 16,
+          "num_clauses": 27,
+          "sat_calls": 1,
+          "propagations": 17,
+          "branches": 1,
+          "time_ms": 0.969,
+          "peak_ram_kb": 10.32,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_02_4x4_sat_only_121",
-      "file": "tests/bench_02_4x4_sat_only_121.json",
+      "file": "tests\\bench_02_4x4_sat_only_121.json",
       "size": "4x4",
       "total_mines": null,
       "category": "sat_only_pattern",
@@ -78,8 +78,8 @@
           "sat_calls": 11,
           "propagations": 156,
           "branches": 3,
-          "time_ms": 1.913,
-          "peak_ram_kb": 19.072,
+          "time_ms": 2.879,
+          "peak_ram_kb": 20.213,
           "valid": true
         },
         "backtracking": {
@@ -92,8 +92,8 @@
           "sat_calls": 0,
           "propagations": 0,
           "branches": 7,
-          "time_ms": 0.524,
-          "peak_ram_kb": 7.279,
+          "time_ms": 0.702,
+          "peak_ram_kb": 7.287,
           "valid": true
         },
         "local": {
@@ -101,20 +101,20 @@
           "safe": 1,
           "mine": 0,
           "unknown": 4,
-          "num_variables": 5,
-          "num_clauses": 11,
-          "sat_calls": 0,
-          "propagations": 1,
-          "branches": 0,
-          "time_ms": 0.173,
-          "peak_ram_kb": 2.553,
-          "valid": true
+          "num_variables": 16,
+          "num_clauses": 24,
+          "sat_calls": 1,
+          "propagations": 16,
+          "branches": 1,
+          "time_ms": 0.994,
+          "peak_ram_kb": 9.406,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_03_4x4_unsat_indirect",
-      "file": "tests/bench_03_4x4_unsat_indirect.json",
+      "file": "tests\\bench_03_4x4_unsat_indirect.json",
       "size": "4x4",
       "total_mines": null,
       "category": "unsat_indirect",
@@ -130,9 +130,9 @@
           "sat_calls": 1,
           "propagations": 11,
           "branches": 0,
-          "time_ms": 0.225,
-          "peak_ram_kb": 7.258,
-          "valid": true
+          "time_ms": 0.457,
+          "peak_ram_kb": 7.789,
+          "valid": null
         },
         "backtracking": {
           "status": "UNSAT",
@@ -144,29 +144,29 @@
           "sat_calls": 0,
           "propagations": 0,
           "branches": 4,
-          "time_ms": 0.248,
-          "peak_ram_kb": 3.836,
-          "valid": true
+          "time_ms": 0.529,
+          "peak_ram_kb": 3.516,
+          "valid": null
         },
         "local": {
           "status": "UNSAT",
           "safe": 0,
           "mine": 0,
           "unknown": 0,
-          "num_variables": 8,
-          "num_clauses": 8,
-          "sat_calls": 0,
-          "propagations": 4,
+          "num_variables": 16,
+          "num_clauses": 16,
+          "sat_calls": 1,
+          "propagations": 11,
           "branches": 0,
-          "time_ms": 0.127,
-          "peak_ram_kb": 1.643,
-          "valid": true
+          "time_ms": 0.466,
+          "peak_ram_kb": 8.117,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_04_5x5_ambiguous_unknown",
-      "file": "tests/bench_04_5x5_ambiguous_unknown.json",
+      "file": "tests\\bench_04_5x5_ambiguous_unknown.json",
       "size": "5x5",
       "total_mines": null,
       "category": "mixed_unknown",
@@ -182,8 +182,8 @@
           "sat_calls": 29,
           "propagations": 478,
           "branches": 19,
-          "time_ms": 7.374,
-          "peak_ram_kb": 67.646,
+          "time_ms": 10.751,
+          "peak_ram_kb": 69.068,
           "valid": true
         },
         "backtracking": {
@@ -196,8 +196,8 @@
           "sat_calls": 0,
           "propagations": 0,
           "branches": 10,
-          "time_ms": 0.922,
-          "peak_ram_kb": 13.674,
+          "time_ms": 1.293,
+          "peak_ram_kb": 13.104,
           "valid": true
         },
         "local": {
@@ -205,20 +205,20 @@
           "safe": 4,
           "mine": 1,
           "unknown": 9,
-          "num_variables": 14,
-          "num_clauses": 11,
-          "sat_calls": 0,
-          "propagations": 5,
-          "branches": 0,
-          "time_ms": 0.409,
-          "peak_ram_kb": 6.424,
-          "valid": true
+          "num_variables": 25,
+          "num_clauses": 32,
+          "sat_calls": 1,
+          "propagations": 23,
+          "branches": 1,
+          "time_ms": 1.216,
+          "peak_ram_kb": 14.021,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_05_5x5_total_mines_deduction",
-      "file": "tests/bench_05_5x5_total_mines_deduction.json",
+      "file": "tests\\bench_05_5x5_total_mines_deduction.json",
       "size": "5x5",
       "total_mines": 2,
       "category": "global_total_mines",
@@ -234,8 +234,8 @@
           "sat_calls": 43,
           "propagations": 11777,
           "branches": 61,
-          "time_ms": 1904.413,
-          "peak_ram_kb": 529.349,
+          "time_ms": 4293.142,
+          "peak_ram_kb": 554.692,
           "valid": true
         },
         "backtracking": {
@@ -248,8 +248,8 @@
           "sat_calls": 0,
           "propagations": 0,
           "branches": 102,
-          "time_ms": 1.536,
-          "peak_ram_kb": 20.816,
+          "time_ms": 10.015,
+          "peak_ram_kb": 20.496,
           "valid": true
         },
         "local": {
@@ -257,20 +257,20 @@
           "safe": 0,
           "mine": 0,
           "unknown": 21,
-          "num_variables": 21,
-          "num_clauses": 4,
-          "sat_calls": 0,
-          "propagations": 0,
-          "branches": 0,
-          "time_ms": 0.391,
-          "peak_ram_kb": 7.924,
-          "valid": true
+          "num_variables": 445,
+          "num_clauses": 882,
+          "sat_calls": 1,
+          "propagations": 374,
+          "branches": 2,
+          "time_ms": 185.757,
+          "peak_ram_kb": 219.532,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_06_5x5_sat_only_1221",
-      "file": "tests/bench_06_5x5_sat_only_1221.json",
+      "file": "tests\\bench_06_5x5_sat_only_1221.json",
       "size": "5x5",
       "total_mines": null,
       "category": "sat_only_pattern",
@@ -278,51 +278,51 @@
       "results": {
         "dpll": {
           "status": "SAT",
-          "safe": 3,
+          "safe": 4,
           "mine": 2,
-          "unknown": 5,
+          "unknown": 10,
           "num_variables": 25,
-          "num_clauses": 29,
-          "sat_calls": 21,
-          "propagations": 384,
-          "branches": 0,
-          "time_ms": 4.459,
-          "peak_ram_kb": 46.742,
+          "num_clauses": 25,
+          "sat_calls": 33,
+          "propagations": 472,
+          "branches": 23,
+          "time_ms": 40.105,
+          "peak_ram_kb": 77.086,
           "valid": true
         },
         "backtracking": {
           "status": "SAT",
-          "safe": 3,
+          "safe": 4,
           "mine": 2,
-          "unknown": 5,
-          "num_variables": 5,
-          "num_clauses": 15,
+          "unknown": 10,
+          "num_variables": 6,
+          "num_clauses": 9,
           "sat_calls": 0,
           "propagations": 0,
-          "branches": 8,
-          "time_ms": 0.74,
-          "peak_ram_kb": 9.838,
+          "branches": 9,
+          "time_ms": 3.752,
+          "peak_ram_kb": 11.846,
           "valid": true
         },
         "local": {
           "status": "SAT",
-          "safe": 3,
-          "mine": 2,
-          "unknown": 5,
-          "num_variables": 10,
-          "num_clauses": 15,
-          "sat_calls": 0,
-          "propagations": 5,
-          "branches": 0,
-          "time_ms": 0.421,
-          "peak_ram_kb": 4.688,
-          "valid": true
+          "safe": 1,
+          "mine": 0,
+          "unknown": 15,
+          "num_variables": 25,
+          "num_clauses": 25,
+          "sat_calls": 1,
+          "propagations": 15,
+          "branches": 1,
+          "time_ms": 3.12,
+          "peak_ram_kb": 12.963,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_07_6x6_mixed_flags",
-      "file": "tests/bench_07_6x6_mixed_flags.json",
+      "file": "tests\\bench_07_6x6_mixed_flags.json",
       "size": "6x6",
       "total_mines": null,
       "category": "mixed_flags",
@@ -338,8 +338,8 @@
           "sat_calls": 37,
           "propagations": 825,
           "branches": 27,
-          "time_ms": 10.314,
-          "peak_ram_kb": 101.885,
+          "time_ms": 45.554,
+          "peak_ram_kb": 105.635,
           "valid": true
         },
         "backtracking": {
@@ -352,8 +352,8 @@
           "sat_calls": 0,
           "propagations": 0,
           "branches": 10,
-          "time_ms": 1.315,
-          "peak_ram_kb": 15.316,
+          "time_ms": 3.876,
+          "peak_ram_kb": 15.277,
           "valid": true
         },
         "local": {
@@ -361,20 +361,20 @@
           "safe": 5,
           "mine": 0,
           "unknown": 13,
-          "num_variables": 18,
-          "num_clauses": 16,
-          "sat_calls": 0,
-          "propagations": 5,
-          "branches": 0,
-          "time_ms": 0.487,
-          "peak_ram_kb": 7.598,
-          "valid": true
+          "num_variables": 36,
+          "num_clauses": 31,
+          "sat_calls": 1,
+          "propagations": 30,
+          "branches": 1,
+          "time_ms": 5.497,
+          "peak_ram_kb": 18.172,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_08_6x6_with_total_mines",
-      "file": "tests/bench_08_6x6_with_total_mines.json",
+      "file": "tests\\bench_08_6x6_with_total_mines.json",
       "size": "6x6",
       "total_mines": 5,
       "category": "global_total_mines",
@@ -390,8 +390,8 @@
           "sat_calls": 41,
           "propagations": 11471,
           "branches": 111,
-          "time_ms": 1034.262,
-          "peak_ram_kb": 385.158,
+          "time_ms": 6086.017,
+          "peak_ram_kb": 453.541,
           "valid": true
         },
         "backtracking": {
@@ -404,8 +404,8 @@
           "sat_calls": 0,
           "propagations": 0,
           "branches": 174,
-          "time_ms": 2.11,
-          "peak_ram_kb": 26.749,
+          "time_ms": 8.168,
+          "peak_ram_kb": 26.327,
           "valid": true
         },
         "local": {
@@ -413,20 +413,20 @@
           "safe": 0,
           "mine": 0,
           "unknown": 20,
-          "num_variables": 20,
-          "num_clauses": 16,
-          "sat_calls": 0,
-          "propagations": 0,
-          "branches": 0,
-          "time_ms": 0.406,
-          "peak_ram_kb": 7.645,
-          "valid": true
+          "num_variables": 416,
+          "num_clauses": 827,
+          "sat_calls": 1,
+          "propagations": 321,
+          "branches": 5,
+          "time_ms": 179.972,
+          "peak_ram_kb": 237.264,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_09_7x7_sat_frontier",
-      "file": "tests/bench_09_7x7_sat_frontier.json",
+      "file": "tests\\bench_09_7x7_sat_frontier.json",
       "size": "7x7",
       "total_mines": null,
       "category": "sat_frontier",
@@ -442,8 +442,8 @@
           "sat_calls": 61,
           "propagations": 1672,
           "branches": 100,
-          "time_ms": 26.302,
-          "peak_ram_kb": 237.916,
+          "time_ms": 114.416,
+          "peak_ram_kb": 247.877,
           "valid": true
         },
         "backtracking": {
@@ -456,8 +456,8 @@
           "sat_calls": 0,
           "propagations": 0,
           "branches": 25,
-          "time_ms": 1.816,
-          "peak_ram_kb": 27.205,
+          "time_ms": 7.101,
+          "peak_ram_kb": 26.291,
           "valid": true
         },
         "local": {
@@ -465,20 +465,20 @@
           "safe": 4,
           "mine": 2,
           "unknown": 24,
-          "num_variables": 30,
-          "num_clauses": 19,
-          "sat_calls": 0,
-          "propagations": 6,
-          "branches": 0,
-          "time_ms": 0.757,
-          "peak_ram_kb": 12.465,
-          "valid": true
+          "num_variables": 49,
+          "num_clauses": 57,
+          "sat_calls": 1,
+          "propagations": 34,
+          "branches": 2,
+          "time_ms": 7.16,
+          "peak_ram_kb": 24.894,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_10_7x7_unsat_total_mines",
-      "file": "tests/bench_10_7x7_unsat_total_mines.json",
+      "file": "tests\\bench_10_7x7_unsat_total_mines.json",
       "size": "7x7",
       "total_mines": 2,
       "category": "unsat_global_T",
@@ -494,9 +494,9 @@
           "sat_calls": 1,
           "propagations": 147,
           "branches": 1,
-          "time_ms": 20.607,
-          "peak_ram_kb": 226.657,
-          "valid": true
+          "time_ms": 106.547,
+          "peak_ram_kb": 244.47,
+          "valid": null
         },
         "backtracking": {
           "status": "UNSAT",
@@ -508,29 +508,29 @@
           "sat_calls": 0,
           "propagations": 0,
           "branches": 29,
-          "time_ms": 0.706,
-          "peak_ram_kb": 11.623,
-          "valid": true
+          "time_ms": 2.974,
+          "peak_ram_kb": 11.396,
+          "valid": null
         },
         "local": {
-          "status": "SAT",
+          "status": "UNSAT",
           "safe": 0,
           "mine": 0,
-          "unknown": 24,
-          "num_variables": 24,
-          "num_clauses": 25,
-          "sat_calls": 0,
-          "propagations": 0,
-          "branches": 0,
-          "time_ms": 0.497,
-          "peak_ram_kb": 9.863,
-          "valid": true
+          "unknown": 0,
+          "num_variables": 601,
+          "num_clauses": 1192,
+          "sat_calls": 1,
+          "propagations": 147,
+          "branches": 1,
+          "time_ms": 125.864,
+          "peak_ram_kb": 245.681,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_11_8x8_mixed_no_T",
-      "file": "tests/bench_11_8x8_mixed_no_T.json",
+      "file": "tests\\bench_11_8x8_mixed_no_T.json",
       "size": "8x8",
       "total_mines": null,
       "category": "large_no_T",
@@ -546,8 +546,8 @@
           "sat_calls": 83,
           "propagations": 2682,
           "branches": 70,
-          "time_ms": 41.908,
-          "peak_ram_kb": 379.027,
+          "time_ms": 190.627,
+          "peak_ram_kb": 383.879,
           "valid": true
         },
         "backtracking": {
@@ -560,8 +560,8 @@
           "sat_calls": 0,
           "propagations": 0,
           "branches": 21,
-          "time_ms": 2.111,
-          "peak_ram_kb": 28.117,
+          "time_ms": 5.84,
+          "peak_ram_kb": 27.492,
           "valid": true
         },
         "local": {
@@ -569,20 +569,20 @@
           "safe": 5,
           "mine": 2,
           "unknown": 34,
-          "num_variables": 41,
-          "num_clauses": 23,
-          "sat_calls": 0,
-          "propagations": 7,
-          "branches": 0,
-          "time_ms": 0.99,
-          "peak_ram_kb": 16.002,
-          "valid": true
+          "num_variables": 64,
+          "num_clauses": 63,
+          "sat_calls": 1,
+          "propagations": 40,
+          "branches": 1,
+          "time_ms": 6.676,
+          "peak_ram_kb": 26.789,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_12_8x8_with_T",
-      "file": "tests/bench_12_8x8_with_T.json",
+      "file": "tests\\bench_12_8x8_with_T.json",
       "size": "8x8",
       "total_mines": 9,
       "category": "large_with_T",
@@ -595,12 +595,12 @@
           "unknown": 0,
           "num_variables": 1120,
           "num_clauses": 2210,
-          "sat_calls": 26,
-          "propagations": 20501,
-          "branches": 118,
-          "time_ms": 5000.58,
-          "peak_ram_kb": 1274.187,
-          "valid": true
+          "sat_calls": 29,
+          "propagations": 23401,
+          "branches": 135,
+          "time_ms": 30006.256,
+          "peak_ram_kb": 1329.044,
+          "valid": null
         },
         "backtracking": {
           "status": "SAT",
@@ -612,8 +612,8 @@
           "sat_calls": 0,
           "propagations": 0,
           "branches": 127408,
-          "time_ms": 127.384,
-          "peak_ram_kb": 108.381,
+          "time_ms": 3241.493,
+          "peak_ram_kb": 107.764,
           "valid": true
         },
         "local": {
@@ -621,20 +621,20 @@
           "safe": 8,
           "mine": 3,
           "unknown": 22,
-          "num_variables": 33,
-          "num_clauses": 30,
-          "sat_calls": 0,
-          "propagations": 11,
-          "branches": 0,
-          "time_ms": 0.935,
-          "peak_ram_kb": 14.172,
-          "valid": true
+          "num_variables": 1120,
+          "num_clauses": 2210,
+          "sat_calls": 1,
+          "propagations": 941,
+          "branches": 6,
+          "time_ms": 1283.267,
+          "peak_ram_kb": 975.999,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_13_10x10_frontier_no_T",
-      "file": "tests/bench_13_10x10_frontier_no_T.json",
+      "file": "tests\\bench_13_10x10_frontier_no_T.json",
       "size": "10x10",
       "total_mines": null,
       "category": "scale_10x10_no_T",
@@ -650,8 +650,8 @@
           "sat_calls": 133,
           "propagations": 6180,
           "branches": 116,
-          "time_ms": 96.957,
-          "peak_ram_kb": 995.66,
+          "time_ms": 412.749,
+          "peak_ram_kb": 1014.422,
           "valid": true
         },
         "backtracking": {
@@ -664,8 +664,8 @@
           "sat_calls": 0,
           "propagations": 0,
           "branches": 17,
-          "time_ms": 3.301,
-          "peak_ram_kb": 41.227,
+          "time_ms": 20.117,
+          "peak_ram_kb": 40.414,
           "valid": true
         },
         "local": {
@@ -673,20 +673,20 @@
           "safe": 7,
           "mine": 3,
           "unknown": 56,
-          "num_variables": 66,
-          "num_clauses": 34,
-          "sat_calls": 0,
-          "propagations": 10,
-          "branches": 0,
-          "time_ms": 1.648,
-          "peak_ram_kb": 25.955,
-          "valid": true
+          "num_variables": 100,
+          "num_clauses": 82,
+          "sat_calls": 1,
+          "propagations": 57,
+          "branches": 1,
+          "time_ms": 9.075,
+          "peak_ram_kb": 46.031,
+          "valid": null
         }
       }
     },
     {
       "name": "bench_14_10x10_with_T_flags",
-      "file": "tests/bench_14_10x10_with_T_flags.json",
+      "file": "tests\\bench_14_10x10_with_T_flags.json",
       "size": "10x10",
       "total_mines": 12,
       "category": "scale_10x10_with_T",
@@ -700,11 +700,11 @@
           "num_variables": 2962,
           "num_clauses": 5854,
           "sat_calls": 4,
-          "propagations": 5558,
-          "branches": 21,
-          "time_ms": 5000.87,
-          "peak_ram_kb": 5358.23,
-          "valid": true
+          "propagations": 5749,
+          "branches": 25,
+          "time_ms": 30009.6,
+          "peak_ram_kb": 5107.105,
+          "valid": null
         },
         "backtracking": {
           "status": "TIMEOUT",
@@ -715,24 +715,128 @@
           "num_clauses": 44,
           "sat_calls": 0,
           "propagations": 0,
-          "branches": 3712592,
-          "time_ms": 5000.165,
-          "peak_ram_kb": 220.242,
-          "valid": true
+          "branches": 1021610,
+          "time_ms": 30000.805,
+          "peak_ram_kb": 220.828,
+          "valid": null
         },
         "local": {
           "status": "SAT",
           "safe": 9,
           "mine": 2,
           "unknown": 43,
-          "num_variables": 54,
-          "num_clauses": 44,
+          "num_variables": 2962,
+          "num_clauses": 5854,
+          "sat_calls": 1,
+          "propagations": 2351,
+          "branches": 10,
+          "time_ms": 10234.91,
+          "peak_ram_kb": 4843.943,
+          "valid": null
+        }
+      }
+    },
+    {
+      "name": "bench_15_4x4_contradictory_flag",
+      "file": "tests\\bench_15_4x4_contradictory_flag.json",
+      "size": "4x4",
+      "total_mines": null,
+      "category": "unsat_contradictory_flag",
+      "source": "Synthetic 4x4 board with flag adjacent to a 0 clue",
+      "results": {
+        "dpll": {
+          "status": "UNSAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 16,
+          "num_clauses": 3,
           "sat_calls": 0,
-          "propagations": 11,
+          "propagations": 0,
           "branches": 0,
-          "time_ms": 1.366,
-          "peak_ram_kb": 22.688,
-          "valid": true
+          "time_ms": 0.603,
+          "peak_ram_kb": 4.619,
+          "valid": null
+        },
+        "backtracking": {
+          "status": "UNSAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 0,
+          "num_clauses": 0,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 0,
+          "time_ms": 0.0,
+          "peak_ram_kb": 0.0,
+          "valid": null
+        },
+        "local": {
+          "status": "UNSAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 16,
+          "num_clauses": 3,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 0,
+          "time_ms": 0.391,
+          "peak_ram_kb": 5.424,
+          "valid": null
+        }
+      }
+    },
+    {
+      "name": "bench_16_4x4_zero_total_mines",
+      "file": "tests\\bench_16_4x4_zero_total_mines.json",
+      "size": "4x4",
+      "total_mines": 0,
+      "category": "unsat_zero_total",
+      "source": "Synthetic 4x4 board with opened 1 and total_mines=0",
+      "results": {
+        "dpll": {
+          "status": "UNSAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 16,
+          "num_clauses": 20,
+          "sat_calls": 1,
+          "propagations": 16,
+          "branches": 0,
+          "time_ms": 0.833,
+          "peak_ram_kb": 8.039,
+          "valid": null
+        },
+        "backtracking": {
+          "status": "UNSAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 15,
+          "num_clauses": 1,
+          "sat_calls": 0,
+          "propagations": 0,
+          "branches": 5,
+          "time_ms": 0.72,
+          "peak_ram_kb": 4.57,
+          "valid": null
+        },
+        "local": {
+          "status": "UNSAT",
+          "safe": 0,
+          "mine": 0,
+          "unknown": 0,
+          "num_variables": 16,
+          "num_clauses": 20,
+          "sat_calls": 1,
+          "propagations": 16,
+          "branches": 0,
+          "time_ms": 0.726,
+          "peak_ram_kb": 8.695,
+          "valid": null
         }
       }
     }

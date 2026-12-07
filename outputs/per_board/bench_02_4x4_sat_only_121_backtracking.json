@@ -15,6 +15,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (2,3) is SAFE in all 1 valid model(s)."
       }
     },
@@ -25,6 +26,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,0) is MINE in all 1 valid model(s)."
       }
     },
@@ -35,6 +37,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,1) is SAFE in all 1 valid model(s)."
       }
     },
@@ -45,6 +48,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,2) is MINE in all 1 valid model(s)."
       }
     },
@@ -55,6 +59,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,3) is SAFE in all 1 valid model(s)."
       }
     }
@@ -62,7 +67,8 @@
   "summary": {
     "safe_count": 3,
     "mine_count": 2,
-    "unknown_count": 0
+    "unknown_count": 0,
+    "classified": true
   },
   "metrics": {
     "num_variables": 5,
@@ -70,12 +76,14 @@
     "sat_calls": 0,
     "propagations": 0,
     "branches": 7,
-    "time_ms": 0.524,
-    "peak_ram_kb": 7.279
+    "time_ms": 0.702,
+    "peak_ram_kb": 7.287
   },
   "validation": {
     "checked": true,
     "valid": true,
     "details": "Validated 1 witness assignment(s) against all clues."
-  }
+  },
+  "scope": "full_kb",
+  "complete": true
 }

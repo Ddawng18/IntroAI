@@ -12,5 +12,6 @@
     "???????",
     "???????"
   ],
-  "total_mines": 2
+  "total_mines": 2,
+  "description_vi": "T=2 mâu thuẫn toàn cục; DPLL/quay lui UNSAT, cổng luật cục bộ cũng UNSAT."
 }

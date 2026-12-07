@@ -9,9 +9,14 @@ from Source.gui import STATIC_DIR, list_test_boards, run_gui_solve
 
 class TestGUIBackend(unittest.TestCase):
     def test_static_html_and_presets(self) -> None:
-        self.assertTrue((STATIC_DIR / "index.html").exists())
+        html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Bảng mẫu", html)
+        self.assertIn("Giải &amp; phát lại", html)
+        self.assertIn("Vết phát lại", html)
+        self.assertNotIn("🔍", html)
         boards = list_test_boards()
         self.assertGreaterEqual(len(boards), 14)
+        self.assertTrue(all(board.get("description_vi") for board in boards))
 
     def test_gui_solve_dpll_with_trace(self) -> None:
         res = run_gui_solve(

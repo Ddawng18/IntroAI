@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+env/
+.pytest_cache/
+outputs/Report_preview.html

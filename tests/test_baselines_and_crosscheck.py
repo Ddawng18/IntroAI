@@ -91,8 +91,20 @@ class TestCrossCheckDPLLvsBacktracking(unittest.TestCase):
 
             dpll_val = validate_witness_models(board, dpll_witnesses)
             bt_val = validate_witness_models(board, bt_witnesses)
-            self.assertTrue(dpll_val.valid, f"DPLL witness invalid on case #{idx}: {dpll_val.details}")
-            self.assertTrue(bt_val.valid, f"BT witness invalid on case #{idx}: {bt_val.details}")
+            if dpll_out.status == Status.SAT:
+                self.assertTrue(
+                    dpll_val.valid,
+                    f"DPLL witness invalid on case #{idx}: {dpll_val.details}",
+                )
+            else:
+                self.assertIsNone(dpll_val.valid, f"Unexpected DPLL validation on case #{idx}")
+            if bt_out.status == Status.SAT:
+                self.assertTrue(
+                    bt_val.valid,
+                    f"BT witness invalid on case #{idx}: {bt_val.details}",
+                )
+            else:
+                self.assertIsNone(bt_val.valid, f"Unexpected BT validation on case #{idx}")
 
             if dpll_out.status == Status.SAT:
                 self.assertEqual(set(dpll_out.inferences.keys()), set(bt_out.inferences.keys()))

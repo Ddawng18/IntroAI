@@ -11,7 +11,8 @@
   "summary": {
     "safe_count": 0,
     "mine_count": 0,
-    "unknown_count": 0
+    "unknown_count": 0,
+    "classified": false
   },
   "metrics": {
     "num_variables": 16,
@@ -19,12 +20,14 @@
     "sat_calls": 1,
     "propagations": 11,
     "branches": 0,
-    "time_ms": 0.225,
-    "peak_ram_kb": 7.258
+    "time_ms": 0.457,
+    "peak_ram_kb": 7.789
   },
   "validation": {
-    "checked": true,
-    "valid": true,
-    "details": "No SAT witness models to validate (e.g., UNSAT/local-only run)."
-  }
+    "checked": false,
+    "valid": null,
+    "details": "No validation: solver status is UNSAT."
+  },
+  "scope": "full_kb",
+  "complete": true
 }

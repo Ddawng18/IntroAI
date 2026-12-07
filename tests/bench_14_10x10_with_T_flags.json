@@ -15,5 +15,6 @@
     "??????????",
     "??????????"
   ],
-  "total_mines": 12
+  "total_mines": 12,
+  "description_vi": "10×10 T=12, 2 cờ; DPLL và quay lui TIMEOUT; luật cục bộ 9/2/43 nhưng không đầy đủ."
 }

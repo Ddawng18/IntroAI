@@ -1,0 +1,14 @@
+{
+  "name": "bench_16_4x4_zero_total_mines",
+  "category": "unsat_zero_total",
+  "source": "Synthetic 4x4 board with opened 1 and total_mines=0",
+  "description": "total_mines=0 contradicts opened 1; full KB is UNSAT and local rules must not claim a mine.",
+  "board": [
+    "1???",
+    "????",
+    "????",
+    "????"
+  ],
+  "total_mines": 0,
+  "description_vi": "T=0 nhưng ô số 1 cần mìn: KB vô nghiệm; cổng luật cục bộ dừng."
+}

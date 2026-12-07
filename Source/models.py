@@ -84,15 +84,17 @@ class TraceEvent:
 
 @dataclass
 class CellEvidence:
-    query_mine: str  # SAT | UNSAT | TIMEOUT | OUT_OF_MEMORY | SKIPPED | LOCAL_RULE
+    query_mine: str  # SAT | UNSAT | TIMEOUT | OUT_OF_MEMORY | N/A
     query_safe: str
     reason: str = ""
     trace: list[dict[str, Any]] = field(default_factory=list)
+    kind: str = "SAT_QUERY"  # SAT_QUERY | ENUMERATION | LOCAL_RULE | N/A
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
             "query_mine": self.query_mine,
             "query_safe": self.query_safe,
+            "kind": self.kind,
         }
         if self.reason:
             payload["reason"] = self.reason
@@ -164,6 +166,8 @@ class SolverOutput:
     validation: ValidationReport = field(default_factory=ValidationReport)
     trace: list[TraceEvent] = field(default_factory=list)
     error: str | None = None
+    scope: str | None = None  # "full_kb" | "clue_only"
+    complete: bool | None = None  # whether this run is a complete SAT/UNSAT decision
 
     def to_dict(self, include_trace: bool = False) -> dict[str, Any]:
         safe_count = sum(
@@ -186,10 +190,15 @@ class SolverOutput:
                 "safe_count": safe_count,
                 "mine_count": mine_count,
                 "unknown_count": unknown_count,
+                "classified": self.status == Status.SAT,
             },
             "metrics": self.metrics.to_dict(),
             "validation": self.validation.to_dict(),
         }
+        if self.scope is not None:
+            payload["scope"] = self.scope
+        if self.complete is not None:
+            payload["complete"] = self.complete
         if include_trace:
             payload["trace"] = [event.to_dict() for event in self.trace]
         return payload
@@ -256,4 +265,8 @@ def load_board_file(path: str | Path) -> BoardInput:
             data = json.load(f)
     except json.JSONDecodeError as exc:
         raise InputValidationError(f"Invalid JSON syntax: {exc}") from exc
+    except UnicodeDecodeError as exc:
+        raise InputValidationError(f"Input file is not valid UTF-8: {exc}") from exc
+    except OSError as exc:
+        raise InputValidationError(f"Cannot read input file: {exc}") from exc
     return parse_board_dict(data)

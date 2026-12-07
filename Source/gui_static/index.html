@@ -1,865 +1,1357 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P04 -- Minesweeper Logic Solver &amp; Replay GUI</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #0b1220;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --blue: #3b82f6;
-      --green: #10b981;
-      --red: #ef4444;
-      --amber: #f59e0b;
-      --purple: #a855f7;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-    }
-    header {
-      padding: 14px 22px;
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-    header .subtitle {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .container {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 16px 20px 28px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 18px;
-    }
-    @media (max-width: 980px) {
-      .container { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-    }
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .row:last-child { margin-bottom: 0; }
-    label {
-      font-size: 12px;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    select, input[type="number"], input[type="text"] {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 9px;
-      font-size: 13px;
-    }
-    input[type="number"] { width: 68px; }
-    button {
-      background: #334155;
-      color: var(--text);
-      border: 1px solid #475569;
-      border-radius: 7px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.05s;
-    }
-    button:hover { background: #475569; }
-    button:active { transform: translateY(1px); }
-    button.primary { background: var(--blue); border-color: #2563eb; }
-    button.primary:hover { background: #2563eb; }
-    button.purple { background: var(--purple); border-color: #9333ea; }
-    button.purple:hover { background: #9333ea; }
-    button.active-tool {
-      background: var(--blue);
-      border-color: #93c5fd;
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
-    }
-    .palette {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-    }
-    .palette button {
-      min-width: 34px;
-      padding: 5px 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    .board-wrap {
-      overflow: auto;
-      display: flex;
-      justify-content: center;
-      padding: 10px 4px;
-    }
-    .board-grid {
-      display: grid;
-      gap: 4px;
-      background: var(--panel-2);
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .cell {
-      width: 46px;
-      height: 46px;
-      border-radius: 7px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-      user-select: none;
-      position: relative;
-      border: 2px solid transparent;
-      transition: transform 0.1s, border-color 0.15s, background 0.15s;
-    }
-    .cell:hover { transform: scale(1.04); }
-    .cell .coord {
-      position: absolute;
-      top: 2px;
-      left: 3px;
-      font-size: 8px;
-      font-weight: 500;
-      opacity: 0.65;
-    }
-    .cell.open { background: #e2e8f0; color: #0f172a; }
-    .cell.open.n0 { color: #94a3b8; }
-    .cell.open.n1 { color: #1d4ed8; }
-    .cell.open.n2 { color: #15803d; }
-    .cell.open.n3 { color: #b91c1c; }
-    .cell.open.n4 { color: #4338ca; }
-    .cell.open.n5 { color: #9a3412; }
-    .cell.open.n6 { color: #0f766e; }
-    .cell.flag { background: #7f1d1d; color: #fecaca; border-color: #ef4444; }
-    .cell.unk { background: #334155; color: #cbd5e1; }
-    .cell.inferred-SAFE { background: #065f46; color: #d1fae5; border-color: #10b981; }
-    .cell.inferred-MINE { background: #991b1b; color: #fee2e2; border-color: #ef4444; }
-    .cell.inferred-UNKNOWN { background: #78350f; color: #fef3c7; border-color: #f59e0b; }
-    .cell.focus {
-      border-color: #60a5fa !important;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.55);
-      z-index: 2;
-    }
-    .cell.selected {
-      outline: 2px solid #f8fafc;
-      outline-offset: 1px;
-    }
-    .cell .tag {
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      margin-top: -1px;
-    }
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--muted);
-      justify-content: center;
-      margin-top: 6px;
-    }
-    .legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
-    .replay-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .replay-bar input[type="range"] {
-      flex: 1;
-      min-width: 140px;
-      accent-color: var(--blue);
-    }
-    .step-banner {
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      min-height: 40px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .badge.SAT { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
-    .badge.UNSAT { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
-    .badge.TIMEOUT, .badge.OUT_OF_MEMORY { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
-    .badge.INVALID { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid #64748b; }
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .metric-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-    .metric-box .k { font-size: 11px; color: var(--muted); }
-    .metric-box .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .tabs button.active { background: var(--blue); border-color: #2563eb; }
-    .trace-list {
-      max-height: 360px;
-      overflow-y: auto;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-    }
-    .trace-item {
-      padding: 6px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      border-left: 3px solid transparent;
-      margin-bottom: 3px;
-    }
-    .trace-item:hover { background: #1e293b; }
-    .trace-item.current {
-      background: rgba(59, 130, 246, 0.22);
-      border-left-color: var(--blue);
-    }
-    .trace-item .act {
-      font-weight: 700;
-      margin-right: 6px;
-      color: #93c5fd;
-    }
-    .trace-item.conflict .act { color: #f87171; }
-    .trace-item.sat .act { color: #34d399; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-    th, td {
-      padding: 7px 6px;
-      border-bottom: 1px solid var(--border);
-      text-align: right;
-    }
-    th:first-child, td:first-child { text-align: left; }
-    th { color: var(--muted); font-weight: 600; }
-    .desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>P04 — Minesweeper Logic Solver</title>
+<style>
+  :root {
+    --paper: #f4f1e9;
+    --panel: #fffdf8;
+    --ink: #1e2a32;
+    --muted: #66727a;
+    --line: #d8d1c2;
+    --line-strong: #b9b19f;
+    --navy: #1f3a56;
+    --navy-soft: #e8edf2;
+    --teal: #2c6e63;
+    --green-bg: #dcebdd;
+    --green-ink: #24523d;
+    --red-bg: #f3d8d2;
+    --red-ink: #8c2a2a;
+    --amber-bg: #f4e7c7;
+    --amber-ink: #72551a;
+    --open-bg: #ffffff;
+    --unknown-bg: #e9e4d9;
+    --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", "Noto Sans", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  button, input, select { font: inherit; }
+  button { cursor: pointer; }
+
+  .masthead {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 34px 24px 18px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .kicker {
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 8px 0 4px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 600;
+    letter-spacing: -.02em;
+    color: var(--navy);
+  }
+
+  .lede {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 24px 36px;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    box-shadow: var(--shadow);
+  }
+
+  .toolbar {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.6fr) repeat(3, minmax(64px, .55fr)) minmax(130px, .9fr) minmax(92px, .65fr) minmax(92px, .65fr) minmax(120px, .8fr);
+    gap: 12px 14px;
+    align-items: end;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+
+  .field { min-width: 0; }
+  .field label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  input[type="text"], input[type="number"], select {
+    width: 100%;
+    min-height: 34px;
+    padding: 5px 8px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    outline: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 2px rgba(44, 110, 99, .12);
+  }
+
+  .preset-desc {
+    min-height: 16px;
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .checkline {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    color: var(--ink);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .checkline input { accent-color: var(--teal); }
+
+  .actions {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .btn {
+    min-height: 34px;
+    padding: 6px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    background: #fff;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .btn:hover { background: var(--navy-soft); }
+  .btn:disabled { opacity: .55; cursor: wait; }
+
+  .btn.primary {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+
+  .btn.primary:hover { background: #162c41; }
+
+  .error {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+    padding: 8px 10px;
+    color: var(--red-ink);
+    background: #fbeeea;
+    border-left: 3px solid var(--red-ink);
+    font-size: 12px;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(290px, .85fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .board-card { padding: 16px 18px 14px; }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .status-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    background: #fff;
+  }
+
+  .badge.SAT { background: var(--green-bg); border-color: #8db79b; color: var(--green-ink); }
+  .badge.UNSAT { background: var(--red-bg); border-color: #c99186; color: var(--red-ink); }
+  .badge.TIMEOUT, .badge.OUT_OF_MEMORY { background: var(--amber-bg); border-color: #c8a961; color: var(--amber-ink); }
+  .badge.INVALID { background: #ece8df; border-color: var(--line-strong); color: var(--muted); }
+
+  .palette {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin: 0 0 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .palette .label {
+    margin-right: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .tool {
+    min-width: 30px;
+    min-height: 28px;
+    padding: 3px 7px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 12px;
+  }
+
+  .tool.active-tool {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+
+  #resizeBtn { margin-left: auto; }
+
+  .board-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 16px 8px 12px;
+    overflow-x: auto;
+    background: #f7f4ec;
+    border: 1px solid var(--line);
+  }
+
+  #boardGrid {
+    display: grid;
+    gap: 4px;
+    justify-content: center;
+  }
+
+  .cell {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #c9c1b1;
+    border-radius: 2px;
+    background: var(--open-bg);
+    color: var(--ink);
+    text-align: center;
+    user-select: none;
+  }
+
+  .cell .coord {
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    color: #8b8578;
+    font-size: 8px;
+    line-height: 1;
+  }
+
+  .cell .glyph {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .cell.open { background: var(--open-bg); }
+  .cell.open.n1 { color: #1f5f8b; }
+  .cell.open.n2 { color: var(--green-ink); }
+  .cell.open.n3 { color: var(--red-ink); }
+  .cell.open.n4, .cell.open.n5, .cell.open.n6, .cell.open.n7, .cell.open.n8 { color: #4b3b63; }
+
+  .cell.flag { background: var(--amber-bg); color: var(--amber-ink); }
+  .cell.unk { background: var(--unknown-bg); color: #6f6657; }
+  .cell.inferred-SAFE { background: var(--green-bg); border-color: #8db79b; color: var(--green-ink); }
+  .cell.inferred-MINE { background: var(--red-bg); border-color: #c99186; color: var(--red-ink); }
+  .cell.inferred-UNKNOWN { background: var(--amber-bg); border-color: #c8a961; color: var(--amber-ink); }
+  .cell.focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+  .cell.selected { outline: 2px solid var(--navy); outline-offset: 1px; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 11px; height: 11px; border: 1px solid var(--line-strong); display: inline-block; }
+  .swatch.open { background: #fff; }
+  .swatch.flag { background: var(--amber-bg); }
+  .swatch.unk { background: var(--unknown-bg); }
+  .swatch.safe { background: var(--green-bg); }
+  .swatch.mine { background: var(--red-bg); }
+
+  .replay {
+    display: grid;
+    grid-template-columns: auto auto auto auto auto minmax(90px, 1fr) auto auto;
+    gap: 7px;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .replay .btn { min-width: 34px; padding: 4px 8px; }
+  .replay input[type="range"] { width: 100%; accent-color: var(--teal); }
+  .step-counter { color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .speed { min-height: 30px; padding: 3px 4px; }
+
+  .banner {
+    margin-top: 8px;
+    padding: 8px 10px;
+    min-height: 34px;
+    background: #f7f4ec;
+    border-left: 3px solid var(--line-strong);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .metrics-card { padding: 16px 18px 14px; }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: 10px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .metric {
+    min-height: 58px;
+    padding: 8px 9px;
+    background: #fff;
+  }
+
+  .metric .k {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .metric .v {
+    margin-top: 3px;
+    color: var(--ink);
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .validation {
+    margin-top: 12px;
+    padding: 9px 10px;
+    min-height: 54px;
+    color: var(--muted);
+    background: #f7f4ec;
+    border-left: 3px solid var(--line-strong);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .trace-card { margin-top: 16px; padding: 0; }
+
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+    background: #f7f4ec;
+  }
+
+  .tab {
+    padding: 10px 14px;
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .tab.active {
+    background: var(--panel);
+    border-bottom-color: var(--teal);
+    color: var(--navy);
+  }
+
+  .pane { padding: 12px 16px 16px; }
+
+  .trace-list {
+    max-height: 310px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+
+  .trace-item {
+    padding: 7px 9px;
+    border-bottom: 1px solid #eee9df;
+    color: var(--ink);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .trace-item:last-child { border-bottom: 0; }
+  .trace-item:hover { background: #f8f6ef; }
+  .trace-item.current { background: var(--navy-soft); }
+  .trace-item .act {
+    display: inline-block;
+    min-width: 118px;
+    margin-right: 6px;
+    color: var(--teal);
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .trace-item.conflict .act, .trace-item.unsat .act { color: var(--red-ink); }
+  .trace-item.sat .act { color: var(--green-ink); }
+
+  .proof-head {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .proof-head .badge { margin-left: 4px; }
+
+  .compare-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 6px 7px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: #f7f4ec; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+  td.num { font-family: "Cascadia Mono", Consolas, monospace; }
+
+  .note {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  footer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px 28px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  [hidden] { display: none !important; }
+
+  @media (max-width: 900px) {
+    .toolbar { grid-template-columns: repeat(3, minmax(70px, 1fr)); }
+    .actions { grid-column: 1 / -1; }
+    .workspace { grid-template-columns: 1fr; }
+    .replay { grid-template-columns: repeat(8, auto); overflow-x: auto; }
+  }
+
+  @media (max-width: 520px) {
+    .masthead, .shell { padding-left: 14px; padding-right: 14px; }
+    .toolbar { grid-template-columns: 1fr 1fr; }
+    .cell { width: 38px; height: 38px; }
+    .cell .glyph { font-size: 17px; }
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>P04 -- Minesweeper Logic Solver &amp; Interactive Replay GUI</h1>
-      <div class="subtitle">Propositional KB &bull; CNF (ExactlyK / Sequential Counter) &bull; Self-Implemented DPLL &bull; Safe Entailment</div>
-    </div>
-    <div id="statusBadges"></div>
-  </header>
+<header class="masthead">
+  <div class="kicker">CSC14003 · Nhập môn Trí tuệ Nhân tạo · Đồ án P04</div>
+  <h1>Minesweeper Logic Solver</h1>
+  <p class="lede">Cơ sở tri thức mệnh đề · CNF ExactlyK · DPLL · Suy diễn an toàn</p>
+</header>
 
-  <div class="container">
-    <!-- Left Column: Controls + Board + Replay -->
-    <div>
-      <div class="card">
-        <h2>1. Board &amp; Solver Controls</h2>
-        <div class="row">
-          <label>Preset:
-            <select id="presetSelect" style="max-width: 280px;"></select>
-          </label>
-          <label>H:<input type="number" id="rowsInput" min="1" max="12" value="4"></label>
-          <label>W:<input type="number" id="colsInput" min="1" max="12" value="4"></label>
-          <label>Total Mines (T):<input type="text" id="totalMinesInput" placeholder="None" style="width:68px;"></label>
-          <button id="resizeBtn">Apply Size</button>
-        </div>
-        <div id="presetDesc" class="desc"></div>
-
-        <div class="row" style="margin-top: 10px;">
-          <label>Click Mode:</label>
-          <div class="palette" id="palette">
-            <button data-tool="inspect" class="active-tool" title="Click a solved cell to inspect its SAT/UNSAT proof">🔍 Inspect</button>
-            <button data-tool="?">?</button>
-            <button data-tool="F">F</button>
-            <button data-tool="0">0</button>
-            <button data-tool="1">1</button>
-            <button data-tool="2">2</button>
-            <button data-tool="3">3</button>
-            <button data-tool="4">4</button>
-            <button data-tool="5">5</button>
-            <button data-tool="6">6</button>
-            <button data-tool="7">7</button>
-            <button data-tool="8">8</button>
-          </div>
-        </div>
-
-        <div class="row" style="margin-top: 10px;">
-          <label>Algorithm:
-            <select id="algoSelect">
-              <option value="dpll">DPLL SAT Solver</option>
-              <option value="backtracking">Exhaustive Backtracking</option>
-              <option value="local">Local Rules</option>
-            </select>
-          </label>
-          <label><input type="checkbox" id="pureLiteralChk" checked> Pure Literal</label>
-          <label>Timeout (s):<input type="number" id="timeoutInput" min="0.5" max="30" step="0.5" value="5"></label>
-          <button id="solveBtn" class="primary">▶ Solve &amp; Replay</button>
-          <button id="compareBtn" class="purple">⚖ Compare All 3</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>2. Interactive Minesweeper Board</h2>
-        <div class="board-wrap">
-          <div id="boardGrid" class="board-grid"></div>
-        </div>
-        <div class="legend">
-          <span><i class="dot" style="background:#e2e8f0"></i>Opened (0..8)</span>
-          <span><i class="dot" style="background:#ef4444"></i>Flag (F)</span>
-          <span><i class="dot" style="background:#334155"></i>Unexplored (?)</span>
-          <span><i class="dot" style="background:#10b981"></i>Proved SAFE</span>
-          <span><i class="dot" style="background:#991b1b; border:1px solid #ef4444"></i>Proved MINE</span>
-          <span><i class="dot" style="background:#f59e0b"></i>UNKNOWN</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>3. Step-by-Step Replay Controls</h2>
-        <div class="replay-bar">
-          <button id="btnReset">⏮</button>
-          <button id="btnPrev">◀</button>
-          <button id="btnPlay" class="primary">▶ Play</button>
-          <button id="btnNext">▶</button>
-          <button id="btnEnd">⏭</button>
-          <input type="range" id="stepSlider" min="0" max="0" value="0" />
-          <span id="stepCounter" style="font-size:12px; min-width:74px; text-align:right;">Step 0 / 0</span>
-          <select id="speedSelect" title="Replay speed">
-            <option value="900">0.5x</option>
-            <option value="450" selected>1x</option>
-            <option value="200">2x</option>
-            <option value="80">4x</option>
-          </select>
-        </div>
-        <div id="stepBanner" class="step-banner">
-          Load a preset or edit the board, then click <b>Solve &amp; Replay</b> to step through the logical deductions.
-        </div>
-      </div>
+<main class="shell">
+  <section class="panel toolbar" aria-label="Điều khiển">
+    <div class="field">
+      <label for="presetSelect">Bảng mẫu</label>
+      <select id="presetSelect"></select>
+      <p class="preset-desc" id="presetDesc">Đang nạp danh sách bảng…</p>
     </div>
 
-    <!-- Right Column: Metrics + Trace / Proof Inspector / Compare -->
-    <div>
-      <div class="card">
-        <h2>Metrics &amp; Validation</h2>
-        <div id="errorBox" style="color:#f87171; font-size:13px; margin-bottom:6px; display:none;"></div>
-        <div class="metrics-grid">
-          <div class="metric-box"><div class="k">Variables</div><div class="v" id="mVars">-</div></div>
-          <div class="metric-box"><div class="k">Clauses</div><div class="v" id="mClauses">-</div></div>
-          <div class="metric-box"><div class="k">SAT Calls</div><div class="v" id="mSatCalls">-</div></div>
-          <div class="metric-box"><div class="k">Propagations</div><div class="v" id="mProp">-</div></div>
-          <div class="metric-box"><div class="k">Branches</div><div class="v" id="mBranches">-</div></div>
-          <div class="metric-box"><div class="k">Time (ms)</div><div class="v" id="mTime">-</div></div>
-          <div class="metric-box"><div class="k">Peak RAM (KB)</div><div class="v" id="mRam">-</div></div>
-          <div class="metric-box"><div class="k">SAFE / MINE / UNK</div><div class="v" id="mSummary">-</div></div>
-        </div>
-        <div id="valBox" class="desc" style="margin-top:8px;">Validator: -</div>
-      </div>
-
-      <div class="card">
-        <div class="tabs">
-          <button id="tabTrace" class="active">Replay Trace</button>
-          <button id="tabProof">Cell Proof Inspector</button>
-          <button id="tabCompare">Compare All 3</button>
-        </div>
-
-        <div id="paneTrace">
-          <div id="traceList" class="trace-list">No trace yet. Click Solve &amp; Replay.</div>
-        </div>
-
-        <div id="paneProof" style="display:none;">
-          <div id="proofHeader" class="desc" style="margin-bottom:8px;">
-            Switch to <b>🔍 Inspect</b> mode and click any inferred cell on the board to view its SAT/UNSAT evidence &amp; DPLL proof-by-contradiction trace.
-          </div>
-          <div id="proofList" class="trace-list">No cell selected.</div>
-        </div>
-
-        <div id="paneCompare" style="display:none;">
-          <div id="compareContent" class="desc">Click <b>⚖ Compare All 3</b> to run DPLL, Backtracking, and Local Rules side-by-side on the current board.</div>
-        </div>
-      </div>
+    <div class="field">
+      <label for="rowsInput">Hàng</label>
+      <input id="rowsInput" type="number" min="1" max="20" value="4" />
     </div>
+
+    <div class="field">
+      <label for="colsInput">Cột</label>
+      <input id="colsInput" type="number" min="1" max="20" value="4" />
+    </div>
+
+    <div class="field">
+      <label for="totalMinesInput">Tổng mìn (T)</label>
+      <input id="totalMinesInput" type="text" placeholder="Không biết" />
+    </div>
+
+    <div class="field">
+      <label for="algoSelect">Thuật toán</label>
+      <select id="algoSelect">
+        <option value="dpll">DPLL</option>
+        <option value="backtracking">Quay lui vét cạn</option>
+        <option value="local">Luật cục bộ</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="timeoutInput">Thời gian (giây)</label>
+      <input id="timeoutInput" type="number" min="1" max="60" step="1" value="30" />
+    </div>
+
+    <div class="field">
+      <label for="memoryInput">Bộ nhớ (MB)</label>
+      <input id="memoryInput" type="number" min="1" max="4096" step="1" value="256" />
+    </div>
+
+    <label class="checkline" for="pureLiteralChk">
+      <input id="pureLiteralChk" type="checkbox" checked />
+      Pure Literal
+    </label>
+
+    <div class="actions">
+      <button class="btn primary" id="solveBtn">Giải &amp; phát lại</button>
+      <button class="btn" id="compareBtn">So sánh 3 thuật toán</button>
+    </div>
+
+    <div class="error" id="errorBox" hidden></div>
+  </section>
+
+  <div class="workspace">
+    <section class="panel board-card" aria-label="Bảng Minesweeper">
+      <div class="card-head">
+        <h2>Bảng Minesweeper</h2>
+        <div class="status-line" id="statusBadges"><span class="badge">Chưa chạy</span></div>
+      </div>
+
+      <div class="palette" id="palette">
+        <span class="label">Chế độ</span>
+        <button class="tool active-tool" data-tool="inspect" type="button">Xem chứng cứ</button>
+        <button class="tool" data-tool="?" type="button">?</button>
+        <button class="tool" data-tool="F" type="button">F</button>
+        <button class="tool" data-tool="0" type="button">0</button>
+        <button class="tool" data-tool="1" type="button">1</button>
+        <button class="tool" data-tool="2" type="button">2</button>
+        <button class="tool" data-tool="3" type="button">3</button>
+        <button class="tool" data-tool="4" type="button">4</button>
+        <button class="tool" data-tool="5" type="button">5</button>
+        <button class="tool" data-tool="6" type="button">6</button>
+        <button class="tool" data-tool="7" type="button">7</button>
+        <button class="tool" data-tool="8" type="button">8</button>
+        <button class="tool" id="resizeBtn" type="button">Áp dụng kích thước</button>
+      </div>
+
+      <div class="board-wrap">
+        <div id="boardGrid" role="grid" aria-label="Bảng ô Minesweeper"></div>
+      </div>
+
+      <div class="legend">
+        <span><i class="swatch open"></i>Đã mở</span>
+        <span><i class="swatch flag"></i>Cờ F</span>
+        <span><i class="swatch unk"></i>Chưa mở</span>
+        <span><i class="swatch safe"></i>SAFE đã chứng minh</span>
+        <span><i class="swatch mine"></i>MINE đã chứng minh</span>
+        <span>UNKNOWN = chưa kết luận</span>
+      </div>
+
+      <div class="replay">
+        <button class="btn" id="btnReset" type="button" title="Về bước đầu">Đầu</button>
+        <button class="btn" id="btnPrev" type="button" title="Bước trước">Trước</button>
+        <button class="btn" id="btnPlay" type="button">Chạy</button>
+        <button class="btn" id="btnNext" type="button" title="Bước sau">Sau</button>
+        <button class="btn" id="btnEnd" type="button" title="Đến bước cuối">Cuối</button>
+        <input id="stepSlider" type="range" min="0" max="0" value="0" aria-label="Bước phát lại" />
+        <span class="step-counter" id="stepCounter">Bước 0 / 0</span>
+        <select class="speed" id="speedSelect" aria-label="Tốc độ phát lại">
+          <option value="900">0,5×</option>
+          <option value="450" selected>1×</option>
+          <option value="200">2×</option>
+          <option value="80">4×</option>
+        </select>
+      </div>
+      <div class="banner" id="stepBanner">Nạp bảng mẫu hoặc tự vẽ bảng, sau đó bấm “Giải &amp; phát lại”.</div>
+    </section>
+
+    <aside class="panel metrics-card" aria-label="Thông số">
+      <div class="card-head"><h2>Thông số</h2></div>
+      <div class="metric-grid">
+        <div class="metric"><div class="k">Số biến</div><div class="v" id="mVars">—</div></div>
+        <div class="metric"><div class="k">Số mệnh đề</div><div class="v" id="mClauses">—</div></div>
+        <div class="metric"><div class="k">Lần gọi SAT</div><div class="v" id="mSatCalls">—</div></div>
+        <div class="metric"><div class="k">Lan truyền</div><div class="v" id="mProp">—</div></div>
+        <div class="metric"><div class="k">Số nhánh</div><div class="v" id="mBranches">—</div></div>
+        <div class="metric"><div class="k">Thời gian (ms)</div><div class="v" id="mTime">—</div></div>
+        <div class="metric"><div class="k">RAM đỉnh (KB)</div><div class="v" id="mRam">—</div></div>
+        <div class="metric"><div class="k">SAFE / MINE / UNKNOWN</div><div class="v" id="mSummary">—</div></div>
+      </div>
+      <div class="validation" id="valBox">Kiểm chứng: —</div>
+      <p class="note">Bộ nhớ là đỉnh cấp phát Python (<code>tracemalloc</code>), không phải RSS. Với UNSAT/TIMEOUT, số ô đã phân loại là “—”.</p>
+    </aside>
   </div>
 
-  <script>
-    let presets = [];
-    let board = ["0000", "0000", "121?", "????"];
-    let totalMines = null;
-    let activeTool = "inspect";
-    let lastResult = null;
-    let replaySteps = []; // [{label, action, focusCell, revealed: { "(r,c)": conclusion }}]
-    let currentStep = 0;
-    let playTimer = null;
-    let selectedCell = null;
+  <section class="panel trace-card" aria-label="Vết và chứng cứ">
+    <div class="tabs">
+      <button class="tab active" id="tabTrace" type="button">Vết phát lại</button>
+      <button class="tab" id="tabProof" type="button">Chứng cứ ô</button>
+      <button class="tab" id="tabCompare" type="button">So sánh</button>
+    </div>
 
-    const els = {
-      presetSelect: document.getElementById("presetSelect"),
-      presetDesc: document.getElementById("presetDesc"),
-      rowsInput: document.getElementById("rowsInput"),
-      colsInput: document.getElementById("colsInput"),
-      totalMinesInput: document.getElementById("totalMinesInput"),
-      boardGrid: document.getElementById("boardGrid"),
-      algoSelect: document.getElementById("algoSelect"),
-      pureLiteralChk: document.getElementById("pureLiteralChk"),
-      timeoutInput: document.getElementById("timeoutInput"),
-      stepSlider: document.getElementById("stepSlider"),
-      stepCounter: document.getElementById("stepCounter"),
-      stepBanner: document.getElementById("stepBanner"),
-      btnPlay: document.getElementById("btnPlay"),
-      speedSelect: document.getElementById("speedSelect"),
-      traceList: document.getElementById("traceList"),
-      proofHeader: document.getElementById("proofHeader"),
-      proofList: document.getElementById("proofList"),
-      compareContent: document.getElementById("compareContent"),
-      statusBadges: document.getElementById("statusBadges"),
-      errorBox: document.getElementById("errorBox"),
-      valBox: document.getElementById("valBox"),
-    };
+    <div class="pane" id="paneTrace">
+      <div class="trace-list" id="traceList">Chưa có vết. Bấm “Giải &amp; phát lại”.</div>
+    </div>
 
-    function parseTotalMinesInput() {
-      const v = els.totalMinesInput.value.trim();
-      if (!v) return null;
-      const n = Number(v);
-      return Number.isInteger(n) ? n : v;
+    <div class="pane" id="paneProof" hidden>
+      <div class="proof-head" id="proofHeader">
+        Chọn chế độ “Xem chứng cứ” rồi bấm vào một ô để xem hai truy vấn SAT và vết phản chứng.
+      </div>
+      <div class="trace-list" id="proofList">Chưa chọn ô.</div>
+    </div>
+
+    <div class="pane" id="paneCompare" hidden>
+      <div id="compareContent" class="note">Bấm “So sánh 3 thuật toán” để chạy DPLL, quay lui và luật cục bộ trên cùng bảng.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  P04 · Minesweeper Logic Solver · DPLL tự cài đặt · Không dùng solver đóng gói cho kết quả chính.
+</footer>
+
+<script>
+  "use strict";
+
+  let presets = [];
+  let board = ["0000", "0000", "121?", "????"];
+  let totalMines = null;
+  let activeTool = "inspect";
+  let lastResult = null;
+  let replaySteps = [];
+  let currentStep = 0;
+  let playTimer = null;
+  let selectedCell = null;
+
+  const els = {
+    presetSelect: document.getElementById("presetSelect"),
+    presetDesc: document.getElementById("presetDesc"),
+    rowsInput: document.getElementById("rowsInput"),
+    colsInput: document.getElementById("colsInput"),
+    totalMinesInput: document.getElementById("totalMinesInput"),
+    boardGrid: document.getElementById("boardGrid"),
+    algoSelect: document.getElementById("algoSelect"),
+    pureLiteralChk: document.getElementById("pureLiteralChk"),
+    timeoutInput: document.getElementById("timeoutInput"),
+    memoryInput: document.getElementById("memoryInput"),
+    stepSlider: document.getElementById("stepSlider"),
+    stepCounter: document.getElementById("stepCounter"),
+    stepBanner: document.getElementById("stepBanner"),
+    btnPlay: document.getElementById("btnPlay"),
+    btnReset: document.getElementById("btnReset"),
+    btnEnd: document.getElementById("btnEnd"),
+    btnPrev: document.getElementById("btnPrev"),
+    btnNext: document.getElementById("btnNext"),
+    speedSelect: document.getElementById("speedSelect"),
+    traceList: document.getElementById("traceList"),
+    proofHeader: document.getElementById("proofHeader"),
+    proofList: document.getElementById("proofList"),
+    compareContent: document.getElementById("compareContent"),
+    statusBadges: document.getElementById("statusBadges"),
+    errorBox: document.getElementById("errorBox"),
+    valBox: document.getElementById("valBox"),
+  };
+
+  const ACTION_VI = {
+    start: "bắt đầu",
+    build_kb: "xây dựng KB",
+    kb_check: "kiểm tra KB",
+    kb_sat: "KB SAT",
+    kb_unsat: "KB UNSAT",
+    infer: "kết luận",
+    unit_propagate: "lan truyền đơn vị",
+    pure_literal: "biến thuần",
+    branch: "phân nhánh",
+    conflict: "mâu thuẫn",
+    backtrack: "quay lui",
+    sat: "SAT",
+    unsat: "UNSAT",
+    timeout: "hết thời gian",
+    out_of_memory: "hết bộ nhớ",
+    abort: "dừng",
+    complete: "hoàn tất",
+    local_gate: "cổng toàn KB",
+    local_gate_sat: "cổng KB SAT",
+    local_gate_unsat: "cổng KB UNSAT",
+    local_safe: "luật cục bộ SAFE",
+    local_mine: "luật cục bộ MINE",
+    local_unsat: "luật cục bộ UNSAT",
+    local_timeout: "luật cục bộ hết thời gian",
+    trace_truncated: "vết bị rút gọn",
+    done: "kết thúc",
+  };
+
+  function actionLabel(action) {
+    return ACTION_VI[action] || action || "sự kiện";
+  }
+
+  function translateError(message) {
+    if (!message) return "";
+    if (message.includes("Base KB is unsatisfiable"))
+      return "KB gốc vô nghiệm (ô số, cờ hoặc tổng mìn mâu thuẫn).";
+    if (message.includes("Base KB check ended with TIMEOUT"))
+      return "Kiểm tra KB gốc hết thời gian (TIMEOUT).";
+    if (message.includes("Base KB check ended with OUT_OF_MEMORY"))
+      return "Kiểm tra KB gốc hết bộ nhớ (OUT_OF_MEMORY).";
+    if (message.includes("Query") && message.includes("TIMEOUT"))
+      return "Một truy vấn SAT hết thời gian; kết quả không đầy đủ.";
+    if (message.includes("Invalid character"))
+      return "Bảng có ký tự không hợp lệ; chỉ dùng ?, F, 0..8.";
+    if (message.includes("not valid UTF-8"))
+      return "Tệp không phải UTF-8 hợp lệ.";
+    return message;
+  }
+
+  function translateReason(reason) {
+    if (!reason) return "—";
+    let text = reason;
+    text = text.replace(
+      /KB ∧ M_(\d+)_(\d+) is UNSAT \(proved safe by contradiction\)\./g,
+      "KB ∧ M_$1_$2 vô nghiệm (chứng minh SAFE bằng phản chứng)."
+    );
+    text = text.replace(
+      /KB ∧ ¬M_(\d+)_(\d+) is UNSAT \(proved mine by contradiction\)\./g,
+      "KB ∧ ¬M_$1_$2 vô nghiệm (chứng minh MINE bằng phản chứng)."
+    );
+    text = text.replace(
+      /Both KB ∧ M_(\d+)_(\d+) and KB ∧ ¬M_(\d+)_(\d+) are SAT\./g,
+      "Cả KB ∧ M_$1_$2 và KB ∧ ¬M_$3_$4 đều thỏa được."
+    );
+    text = text.replace(/Isolated cell \(no adjacent clue and no total_mines constraint\)\./g,
+      "Ô biệt lập (không kề ô số và không có ràng buộc tổng mìn).");
+    text = text.replace(/Not deducible by local rules alone\./g,
+      "Không suy ra được chỉ bằng luật cục bộ.");
+    text = text.replace(/Cell \((\d+),(\d+)\) is MINE in all (\d+) valid model\(s\)\./g,
+      "Ô ($1,$2) là MINE trong toàn bộ $3 mô hình hợp lệ.");
+    text = text.replace(/Cell \((\d+),(\d+)\) is SAFE in all (\d+) valid model\(s\)\./g,
+      "Ô ($1,$2) là SAFE trong toàn bộ $3 mô hình hợp lệ.");
+    text = text.replace(/Cell \((\d+),(\d+)\) takes both True and False across valid models\./g,
+      "Ô ($1,$2) nhận cả True và False trong các mô hình hợp lệ.");
+    text = text.replace(/Local rule from \((\d+),(\d+)\)=(\d+): 0 mines remaining\./g,
+      "Luật cục bộ từ ($1,$2)=$3: còn 0 mìn.");
+    text = text.replace(/Local rule from \((\d+),(\d+)\)=(\d+): (\d+) mines needed in (\d+) unknown neighbor\(s\)\./g,
+      "Luật cục bộ từ ($1,$2)=$3: cần $4 mìn trong $5 ô chưa biết.");
+    return text;
+  }
+
+  function translateDetail(detail) {
+    if (!detail) return "";
+    let text = detail;
+    text = text.replace(/^Forced /, "Buộc ");
+    text = text.replace(/^Assume /, "Giả định ");
+    text = text.replace(/^Backtracking from /, "Quay lui khỏi ");
+    text = text.replace(/^Pure literal /, "Biến thuần ");
+    text = text.replace(/^Contradiction on /, "Mâu thuẫn tại ");
+    text = text.replace(/^Cell \((\d+),(\d+)\) -> /, "Ô ($1,$2) → ");
+    text = text.replace(/^All clauses satisfied\.$/, "Mọi mệnh đề đã thỏa.");
+    text = text.replace(/^No satisfying assignment exists.*$/, "Không có phép gán thỏa mãn.");
+    text = text.replace(/^Input CNF already contains an empty clause.*$/, "CNF đã chứa mệnh đề rỗng.");
+    text = text.replace(/^Solver timed out\.$/, "Solver hết thời gian.");
+    text = text.replace(/^Solver exceeded memory limit\.$/, "Solver vượt giới hạn bộ nhớ.");
+    return translateReason(text);
+  }
+
+  function parseTotalMinesInput() {
+    const value = els.totalMinesInput.value.trim();
+    if (!value) return null;
+    const number = Number(value);
+    return Number.isInteger(number) ? number : value;
+  }
+
+  function parseOptionalNumber(input, label) {
+    const value = input.value.trim();
+    if (!value) return null;
+    const number = Number(value);
+    if (!Number.isFinite(number)) throw new Error(`${label} phải là số.`);
+    return number;
+  }
+
+  function showError(message) {
+    els.errorBox.hidden = false;
+    els.errorBox.textContent = message;
+  }
+
+  function clearError() {
+    els.errorBox.hidden = true;
+    els.errorBox.textContent = "";
+  }
+
+  function setBusy(busy) {
+    document.getElementById("solveBtn").disabled = busy;
+    document.getElementById("compareBtn").disabled = busy;
+    document.getElementById("solveBtn").textContent = busy ? "Đang chạy…" : "Giải & phát lại";
+  }
+
+  function stopPlay() {
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+      els.btnPlay.textContent = "Chạy";
+    }
+  }
+
+  function setTab(name) {
+    ["Trace", "Proof", "Compare"].forEach((tab) => {
+      document.getElementById("tab" + tab).classList.toggle("active", tab === name);
+      document.getElementById("pane" + tab).hidden = tab !== name;
+    });
+  }
+
+  function clearProof() {
+    selectedCell = null;
+    els.proofHeader.textContent = "Chọn chế độ “Xem chứng cứ” rồi bấm vào một ô để xem hai truy vấn SAT và vết phản chứng.";
+    els.proofList.textContent = "Chưa chọn ô.";
+  }
+
+  function resetRunState() {
+    lastResult = null;
+    replaySteps = [];
+    currentStep = 0;
+    clearProof();
+    updateReplayUI();
+    updateMetrics(null);
+  }
+
+  function renderBoard() {
+    const height = board.length;
+    const width = height ? board[0].length : 0;
+    els.rowsInput.value = height;
+    els.colsInput.value = width;
+
+    if (!height || !width) {
+      els.boardGrid.innerHTML = "<p style='padding:16px;color:#66727a'>Bảng trống.</p>";
+      return;
     }
 
-    function stopPlay() {
-      if (playTimer) {
-        clearInterval(playTimer);
-        playTimer = null;
-        els.btnPlay.textContent = "▶ Play";
+    const step = replaySteps[currentStep] || { revealed: {}, focusCell: null };
+    const revealed = step.revealed || {};
+    els.boardGrid.style.gridTemplateColumns = `repeat(${width}, 44px)`;
+    els.boardGrid.innerHTML = "";
+
+    for (let r = 0; r < height; r++) {
+      for (let c = 0; c < width; c++) {
+        const key = `(${r},${c})`;
+        const character = board[r][c];
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "cell";
+        cell.dataset.r = String(r);
+        cell.dataset.c = String(c);
+        let glyph = "?";
+
+        if (character === "F") {
+          cell.classList.add("flag");
+          glyph = "F";
+          cell.title = `(${r},${c}) — cờ đã xác thực là mìn`;
+        } else if (character !== "?") {
+          cell.classList.add("open", "n" + character);
+          glyph = character;
+          cell.title = `(${r},${c}) — ô số ${character}`;
+        } else if (revealed[key]) {
+          const conclusion = revealed[key];
+          cell.classList.add("inferred-" + conclusion);
+          glyph = conclusion === "SAFE" ? "S" : conclusion === "MINE" ? "M" : "?";
+          cell.title = `(${r},${c}) — ${conclusion}`;
+        } else {
+          cell.classList.add("unk");
+          cell.title = `(${r},${c}) — chưa mở`;
+        }
+
+        if (step.focusCell === key) cell.classList.add("focus");
+        if (selectedCell === key) cell.classList.add("selected");
+        cell.setAttribute("aria-label", `Ô ${r},${c}: ${glyph}`);
+        cell.innerHTML = `<span class="coord">${r},${c}</span><span class="glyph">${glyph}</span>`;
+        cell.onclick = () => onCellClick(r, c);
+        els.boardGrid.appendChild(cell);
       }
     }
+  }
 
-    function setTab(name) {
-      ["Trace", "Proof", "Compare"].forEach(t => {
-        document.getElementById("tab" + t).classList.toggle("active", t === name);
-        document.getElementById("pane" + t).style.display = t === name ? "block" : "none";
-      });
+  async function onCellClick(r, c) {
+    const key = `(${r},${c})`;
+    if (activeTool === "inspect") {
+      selectedCell = key;
+      if (!lastResult) await solveCurrent();
+      renderBoard();
+      showCellProof(key);
+      setTab("Proof");
+      return;
     }
-    document.getElementById("tabTrace").onclick = () => setTab("Trace");
-    document.getElementById("tabProof").onclick = () => setTab("Proof");
-    document.getElementById("tabCompare").onclick = () => setTab("Compare");
 
-    document.querySelectorAll("#palette button").forEach(btn => {
-      btn.onclick = () => {
-        activeTool = btn.dataset.tool;
-        document.querySelectorAll("#palette button").forEach(b => b.classList.remove("active-tool"));
-        btn.classList.add("active-tool");
-      };
+    stopPlay();
+    const row = board[r].split("");
+    row[c] = activeTool;
+    board[r] = row.join("");
+    resetRunState();
+    updateReplayUI();
+    renderBoard();
+    setTab("Trace");
+  }
+
+  function updateMetrics(result) {
+    if (!result) {
+      els.statusBadges.innerHTML = '<span class="badge">Chưa chạy</span>';
+      els.errorBox.hidden = true;
+      ["mVars", "mClauses", "mSatCalls", "mProp", "mBranches", "mTime", "mRam", "mSummary"].forEach((id) => {
+        document.getElementById(id).textContent = "—";
+      });
+      els.valBox.textContent = "Kiểm chứng: —";
+      return;
+    }
+
+    const scope = result.scope === "clue_only" ? " · chỉ cục bộ" : "";
+    const algorithm = String(result.algorithm || "").toUpperCase();
+    els.statusBadges.innerHTML =
+      `<span class="badge ${result.status}">${algorithm}: ${result.status}${scope}</span>` +
+      (result.complete === false ? '<span class="badge">chưa đầy đủ</span>' : "");
+
+    if (result.error) showError(translateError(result.error));
+    else clearError();
+
+    const m = result.metrics || {};
+    const s = result.summary || {};
+    document.getElementById("mVars").textContent = m.num_variables ?? "—";
+    document.getElementById("mClauses").textContent = m.num_clauses ?? "—";
+    document.getElementById("mSatCalls").textContent = m.sat_calls ?? "—";
+    document.getElementById("mProp").textContent = m.propagations ?? "—";
+    document.getElementById("mBranches").textContent = m.branches ?? "—";
+    document.getElementById("mTime").textContent = m.time_ms != null ? Number(m.time_ms).toFixed(2) : "—";
+    document.getElementById("mRam").textContent = m.peak_ram_kb != null ? Number(m.peak_ram_kb).toFixed(1) : "—";
+
+    const classified = s.classified === true;
+    document.getElementById("mSummary").textContent = classified
+      ? `${s.safe_count ?? 0} / ${s.mine_count ?? 0} / ${s.unknown_count ?? 0}`
+      : "—";
+
+    const v = result.validation || {};
+    const validation = v.valid === true ? "ĐẠT" : v.valid === false ? "KHÔNG ĐẠT" : "N/A";
+    els.valBox.textContent = `Kiểm chứng: ${validation} — ${v.details || "không có mô hình để kiểm tra"}`;
+  }
+
+  function buildReplaySteps(result) {
+    const steps = [];
+    const revealed = {};
+    const size = result.board_size ? `${result.board_size[0]}×${result.board_size[1]}` : "không xác định";
+    steps.push({
+      action: "start",
+      detail: `Bảng ${size} sẵn sàng cho ${String(result.algorithm || "").toUpperCase()}.`,
+      focusCell: null,
+      revealed: {},
     });
 
-    function renderBoard() {
-      const H = board.length;
-      const W = board[0].length;
-      els.rowsInput.value = H;
-      els.colsInput.value = W;
-      els.boardGrid.style.gridTemplateColumns = `repeat(${W}, 46px)`;
-      els.boardGrid.innerHTML = "";
-
-      const stepObj = replaySteps[currentStep] || { revealed: {}, focusCell: null };
-      const revealed = stepObj.revealed || {};
-      const focusCell = stepObj.focusCell;
-
-      for (let r = 0; r < H; r++) {
-        for (let c = 0; c < W; c++) {
-          const ch = board[r][c];
-          const key = `(${r},${c})`;
-          const div = document.createElement("div");
-          div.className = "cell";
-
-          if (ch === "F") {
-            div.classList.add("flag");
-            div.innerHTML = `<span class="coord">${r},${c}</span>🚩`;
-          } else if (ch !== "?") {
-            div.classList.add("open", "n" + ch);
-            div.innerHTML = `<span class="coord">${r},${c}</span>${ch}`;
-          } else if (revealed[key]) {
-            const conc = revealed[key];
-            div.classList.add("inferred-" + conc);
-            const icon = conc === "SAFE" ? "✓" : conc === "MINE" ? "💣" : "?";
-            div.innerHTML = `<span class="coord">${r},${c}</span>${icon}<span class="tag">${conc === "UNKNOWN" ? "UNK" : conc}</span>`;
-          } else {
-            div.classList.add("unk");
-            div.innerHTML = `<span class="coord">${r},${c}</span>?`;
-          }
-
-          if (focusCell === key) div.classList.add("focus");
-          if (selectedCell === key) div.classList.add("selected");
-
-          div.onclick = () => onCellClick(r, c);
-          els.boardGrid.appendChild(div);
+    const cellPattern = /\((\d+),(\d+)\)/;
+    for (const event of result.trace || []) {
+      let focus = null;
+      const match = (event.detail || "").match(cellPattern);
+      if (match) {
+        focus = `(${match[1]},${match[2]})`;
+        if (result.inferences && result.inferences[focus]) {
+          revealed[focus] = result.inferences[focus].conclusion;
         }
+      }
+      steps.push({
+        action: actionLabel(event.action),
+        detail: translateDetail(event.detail || ""),
+        focusCell: focus,
+        revealed: { ...revealed },
+      });
+    }
+
+    if (result.inferences) {
+      for (const [key, value] of Object.entries(result.inferences)) {
+        revealed[key] = value.conclusion;
       }
     }
 
-    async function onCellClick(r, c) {
-      const key = `(${r},${c})`;
-      if (activeTool === "inspect") {
-        selectedCell = key;
-        if (!lastResult) {
-          await solveCurrent();
+    const s = result.summary || {};
+    const summary = result.status === "SAT"
+      ? `SAFE=${s.safe_count ?? 0}, MINE=${s.mine_count ?? 0}, UNKNOWN=${s.unknown_count ?? 0}`
+      : "không phân loại ô nào";
+    steps.push({
+      action: "kết thúc",
+      detail: `Trạng thái ${result.status}; ${summary}.` +
+        (result.scope === "clue_only" ? " Đây là baseline cục bộ, không đầy đủ." : ""),
+      focusCell: null,
+      revealed: { ...revealed },
+    });
+    return steps;
+  }
+
+  function updateReplayUI() {
+    const maxStep = Math.max(0, replaySteps.length - 1);
+    els.stepSlider.max = String(maxStep);
+    els.stepSlider.value = String(currentStep);
+    els.stepCounter.textContent = `Bước ${currentStep} / ${maxStep}`;
+    const current = replaySteps[currentStep];
+    els.stepBanner.textContent = current
+      ? `${current.action}: ${current.detail}`
+      : "Nạp bảng mẫu hoặc tự vẽ bảng, sau đó bấm “Giải & phát lại”.";
+
+    if (!replaySteps.length) {
+      els.traceList.textContent = "Chưa có vết. Bấm “Giải & phát lại”.";
+      return;
+    }
+
+    els.traceList.innerHTML = replaySteps.map((step, index) => {
+      const active = index === currentStep ? " current" : "";
+      return `<div class="trace-item${active}" data-step="${index}">` +
+        `<span class="act">#${index} ${step.action}</span>${step.detail}</div>`;
+    }).join("");
+
+    els.traceList.querySelectorAll(".trace-item").forEach((item) => {
+      item.onclick = () => {
+        stopPlay();
+        currentStep = Number(item.dataset.step);
+        if (replaySteps[currentStep].focusCell) {
+          selectedCell = replaySteps[currentStep].focusCell;
+          showCellProof(selectedCell);
         }
+        updateReplayUI();
         renderBoard();
-        showCellProof(key);
-        setTab("Proof");
-        return;
-      }
-      stopPlay();
-      const rowChars = board[r].split("");
-      rowChars[c] = activeTool;
-      board[r] = rowChars.join("");
-      lastResult = null;
-      replaySteps = [];
-      currentStep = 0;
-      updateReplayUI();
-      renderBoard();
-    }
+      };
+    });
+  }
 
-    function showCellProof(key) {
-      const m = key.match(/\((\d+),(\d+)\)/);
-      const r = m ? Number(m[1]) : 0;
-      const c = m ? Number(m[2]) : 0;
-      const ch = board[r] && board[r][c] ? board[r][c] : "?";
+  function showCellProof(key) {
+    const match = key.match(/\((\d+),(\d+)\)/);
+    if (!match) return;
+    const r = Number(match[1]);
+    const c = Number(match[2]);
+    const character = board[r] && board[r][c] ? board[r][c] : "?";
 
-      if (ch !== "?") {
-        const desc = ch === "F"
-          ? `Flagged cell <b>${key}</b>: encoded as unit clause <code>M_${r}_${c}</code> (confirmed mine).`
-          : `Opened clue cell <b>${key} = ${ch}</b>: encoded as unit clause <code>¬M_${r}_${c}</code> + constraint <code>ExactlyK(neighbors, ${ch})</code>.`;
-        els.proofHeader.innerHTML = desc;
-        els.proofList.innerHTML = `<div class="trace-item"><span class="act">[observation]</span> Click any green (SAFE), red (MINE), or yellow (UNK) cell to inspect its SAT/UNSAT queries &amp; proof-by-contradiction trace.</div>`;
-        return;
-      }
-
-      if (!lastResult || !lastResult.inferences || !lastResult.inferences[key]) {
-        els.proofHeader.innerHTML = `Cell <b>${key}</b> has no inference data (status: <b>${lastResult ? lastResult.status : "not solved"}</b>).`;
-        els.proofList.innerHTML = "No proof data (e.g., KB is UNSAT or TIMEOUT).";
-        return;
-      }
-      const inf = lastResult.inferences[key];
-      const ev = inf.evidence || {};
-      els.proofHeader.innerHTML = `
-        Cell <b>${key}</b> &rarr; <span class="badge ${inf.conclusion === 'SAFE' ? 'SAT' : inf.conclusion === 'MINE' ? 'UNSAT' : 'TIMEOUT'}">${inf.conclusion}</span><br/>
-        <b>Query Mine (KB &and; M):</b> ${ev.query_mine || '-'} &nbsp;|&nbsp;
-        <b>Query Safe (KB &and; &not;M):</b> ${ev.query_safe || '-'}<br/>
-        <b>Reason:</b> ${ev.reason || '-'}
-      `;
-      const pTrace = ev.trace || [];
-      if (!pTrace.length) {
-        els.proofList.innerHTML = "No DPLL proof-by-contradiction trace for this cell (either UNKNOWN or non-DPLL solver).";
-        return;
-      }
-      els.proofList.innerHTML = pTrace.map(item => {
-        const cls = item.action === "conflict" || item.action === "unsat" ? "conflict" : item.action === "sat" ? "sat" : "";
-        return `<div class="trace-item ${cls}"><span class="act">[${item.action}]</span> (d=${item.depth ?? 0}) ${item.detail}</div>`;
-      }).join("");
-    }
-
-    function buildReplaySteps(result) {
-      const steps = [];
-      const revealed = {};
-      steps.push({
-        action: "start",
-        detail: `Initial board (${result.board_size ? result.board_size.join("x") : "-"}) ready for ${result.algorithm.toUpperCase()}.`,
-        focusCell: null,
-        revealed: { ...revealed },
-      });
-
-      const trace = result.trace || [];
-      const cellRegex = /\((\d+),(\d+)\)/;
-
-      for (const ev of trace) {
-        let focus = null;
-        const m = (ev.detail || "").match(cellRegex);
-        if (m) {
-          focus = `(${m[1]},${m[2]})`;
-          if (result.inferences && result.inferences[focus]) {
-            revealed[focus] = result.inferences[focus].conclusion;
-          }
-        }
-        steps.push({
-          action: ev.action,
-          detail: ev.detail,
-          focusCell: focus,
-          revealed: { ...revealed },
-        });
-      }
-
-      // Ensure final step shows all inferred cells (e.g., for backtracking)
-      if (result.inferences) {
-        for (const [k, v] of Object.entries(result.inferences)) {
-          revealed[k] = v.conclusion;
-        }
-      }
-      steps.push({
-        action: "done",
-        detail: `Finished with status ${result.status}. SAFE=${result.summary.safe_count}, MINE=${result.summary.mine_count}, UNKNOWN=${result.summary.unknown_count}.`,
-        focusCell: null,
-        revealed: { ...revealed },
-      });
-      return steps;
-    }
-
-    function updateReplayUI() {
-      const maxStep = Math.max(0, replaySteps.length - 1);
-      els.stepSlider.max = maxStep;
-      els.stepSlider.value = currentStep;
-      els.stepCounter.textContent = `Step ${currentStep} / ${maxStep}`;
-      const cur = replaySteps[currentStep];
-      els.stepBanner.innerHTML = cur
-        ? `<b>[${cur.action}]</b> ${cur.detail}`
-        : "Click <b>Solve &amp; Replay</b> to run the solver.";
-
-      if (!replaySteps.length) {
-        els.traceList.innerHTML = "No trace yet.";
-        return;
-      }
-      els.traceList.innerHTML = replaySteps.map((s, idx) => {
-        const curCls = idx === currentStep ? "current" : "";
-        return `<div class="trace-item ${curCls}" data-step="${idx}"><span class="act">#${idx} [${s.action}]</span>${s.detail}</div>`;
-      }).join("");
-      els.traceList.querySelectorAll(".trace-item").forEach(item => {
-        item.onclick = () => {
-          stopPlay();
-          currentStep = Number(item.dataset.step);
-          if (replaySteps[currentStep].focusCell) {
-            selectedCell = replaySteps[currentStep].focusCell;
-            showCellProof(selectedCell);
-          }
-          updateReplayUI();
-          renderBoard();
-        };
-      });
-    }
-
-    function updateMetrics(result) {
-      els.statusBadges.innerHTML = `<span class="badge ${result.status}">${result.algorithm.toUpperCase()}: ${result.status}</span>`;
-      if (result.error) {
-        els.errorBox.style.display = "block";
-        els.errorBox.textContent = result.error;
+    if (character !== "?") {
+      if (character === "F") {
+        els.proofHeader.innerHTML = `Ô <b>${key}</b> là cờ đã xác thực: mệnh đề đơn vị <code>M_${r}_${c}</code>.`;
       } else {
-        els.errorBox.style.display = "none";
+        els.proofHeader.innerHTML = `Ô <b>${key}</b> là ô số <b>${character}</b>: mệnh đề <code>¬M_${r}_${c}</code> và <code>ExactlyK</code> cho các ô kề.`;
       }
-      const m = result.metrics || {};
-      const s = result.summary || {};
-      document.getElementById("mVars").textContent = m.num_variables ?? "-";
-      document.getElementById("mClauses").textContent = m.num_clauses ?? "-";
-      document.getElementById("mSatCalls").textContent = m.sat_calls ?? "-";
-      document.getElementById("mProp").textContent = m.propagations ?? "-";
-      document.getElementById("mBranches").textContent = m.branches ?? "-";
-      document.getElementById("mTime").textContent = m.time_ms != null ? m.time_ms.toFixed(2) : "-";
-      document.getElementById("mRam").textContent = m.peak_ram_kb != null ? m.peak_ram_kb.toFixed(1) : "-";
-      document.getElementById("mSummary").textContent = `${s.safe_count ?? 0} / ${s.mine_count ?? 0} / ${s.unknown_count ?? 0}`;
-      const v = result.validation || {};
-      els.valBox.textContent = `Validator: ${v.valid === true ? "PASS" : v.valid === false ? "FAIL" : "-"} (${v.details || ""})`;
+      els.proofList.textContent = "Bấm vào một ô chưa mở (SAFE/MINE/UNKNOWN) để xem chứng cứ.";
+      return;
     }
 
-    async function solveCurrent() {
-      stopPlay();
-      els.stepBanner.textContent = "Running solver...";
-      const res = await fetch("/api/solve", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          board,
-          total_mines: parseTotalMinesInput(),
-          algo: els.algoSelect.value,
-          timeout: Number(els.timeoutInput.value) || 5.0,
-          use_pure_literal: els.pureLiteralChk.checked,
-        }),
+    if (!lastResult || !lastResult.inferences || !lastResult.inferences[key]) {
+      els.proofHeader.textContent = `Ô ${key} chưa có dữ liệu suy luận (trạng thái: ${lastResult ? lastResult.status : "chưa chạy"}).`;
+      els.proofList.textContent = "Không có chứng cứ cho ô này (KB UNSAT, TIMEOUT hoặc chưa chạy).";
+      return;
+    }
+
+    const inference = lastResult.inferences[key];
+    const evidence = inference.evidence || {};
+    const kind = evidence.kind === "LOCAL_RULE"
+      ? "LUẬT CỤC BỘ (không đầy đủ, không phải truy vấn SAT)"
+      : evidence.kind === "ENUMERATION"
+        ? "LIỆT KÊ MÔ HÌNH"
+        : "TRUY VẤN SAT";
+    const badgeClass = inference.conclusion === "SAFE" ? "SAT" : inference.conclusion === "MINE" ? "UNSAT" : "TIMEOUT";
+    els.proofHeader.innerHTML =
+      `Ô <b>${key}</b> → <span class="badge ${badgeClass}">${inference.conclusion}</span><br>` +
+      `<b>Loại chứng cứ:</b> ${kind}<br>` +
+      `<b>Truy vấn KB ∧ M:</b> ${evidence.query_mine || "—"} &nbsp;|&nbsp; ` +
+      `<b>Truy vấn KB ∧ ¬M:</b> ${evidence.query_safe || "—"}<br>` +
+      `<b>Lý do:</b> ${translateReason(evidence.reason)}`;
+
+    const proofTrace = evidence.trace || [];
+    if (!proofTrace.length) {
+      els.proofList.textContent = "Không có vết phản chứng cho ô này (UNKNOWN hoặc baseline không tạo vết DPLL).";
+      return;
+    }
+    els.proofList.innerHTML = proofTrace.map((event) => {
+      const cls = event.action === "conflict" || event.action === "unsat" ? " conflict" : event.action === "sat" ? " sat" : "";
+      return `<div class="trace-item${cls}"><span class="act">${actionLabel(event.action)}</span>` +
+        `(độ sâu ${event.depth ?? 0}) ${translateDetail(event.detail)}</div>`;
+    }).join("");
+  }
+
+  async function postSolve(payload) {
+    const response = await fetch("/api/solve", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    let data;
+    try {
+      data = await response.json();
+    } catch (error) {
+      throw new Error(`Máy chủ trả về dữ liệu không đọc được (HTTP ${response.status}).`);
+    }
+    if (!response.ok && !data.status) {
+      throw new Error(data.error || `Máy chủ trả về HTTP ${response.status}.`);
+    }
+    return data;
+  }
+
+  async function solveCurrent() {
+    stopPlay();
+    clearError();
+    setBusy(true);
+    els.stepBanner.textContent = "Đang chạy solver…";
+    try {
+      const timeout = parseOptionalNumber(els.timeoutInput, "Thời gian");
+      const memory = parseOptionalNumber(els.memoryInput, "Bộ nhớ");
+      if (timeout != null && timeout <= 0) throw new Error("Thời gian phải lớn hơn 0.");
+      if (memory != null && memory <= 0) throw new Error("Bộ nhớ phải lớn hơn 0.");
+      const result = await postSolve({
+        board,
+        total_mines: parseTotalMinesInput(),
+        algo: els.algoSelect.value,
+        timeout: timeout ?? 30,
+        memory_limit_mb: memory,
+        use_pure_literal: els.pureLiteralChk.checked,
       });
-      lastResult = await res.json();
-      updateMetrics(lastResult);
-      replaySteps = buildReplaySteps(lastResult);
+      lastResult = result;
+      updateMetrics(result);
+      replaySteps = buildReplaySteps(result);
       currentStep = replaySteps.length - 1;
       updateReplayUI();
       renderBoard();
       setTab("Trace");
+    } catch (error) {
+      showError("Không chạy được: " + error.message);
+      els.stepBanner.textContent = "Solver không chạy được. Xem thông báo lỗi phía trên.";
+    } finally {
+      setBusy(false);
     }
+  }
 
-    async function compareAll() {
-      stopPlay();
-      els.compareContent.textContent = "Running DPLL, Backtracking, and Local Rules...";
-      setTab("Compare");
-      const res = await fetch("/api/solve", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          board,
-          total_mines: parseTotalMinesInput(),
-          algo: "all",
-          timeout: Number(els.timeoutInput.value) || 5.0,
-          use_pure_literal: els.pureLiteralChk.checked,
-        }),
+  async function compareAll() {
+    stopPlay();
+    clearError();
+    setBusy(true);
+    setTab("Compare");
+    els.compareContent.textContent = "Đang chạy DPLL, quay lui và luật cục bộ…";
+    try {
+      const timeout = parseOptionalNumber(els.timeoutInput, "Thời gian");
+      const memory = parseOptionalNumber(els.memoryInput, "Bộ nhớ");
+      const data = await postSolve({
+        board,
+        total_mines: parseTotalMinesInput(),
+        algo: "all",
+        timeout: timeout ?? 30,
+        memory_limit_mb: memory,
+        use_pure_literal: els.pureLiteralChk.checked,
       });
-      const data = await res.json();
-      if (!data.results) {
-        els.compareContent.textContent = data.error || "Comparison failed.";
-        return;
-      }
+      if (!data.results) throw new Error(data.error || "Không nhận được kết quả so sánh.");
       lastResult = data.results[els.algoSelect.value] || data.results.dpll;
       updateMetrics(lastResult);
       replaySteps = buildReplaySteps(lastResult);
       currentStep = replaySteps.length - 1;
       updateReplayUI();
       renderBoard();
-      const rows = ["dpll", "backtracking", "local"].map(k => {
-        const r = data.results[k];
+      const rows = ["dpll", "backtracking", "local"].map((key) => {
+        const result = data.results[key];
+        const summary = result.summary || {};
+        const metrics = result.metrics || {};
+        const classified = summary.classified === true;
         return `<tr>
-          <td><b>${k}</b></td>
-          <td><span class="badge ${r.status}">${r.status}</span></td>
-          <td>${r.summary.safe_count}</td>
-          <td>${r.summary.mine_count}</td>
-          <td>${r.summary.unknown_count}</td>
-          <td>${r.metrics.sat_calls}</td>
-          <td>${r.metrics.branches}</td>
-          <td>${r.metrics.time_ms.toFixed(2)}</td>
-          <td>${r.metrics.peak_ram_kb.toFixed(1)}</td>
+          <td><b>${key}</b></td>
+          <td><span class="badge ${result.status}">${result.status}</span></td>
+          <td class="num">${classified ? (summary.safe_count ?? 0) : "—"}</td>
+          <td class="num">${classified ? (summary.mine_count ?? 0) : "—"}</td>
+          <td class="num">${classified ? (summary.unknown_count ?? 0) : "—"}</td>
+          <td class="num">${metrics.sat_calls ?? "—"}</td>
+          <td class="num">${metrics.branches ?? "—"}</td>
+          <td class="num">${metrics.time_ms != null ? Number(metrics.time_ms).toFixed(2) : "—"}</td>
+          <td class="num">${metrics.peak_ram_kb != null ? Number(metrics.peak_ram_kb).toFixed(1) : "—"}</td>
         </tr>`;
       }).join("");
       els.compareContent.innerHTML = `
-        <table>
-          <thead><tr><th>Algo</th><th>Status</th><th>SAFE</th><th>MINE</th><th>UNK</th><th>SAT</th><th>Branch</th><th>ms</th><th>KB</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      `;
+        <div class="compare-wrap">
+          <table>
+            <thead><tr><th>Thuật toán</th><th>Trạng thái</th><th>SAFE</th><th>MINE</th><th>UNK</th><th>SAT</th><th>Nhánh</th><th>ms</th><th>KB</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <p class="note">Luật cục bộ là baseline không đầy đủ: SAT của nó không phải quyết định SAT đầy đủ và không dùng T để suy ra ô. “—” nghĩa là không phân loại ô. Kiểm chứng N/A nghĩa là không có mô hình để kiểm tra.</p>`;
+    } catch (error) {
+      els.compareContent.textContent = "Không so sánh được: " + error.message;
+      showError("Không so sánh được: " + error.message);
+    } finally {
+      setBusy(false);
     }
+  }
 
-    document.getElementById("solveBtn").onclick = solveCurrent;
-    document.getElementById("compareBtn").onclick = compareAll;
-
-    document.getElementById("resizeBtn").onclick = () => {
-      stopPlay();
-      const H = Math.max(1, Math.min(12, Number(els.rowsInput.value) || 4));
-      const W = Math.max(1, Math.min(12, Number(els.colsInput.value) || 4));
-      const next = [];
-      for (let r = 0; r < H; r++) {
-        let row = "";
-        for (let c = 0; c < W; c++) {
-          row += (board[r] && board[r][c]) ? board[r][c] : "?";
-        }
-        next.push(row);
-      }
-      board = next;
-      lastResult = null;
-      replaySteps = [];
-      currentStep = 0;
-      updateReplayUI();
-      renderBoard();
-    };
-
-    document.getElementById("btnReset").onclick = () => { stopPlay(); currentStep = 0; updateReplayUI(); renderBoard(); };
-    document.getElementById("btnEnd").onclick = () => { stopPlay(); currentStep = Math.max(0, replaySteps.length - 1); updateReplayUI(); renderBoard(); };
-    document.getElementById("btnPrev").onclick = () => { stopPlay(); currentStep = Math.max(0, currentStep - 1); updateReplayUI(); renderBoard(); };
-    document.getElementById("btnNext").onclick = () => { stopPlay(); currentStep = Math.min(Math.max(0, replaySteps.length - 1), currentStep + 1); updateReplayUI(); renderBoard(); };
-    els.stepSlider.oninput = () => { stopPlay(); currentStep = Number(els.stepSlider.value); updateReplayUI(); renderBoard(); };
-    els.btnPlay.onclick = () => {
-      if (!replaySteps.length) return;
-      if (playTimer) { stopPlay(); return; }
-      if (currentStep >= replaySteps.length - 1) currentStep = 0;
-      els.btnPlay.textContent = "⏸ Pause";
-      playTimer = setInterval(() => {
-        if (currentStep >= replaySteps.length - 1) {
-          stopPlay();
-          return;
-        }
-        currentStep += 1;
-        updateReplayUI();
-        renderBoard();
-      }, Number(els.speedSelect.value));
-    };
-
-    els.presetSelect.onchange = () => {
-      stopPlay();
-      const p = presets[els.presetSelect.selectedIndex];
-      if (!p) return;
-      board = p.board.slice();
-      totalMines = p.total_mines;
-      els.totalMinesInput.value = totalMines == null ? "" : String(totalMines);
-      els.presetDesc.textContent = p.description || "";
-      lastResult = null;
-      replaySteps = [];
-      currentStep = 0;
-      selectedCell = null;
-      updateReplayUI();
-      renderBoard();
-    };
-
-    async function init() {
-      const res = await fetch("/api/tests");
-      const data = await res.json();
+  async function loadPresets() {
+    try {
+      const response = await fetch("/api/tests");
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
       presets = data.boards || [];
-      els.presetSelect.innerHTML = presets.map(p => `<option value="${p.filename}">${p.name} (${p.board.length}x${p.board[0].length}${p.total_mines != null ? ', T=' + p.total_mines : ''})</option>`).join("");
-      const defaultIdx = presets.findIndex(p => p.filename.includes("bench_02_4x4_sat_only_121"));
-      if (defaultIdx >= 0) {
-        els.presetSelect.selectedIndex = defaultIdx;
-        els.presetSelect.onchange();
-      } else if (presets.length) {
-        els.presetSelect.onchange();
-      } else {
+      if (!presets.length) {
+        els.presetSelect.innerHTML = '<option value="">Không có bảng mẫu</option>';
         renderBoard();
+        return;
       }
+      els.presetSelect.innerHTML = presets.map((preset) => {
+        const total = preset.total_mines == null ? "" : `, T=${preset.total_mines}`;
+        return `<option value="${preset.filename}">${preset.name} (${preset.board.length}×${preset.board[0].length}${total})</option>`;
+      }).join("");
+      const defaultIndex = presets.findIndex((preset) => preset.filename.includes("bench_02_4x4_sat_only_121"));
+      els.presetSelect.selectedIndex = defaultIndex >= 0 ? defaultIndex : 0;
+      els.presetSelect.onchange();
+    } catch (error) {
+      showError("Không nạp được danh sách bảng mẫu: " + error.message);
+      renderBoard();
     }
-    init();
-  </script>
+  }
+
+  function loadSelectedPreset() {
+    const preset = presets[els.presetSelect.selectedIndex];
+    if (!preset) return;
+    stopPlay();
+    board = preset.board.slice();
+    totalMines = preset.total_mines;
+    els.totalMinesInput.value = totalMines == null ? "" : String(totalMines);
+    els.presetDesc.textContent = preset.description_vi || preset.description || "Bảng mẫu từ thư mục tests/.";
+    resetRunState();
+    updateReplayUI();
+    renderBoard();
+    setTab("Trace");
+  }
+
+  function resizeBoard() {
+    stopPlay();
+    const height = Math.max(1, Math.min(20, Number(els.rowsInput.value) || 4));
+    const width = Math.max(1, Math.min(20, Number(els.colsInput.value) || 4));
+    const next = [];
+    for (let r = 0; r < height; r++) {
+      let row = "";
+      for (let c = 0; c < width; c++) {
+        row += (board[r] && board[r][c]) ? board[r][c] : "?";
+      }
+      next.push(row);
+    }
+    board = next;
+    resetRunState();
+    updateReplayUI();
+    renderBoard();
+  }
+
+  function updateSelectedSpeed() {
+    const value = Number(els.speedSelect.value);
+    return Number.isFinite(value) && value > 0 ? value : 450;
+  }
+
+  document.getElementById("solveBtn").onclick = solveCurrent;
+  document.getElementById("compareBtn").onclick = compareAll;
+  document.getElementById("resizeBtn").onclick = resizeBoard;
+
+  document.querySelectorAll("#palette button[data-tool]").forEach((button) => {
+    button.onclick = () => {
+      activeTool = button.dataset.tool;
+      document.querySelectorAll("#palette button[data-tool]").forEach((item) => {
+        item.classList.toggle("active-tool", item === button);
+      });
+      els.stepBanner.textContent = activeTool === "inspect"
+        ? "Chế độ xem chứng cứ: bấm vào ô chưa mở để xem hai truy vấn và vết."
+        : `Chế độ chỉnh sửa: bấm vào ô để gán “${activeTool}”.`;
+    };
+  });
+
+  document.getElementById("tabTrace").onclick = () => setTab("Trace");
+  document.getElementById("tabProof").onclick = () => setTab("Proof");
+  document.getElementById("tabCompare").onclick = () => setTab("Compare");
+
+  els.presetSelect.onchange = loadSelectedPreset;
+  els.btnReset.onclick = () => { stopPlay(); currentStep = 0; updateReplayUI(); renderBoard(); };
+  els.btnEnd.onclick = () => { stopPlay(); currentStep = Math.max(0, replaySteps.length - 1); updateReplayUI(); renderBoard(); };
+  els.btnPrev.onclick = () => { stopPlay(); currentStep = Math.max(0, currentStep - 1); updateReplayUI(); renderBoard(); };
+  els.btnNext.onclick = () => { stopPlay(); currentStep = Math.min(Math.max(0, replaySteps.length - 1), currentStep + 1); updateReplayUI(); renderBoard(); };
+  els.stepSlider.oninput = () => { stopPlay(); currentStep = Number(els.stepSlider.value); updateReplayUI(); renderBoard(); };
+
+  els.btnPlay.onclick = () => {
+    if (!replaySteps.length) return;
+    if (playTimer) {
+      stopPlay();
+      return;
+    }
+    if (currentStep >= replaySteps.length - 1) currentStep = 0;
+    els.btnPlay.textContent = "Tạm dừng";
+    updateReplayUI();
+    renderBoard();
+    playTimer = setInterval(() => {
+      if (currentStep >= replaySteps.length - 1) {
+        stopPlay();
+        return;
+      }
+      currentStep += 1;
+      updateReplayUI();
+      renderBoard();
+    }, updateSelectedSpeed());
+  };
+
+  updateMetrics(null);
+  renderBoard();
+  loadPresets();
+</script>
 </body>
 </html>

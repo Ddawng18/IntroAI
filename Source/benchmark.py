@@ -12,7 +12,34 @@ from typing import Any
 from Source.baselines import solve_with_backtracking, solve_with_local_rules
 from Source.entailment import solve_with_dpll
 from Source.models import InputValidationError, SolverOutput, Status, load_board_file
-from Source.validator import validate_witness_models
+from Source.validator import validate_run
+
+CHART_TEXT = {
+    "vi": {
+        "runtime_title": "So sánh thời gian chạy (ms): DPLL vs Backtracking vs Local Rules",
+        "runtime_y": "Thời gian (ms)",
+        "inferred_title": "Số ô suy luận được (SAFE + MINE): DPLL vs Local Rules",
+        "inferred_y": "Số ô",
+        "branches_title": "Số nhánh: DPLL vs Exhaustive Backtracking",
+        "branches_y": "Số nhánh",
+        "dpll": "DPLL",
+        "dpll_complete": "DPLL (đầy đủ)",
+        "backtracking": "Backtracking",
+        "local": "Local Rules",
+    },
+    "en": {
+        "runtime_title": "Runtime Comparison (ms): DPLL vs Backtracking vs Local Rules",
+        "runtime_y": "Time (ms)",
+        "inferred_title": "Inferred Cells (SAFE + MINE): DPLL vs Local Rules",
+        "inferred_y": "Inferred Cells",
+        "branches_title": "Branching Nodes: DPLL vs Exhaustive Backtracking",
+        "branches_y": "Branches",
+        "dpll": "DPLL",
+        "dpll_complete": "DPLL (complete)",
+        "backtracking": "Backtracking",
+        "local": "Local Rules",
+    },
+}
 
 
 def _run_single(
@@ -30,7 +57,7 @@ def _run_single(
             use_pure_literal=True,
             record_trace=False,
         )
-        out.validation = validate_witness_models(board, witnesses)
+        out.validation = validate_run(board, out, witnesses)
         return out
     if algo == "backtracking":
         out, witnesses = solve_with_backtracking(
@@ -39,11 +66,16 @@ def _run_single(
             memory_limit_mb=memory_limit_mb,
             record_trace=False,
         )
-        out.validation = validate_witness_models(board, witnesses)
+        out.validation = validate_run(board, out, witnesses)
         return out
     if algo == "local":
-        out = solve_with_local_rules(board, record_trace=False)
-        out.validation = validate_witness_models(board, [])
+        out = solve_with_local_rules(
+            board,
+            timeout_sec=timeout_sec,
+            memory_limit_mb=memory_limit_mb,
+            record_trace=False,
+        )
+        out.validation = validate_run(board, out, [])
         return out
     raise ValueError(f"Unsupported algorithm: {algo}")
 
@@ -148,9 +180,13 @@ def _render_grouped_bar_svg(
 def run_benchmark_suite(
     tests_dir: Path = Path("tests"),
     outputs_dir: Path = Path("outputs"),
-    timeout_sec: float = 5.0,
+    timeout_sec: float = 30.0,
     memory_limit_mb: float | None = 256.0,
+    chart_language: str = "vi",
 ) -> dict[str, Any]:
+    if chart_language not in CHART_TEXT:
+        raise ValueError(f"Unsupported chart language: {chart_language}")
+    chart_text = CHART_TEXT[chart_language]
     bench_files = sorted(tests_dir.glob("bench_*.json"))
     per_board_dir = outputs_dir / "per_board"
     per_board_dir.mkdir(parents=True, exist_ok=True)
@@ -177,13 +213,15 @@ def run_benchmark_suite(
     for bf in bench_files:
         raw_meta = json.loads(bf.read_text(encoding="utf-8"))
         name = raw_meta.get("name", bf.stem)
-        short_label = bf.stem.replace("bench_", "")[:14]
+        size = f"{len(raw_meta['board'])}x{len(raw_meta['board'][0])}"
+        parts = bf.stem.split("_")
+        short_label = f"{parts[1]} ({size})" if len(parts) > 2 else bf.stem
         short_labels.append(short_label)
 
         board_record: dict[str, Any] = {
             "name": name,
             "file": str(bf),
-            "size": f"{len(raw_meta['board'])}x{len(raw_meta['board'][0])}",
+            "size": size,
             "total_mines": raw_meta.get("total_mines"),
             "category": raw_meta.get("category", ""),
             "source": raw_meta.get("source", ""),
@@ -302,7 +340,7 @@ def run_benchmark_suite(
                         r["branches"],
                         r["time_ms"],
                         r["peak_ram_kb"],
-                        r["valid"],
+                        "N/A" if r["valid"] is None else r["valid"],
                     ]
                 )
 
@@ -329,7 +367,8 @@ def run_benchmark_suite(
             md_lines.append(
                 f"| `{row['name']}` | {row['size']} | {t_str} | `{algo}` | `{r['status']}` | "
                 f"{r['safe']} | {r['mine']} | {r['unknown']} | {r['sat_calls']} | "
-                f"{r['propagations']} | {r['branches']} | {r['time_ms']:.2f} | {r['peak_ram_kb']:.1f} | {r['valid']} |"
+                f"{r['propagations']} | {r['branches']} | {r['time_ms']:.2f} | {r['peak_ram_kb']:.1f} | "
+                f"{'N/A' if r['valid'] is None else r['valid']} |"
             )
 
     md_lines.extend(
@@ -347,33 +386,33 @@ def run_benchmark_suite(
     # Generate SVG charts
     charts_dir = outputs_dir / "charts"
     _render_grouped_bar_svg(
-        "Runtime Comparison (ms): DPLL vs Backtracking vs Local Rules",
-        "Time (ms)",
+        chart_text["runtime_title"],
+        chart_text["runtime_y"],
         short_labels,
         [
-            ("DPLL", "#2563eb", dpll_times),
-            ("Backtracking", "#dc2626", bt_times),
-            ("Local Rules", "#16a34a", local_times),
+            (chart_text["dpll"], "#2563eb", dpll_times),
+            (chart_text["backtracking"], "#dc2626", bt_times),
+            (chart_text["local"], "#16a34a", local_times),
         ],
         charts_dir / "runtime_comparison.svg",
     )
     _render_grouped_bar_svg(
-        "Inferred Cells (SAFE + MINE): DPLL vs Local Rules",
-        "Inferred Cells",
+        chart_text["inferred_title"],
+        chart_text["inferred_y"],
         short_labels,
         [
-            ("DPLL (Complete)", "#2563eb", dpll_inferred),
-            ("Local Rules", "#16a34a", local_inferred),
+            (chart_text["dpll_complete"], "#2563eb", dpll_inferred),
+            (chart_text["local"], "#16a34a", local_inferred),
         ],
         charts_dir / "inferred_cells_comparison.svg",
     )
     _render_grouped_bar_svg(
-        "Branching Nodes: DPLL vs Exhaustive Backtracking",
-        "Branches",
+        chart_text["branches_title"],
+        chart_text["branches_y"],
         short_labels,
         [
-            ("DPLL", "#2563eb", dpll_branches),
-            ("Backtracking", "#dc2626", bt_branches),
+            (chart_text["dpll"], "#2563eb", dpll_branches),
+            (chart_text["backtracking"], "#dc2626", bt_branches),
         ],
         charts_dir / "branches_comparison.svg",
     )

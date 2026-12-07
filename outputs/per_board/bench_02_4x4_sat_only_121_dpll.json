@@ -15,6 +15,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_2_3 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -25,6 +26,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ ¬M_3_0 is UNSAT (proved mine by contradiction)."
       }
     },
@@ -35,6 +37,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_3_1 is UNSAT (proved safe by contradiction)."
       }
     },
@@ -45,6 +48,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ ¬M_3_2 is UNSAT (proved mine by contradiction)."
       }
     },
@@ -55,6 +59,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "SAT_QUERY",
         "reason": "KB ∧ M_3_3 is UNSAT (proved safe by contradiction)."
       }
     }
@@ -62,7 +67,8 @@
   "summary": {
     "safe_count": 3,
     "mine_count": 2,
-    "unknown_count": 0
+    "unknown_count": 0,
+    "classified": true
   },
   "metrics": {
     "num_variables": 16,
@@ -70,12 +76,14 @@
     "sat_calls": 11,
     "propagations": 156,
     "branches": 3,
-    "time_ms": 1.913,
-    "peak_ram_kb": 19.072
+    "time_ms": 2.879,
+    "peak_ram_kb": 20.213
   },
   "validation": {
     "checked": true,
     "valid": true,
     "details": "Validated 6 witness assignment(s) against all clues."
-  }
+  },
+  "scope": "full_kb",
+  "complete": true
 }

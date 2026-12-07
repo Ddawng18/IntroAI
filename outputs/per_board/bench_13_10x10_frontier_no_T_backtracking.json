@@ -15,6 +15,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (0,6) is SAFE in all 1 valid model(s)."
       }
     },
@@ -25,6 +26,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (1,6) is MINE in all 1 valid model(s)."
       }
     },
@@ -35,6 +37,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (2,6) is SAFE in all 1 valid model(s)."
       }
     },
@@ -45,6 +48,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,5) is SAFE in all 1 valid model(s)."
       }
     },
@@ -55,6 +59,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (3,6) is MINE in all 1 valid model(s)."
       }
     },
@@ -65,6 +70,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (4,5) is MINE in all 1 valid model(s)."
       }
     },
@@ -75,6 +81,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (5,5) is SAFE in all 1 valid model(s)."
       }
     },
@@ -85,6 +92,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (6,1) is MINE in all 1 valid model(s)."
       }
     },
@@ -95,6 +103,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (6,2) is SAFE in all 1 valid model(s)."
       }
     },
@@ -105,6 +114,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "UNSAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (6,3) is MINE in all 1 valid model(s)."
       }
     },
@@ -115,6 +125,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (6,4) is SAFE in all 1 valid model(s)."
       }
     },
@@ -125,6 +136,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (6,5) is SAFE in all 1 valid model(s)."
       }
     },
@@ -135,6 +147,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (7,0) is SAFE in all 1 valid model(s)."
       }
     },
@@ -145,6 +158,7 @@
       "evidence": {
         "query_mine": "UNSAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Cell (7,1) is SAFE in all 1 valid model(s)."
       }
     },
@@ -155,6 +169,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -165,6 +180,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -175,6 +191,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -185,6 +202,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -195,6 +213,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -205,6 +224,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -215,6 +235,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -225,6 +246,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -235,6 +257,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -245,6 +268,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -255,6 +279,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -265,6 +290,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -275,6 +301,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -285,6 +312,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -295,6 +323,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -305,6 +334,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -315,6 +345,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -325,6 +356,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -335,6 +367,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -345,6 +378,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -355,6 +389,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -365,6 +400,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -375,6 +411,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -385,6 +422,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -395,6 +433,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -405,6 +444,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -415,6 +455,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -425,6 +466,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -435,6 +477,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -445,6 +488,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -455,6 +499,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -465,6 +510,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -475,6 +521,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -485,6 +532,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -495,6 +543,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -505,6 +554,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -515,6 +565,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -525,6 +576,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -535,6 +587,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -545,6 +598,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -555,6 +609,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -565,6 +620,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -575,6 +631,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -585,6 +642,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -595,6 +653,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -605,6 +664,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -615,6 +675,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -625,6 +686,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -635,6 +697,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -645,6 +708,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -655,6 +719,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     },
@@ -665,6 +730,7 @@
       "evidence": {
         "query_mine": "SAT",
         "query_safe": "SAT",
+        "kind": "ENUMERATION",
         "reason": "Isolated cell (no adjacent clue and no total_mines constraint)."
       }
     }
@@ -672,7 +738,8 @@
   "summary": {
     "safe_count": 9,
     "mine_count": 5,
-    "unknown_count": 52
+    "unknown_count": 52,
+    "classified": true
   },
   "metrics": {
     "num_variables": 14,
@@ -680,12 +747,14 @@
     "sat_calls": 0,
     "propagations": 0,
     "branches": 17,
-    "time_ms": 3.301,
-    "peak_ram_kb": 41.227
+    "time_ms": 20.117,
+    "peak_ram_kb": 40.414
   },
   "validation": {
     "checked": true,
     "valid": true,
     "details": "Validated 1 witness assignment(s) against all clues."
-  }
+  },
+  "scope": "full_kb",
+  "complete": true
 }
