@@ -8,7 +8,7 @@ Target: **3–5 minutes** inside the 15-minute presentation. Run from the projec
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-Expected: `Ran 46 tests ... OK`. If this fails, stop and fix it.
+Expected: `Ran 58 tests ... OK`. If this fails, stop and fix it.
 
 Check the GUI once:
 
@@ -46,7 +46,7 @@ Expected:
 - Backtracking: `SAT`, 3 SAFE + 2 MINE.
 - Local: `SAT`, 1 SAFE + 0 MINE, 4 UNKNOWN; `kind="LOCAL_RULE"`, query fields `N/A`, `sat_calls=1` (gate).
 
-In the GUI, load `bench_02`, click **Compare All 3**, and inspect a DPLL cell proof. Local stops at a clue whose remaining count is neither 0 nor `|U|`; DPLL proves the 1-2-1 pattern by contradiction.
+In the GUI, load `bench_02`, click **So sánh 3 thuật toán**, and inspect a DPLL cell proof. Local stops at a clue whose remaining count is neither 0 nor `|U|`; DPLL proves the 1-2-1 pattern by contradiction.
 
 Optional:
 
@@ -84,7 +84,9 @@ Expected: both UNSAT, no inferences.
 ## GUI alternative
 
 1. `sample_mine` → Solve & Replay → show MINE and the cell proof.
-2. `bench_02` → Compare All 3 → local 1 SAFE vs DPLL 5 cells.
+2. `bench_02` → **So sánh 3 thuật toán** → local 1 SAFE vs DPLL 5 cells.
 3. `bench_10` → UNSAT, no cells; `bench_12` → TIMEOUT, `inferences={}`.
+
+Also show **Mở tệp JSON** (load a board) and **Tải JSON kết quả** (download the last result).
 
 Do not run `bench_14` live (30 s).

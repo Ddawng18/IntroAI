@@ -4,7 +4,13 @@ from __future__ import annotations
 
 from typing import Sequence
 
-from Source.models import BoardInput, SolverOutput, Status, ValidationReport
+from Source.models import (
+    BoardInput,
+    CellConclusion,
+    SolverOutput,
+    Status,
+    ValidationReport,
+)
 
 
 def validate_assignment(
@@ -93,11 +99,17 @@ def validate_run(
     output: SolverOutput,
     models: Sequence[dict[str, bool]],
 ) -> ValidationReport:
-    """Validate witnesses only for a completed SAT result.
+    """Validate witnesses and the reported cell conclusions for a SAT run.
 
     UNSAT/TIMEOUT/OUT_OF_MEMORY and incomplete local runs produce no
     conclusion that a witness validator can confirm, so their validation
     status is explicitly N/A rather than a misleading PASS.
+
+    For a SAT run, every returned witness must satisfy the original board
+    (opened cells false, flags true, every clue count, and T), and every
+    SAFE/MINE conclusion must agree with every returned witness.  UNKNOWN
+    conclusions are not required to show both values in the witness sample:
+    backtracking deliberately caps the number of stored models.
     """
     if output.status != Status.SAT:
         return ValidationReport(
@@ -111,4 +123,45 @@ def validate_run(
             valid=None,
             details="No witness models were returned for this SAT result.",
         )
-    return validate_witness_models(board, models)
+
+    witness_report = validate_witness_models(board, models)
+    if witness_report.valid is not True:
+        return witness_report
+
+    for key, inference in output.inferences.items():
+        var_key = f"M_{inference.row}_{inference.col}"
+        values = {bool(model[var_key]) for model in models if var_key in model}
+        if not values:
+            return ValidationReport(
+                checked=True,
+                valid=False,
+                details=f"Conclusion {key} has no witnessed value in the returned models.",
+            )
+        if inference.conclusion == CellConclusion.SAFE and True in values:
+            return ValidationReport(
+                checked=True,
+                valid=False,
+                details=(
+                    f"Conclusion {key}=SAFE contradicts a returned witness "
+                    f"with {var_key}=True."
+                ),
+            )
+        if inference.conclusion == CellConclusion.MINE and False in values:
+            return ValidationReport(
+                checked=True,
+                valid=False,
+                details=(
+                    f"Conclusion {key}=MINE contradicts a returned witness "
+                    f"with {var_key}=False."
+                ),
+            )
+
+    return ValidationReport(
+        checked=True,
+        valid=True,
+        details=(
+            f"Validated {len(models)} witness assignment(s) against all clues, "
+            f"flags and T; {len(output.inferences)} cell conclusion(s) agree "
+            "with the witness sample."
+        ),
+    )

@@ -86,7 +86,7 @@
 
   .toolbar {
     display: grid;
-    grid-template-columns: minmax(220px, 1.6fr) repeat(3, minmax(64px, .55fr)) minmax(130px, .9fr) minmax(92px, .65fr) minmax(92px, .65fr) minmax(120px, .8fr);
+    grid-template-columns: minmax(220px, 1.6fr) minmax(64px, .45fr) minmax(64px, .45fr) minmax(120px, .9fr) minmax(130px, .9fr) minmax(92px, .65fr) minmax(92px, .65fr) minmax(150px, 1.1fr) minmax(120px, .8fr);
     gap: 12px 14px;
     align-items: end;
     padding: 16px 18px;
@@ -113,6 +113,12 @@
     border: 1px solid var(--line-strong);
     border-radius: 2px;
     outline: none;
+  }
+
+  input[type="file"] {
+    width: 100%;
+    color: var(--muted);
+    font-size: 11px;
   }
 
   input:focus, select:focus {
@@ -567,6 +573,11 @@
       <input id="memoryInput" type="number" min="1" max="4096" step="1" value="256" />
     </div>
 
+    <div class="field">
+      <label for="fileInput">Mở tệp JSON</label>
+      <input id="fileInput" type="file" accept=".json,application/json" />
+    </div>
+
     <label class="checkline" for="pureLiteralChk">
       <input id="pureLiteralChk" type="checkbox" checked />
       Pure Literal
@@ -575,6 +586,7 @@
     <div class="actions">
       <button class="btn primary" id="solveBtn">Giải &amp; phát lại</button>
       <button class="btn" id="compareBtn">So sánh 3 thuật toán</button>
+      <button class="btn" id="downloadBtn" type="button" disabled>Tải JSON kết quả</button>
     </div>
 
     <div class="error" id="errorBox" hidden></div>
@@ -696,6 +708,8 @@
   const els = {
     presetSelect: document.getElementById("presetSelect"),
     presetDesc: document.getElementById("presetDesc"),
+    fileInput: document.getElementById("fileInput"),
+    downloadBtn: document.getElementById("downloadBtn"),
     rowsInput: document.getElementById("rowsInput"),
     colsInput: document.getElementById("colsInput"),
     totalMinesInput: document.getElementById("totalMinesInput"),
@@ -959,6 +973,7 @@
   }
 
   function updateMetrics(result) {
+    els.downloadBtn.disabled = !result;
     if (!result) {
       els.statusBadges.innerHTML = '<span class="badge">Chưa chạy</span>';
       els.errorBox.hidden = true;
@@ -1192,6 +1207,8 @@
     try {
       const timeout = parseOptionalNumber(els.timeoutInput, "Thời gian");
       const memory = parseOptionalNumber(els.memoryInput, "Bộ nhớ");
+      if (timeout != null && timeout <= 0) throw new Error("Thời gian phải lớn hơn 0.");
+      if (memory != null && memory <= 0) throw new Error("Bộ nhớ phải lớn hơn 0.");
       const data = await postSolve({
         board,
         total_mines: parseTotalMinesInput(),
@@ -1278,6 +1295,60 @@
     setTab("Trace");
   }
 
+  async function loadJsonFile(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (!data || !Array.isArray(data.board) || !data.board.length) {
+        throw new Error("thiếu trường 'board' dạng mảng.");
+      }
+      if (!data.board.every((row) => typeof row === "string")) {
+        throw new Error("mỗi hàng của 'board' phải là chuỗi.");
+      }
+      const width = data.board[0].length;
+      if (!width || !data.board.every((row) => row.length === width)) {
+        throw new Error("các hàng phải cùng độ dài và không rỗng.");
+      }
+      const nextTotal = data.total_mines === undefined ? null : data.total_mines;
+      if (typeof nextTotal === "boolean") {
+        throw new Error("'total_mines' phải là số nguyên hoặc null.");
+      }
+      if (nextTotal !== null && !Number.isInteger(Number(nextTotal))) {
+        throw new Error("'total_mines' phải là số nguyên hoặc null.");
+      }
+      board = data.board.slice();
+      totalMines = nextTotal === null ? null : Number(nextTotal);
+      els.totalMinesInput.value = totalMines == null ? "" : String(totalMines);
+      els.presetDesc.textContent = `Đã nạp ${file.name}; bấm “Giải & phát lại” để kiểm tra bằng solver.`;
+      els.presetSelect.selectedIndex = -1;
+      clearError();
+      resetRunState();
+      updateReplayUI();
+      renderBoard();
+      setTab("Trace");
+    } catch (error) {
+      showError("Tệp JSON không hợp lệ: " + error.message);
+    } finally {
+      event.target.value = "";
+    }
+  }
+
+  function downloadResult() {
+    if (!lastResult) return;
+    const blob = new Blob([JSON.stringify(lastResult, null, 2)], {
+      type: "application/json;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "p04_result.json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+
   function resizeBoard() {
     stopPlay();
     const height = Math.max(1, Math.min(20, Number(els.rowsInput.value) || 4));
@@ -1322,6 +1393,8 @@
   document.getElementById("tabCompare").onclick = () => setTab("Compare");
 
   els.presetSelect.onchange = loadSelectedPreset;
+  els.fileInput.onchange = loadJsonFile;
+  els.downloadBtn.onclick = downloadResult;
   els.btnReset.onclick = () => { stopPlay(); currentStep = 0; updateReplayUI(); renderBoard(); };
   els.btnEnd.onclick = () => { stopPlay(); currentStep = Math.max(0, replaySteps.length - 1); updateReplayUI(); renderBoard(); };
   els.btnPrev.onclick = () => { stopPlay(); currentStep = Math.max(0, currentStep - 1); updateReplayUI(); renderBoard(); };

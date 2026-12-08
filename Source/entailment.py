@@ -244,6 +244,7 @@ def solve_with_dpll(
         error=error_msg,
         scope="full_kb",
         complete=final_status in (Status.SAT, Status.UNSAT),
+        board_unknown_count=len(board.unknown_cells()),
     )
     return output, witness_models
 

@@ -211,7 +211,8 @@
     "safe_count": 6,
     "mine_count": 0,
     "unknown_count": 12,
-    "classified": true
+    "classified": true,
+    "board_unknown_count": 18
   },
   "metrics": {
     "num_variables": 36,
@@ -219,13 +220,13 @@
     "sat_calls": 37,
     "propagations": 825,
     "branches": 27,
-    "time_ms": 45.554,
+    "time_ms": 39.71,
     "peak_ram_kb": 105.635
   },
   "validation": {
     "checked": true,
     "valid": true,
-    "details": "Validated 31 witness assignment(s) against all clues."
+    "details": "Validated 31 witness assignment(s) against all clues, flags and T; 18 cell conclusion(s) agree with the witness sample."
   },
   "scope": "full_kb",
   "complete": true

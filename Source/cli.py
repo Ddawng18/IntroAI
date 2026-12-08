@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -38,9 +39,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--port",
-        type=int,
+        type=_port_number,
         default=8765,
-        help="Port for the local GUI server (default: 8765).",
+        help="Port for the local GUI server (default: 8765; 0 = ephemeral).",
     )
     parser.add_argument(
         "--output",
@@ -56,13 +57,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--timeout",
-        type=float,
+        type=_finite_nonnegative_float,
         default=30.0,
         help="Time limit in seconds per algorithm run (default: 30.0).",
     )
     parser.add_argument(
         "--memory-limit",
-        type=float,
+        type=_finite_nonnegative_float,
         default=None,
         help="Optional memory limit in MB (reports OUT_OF_MEMORY if exceeded).",
     )
@@ -82,6 +83,36 @@ def build_parser() -> argparse.ArgumentParser:
         help="Disable pure literal elimination in DPLL.",
     )
     return parser
+
+
+def _finite_nonnegative_float(text: str) -> float:
+    try:
+        value = float(text)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(f"not a number: {text!r}") from exc
+    if not math.isfinite(value) or value < 0:
+        raise argparse.ArgumentTypeError(
+            f"must be a finite non-negative number, got {text!r}"
+        )
+    return value
+
+
+def _port_number(text: str) -> int:
+    try:
+        value = int(text)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(f"not an integer: {text!r}") from exc
+    if value < 0 or value > 65535:
+        raise argparse.ArgumentTypeError("port must be between 0 and 65535")
+    return value
+
+
+def _reject_directory_target(parser: argparse.ArgumentParser, path: str | None, label: str) -> None:
+    if path is None:
+        return
+    target = Path(path)
+    if target.exists() and target.is_dir():
+        parser.error(f"{label} must be a file path, not a directory: {target}")
 
 
 def _run_algorithm(
@@ -153,6 +184,9 @@ def main(argv: list[str] | None = None) -> int:
     if not args.input:
         parser.error("the following arguments are required: --input/-i (or pass --gui)")
 
+    _reject_directory_target(parser, args.output, "--output")
+    _reject_directory_target(parser, args.save_sat, "--save-sat")
+
     try:
         board = load_board_file(args.input)
     except InputValidationError as exc:
@@ -171,7 +205,10 @@ def main(argv: list[str] | None = None) -> int:
     ]
     payload = results[0] if len(results) == 1 else {"results": results}
 
-    _emit_output(payload, args.output)
+    try:
+        _emit_output(payload, args.output)
+    except OSError as exc:
+        parser.error(f"cannot write output file: {exc}")
     return 0
 
 

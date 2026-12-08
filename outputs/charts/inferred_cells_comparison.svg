@@ -1,65 +1,66 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1112" height="420" viewBox="0 0 1112 420" style="font-family: -apple-system, Arial, sans-serif; background: #ffffff;">
-<text x="556.0" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Số ô suy luận được (SAFE + MINE): DPLL vs Local Rules</text>
-<rect x="75" y="38" width="12" height="12" fill="#2563eb" rx="2"/>
-<text x="92" y="48" font-size="12" fill="#374151">DPLL (đầy đủ)</text>
-<rect x="200" y="38" width="12" height="12" fill="#16a34a" rx="2"/>
-<text x="217" y="48" font-size="12" fill="#374151">Local Rules</text>
+<text x="556.0" y="24" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Số ô suy luận được (SAFE + MINE): DPLL vs Luật cục bộ</text>
+<text x="556.0" y="42" text-anchor="middle" font-size="11" fill="#6b7280">0 = không phân loại (UNSAT/TIMEOUT); xem bảng kết quả.</text>
+<rect x="75" y="50" width="12" height="12" fill="#2563eb" rx="2"/>
+<text x="92" y="60" font-size="12" fill="#374151">DPLL (đầy đủ)</text>
+<rect x="200" y="50" width="12" height="12" fill="#16a34a" rx="2"/>
+<text x="217" y="60" font-size="12" fill="#374151">Luật cục bộ</text>
 <line x1="75" y1="305.0" x2="1082" y2="305.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="67" y="309.0" text-anchor="end" font-size="11" fill="#4b5563">0.0</text>
-<line x1="75" y1="255.0" x2="1082" y2="255.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="67" y="259.0" text-anchor="end" font-size="11" fill="#4b5563">3.4</text>
-<line x1="75" y1="205.0" x2="1082" y2="205.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="67" y="209.0" text-anchor="end" font-size="11" fill="#4b5563">6.8</text>
-<line x1="75" y1="155.0" x2="1082" y2="155.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="67" y="159.0" text-anchor="end" font-size="11" fill="#4b5563">10.2</text>
-<line x1="75" y1="105.0" x2="1082" y2="105.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="67" y="109.0" text-anchor="end" font-size="11" fill="#4b5563">13.6</text>
-<line x1="75" y1="55.0" x2="1082" y2="55.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="67" y="59.0" text-anchor="end" font-size="11" fill="#4b5563">17.0</text>
-<line x1="75" y1="55" x2="75" y2="305" stroke="#374151" stroke-width="1.2"/>
+<text x="67" y="309.0" text-anchor="end" font-size="11" fill="#4b5563">0</text>
+<line x1="75" y1="258.4" x2="1082" y2="258.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="262.4" text-anchor="end" font-size="11" fill="#4b5563">3</text>
+<line x1="75" y1="211.8" x2="1082" y2="211.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="215.8" text-anchor="end" font-size="11" fill="#4b5563">7</text>
+<line x1="75" y1="165.2" x2="1082" y2="165.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="169.2" text-anchor="end" font-size="11" fill="#4b5563">10</text>
+<line x1="75" y1="118.6" x2="1082" y2="118.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="122.6" text-anchor="end" font-size="11" fill="#4b5563">14</text>
+<line x1="75" y1="72.0" x2="1082" y2="72.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="76.0" text-anchor="end" font-size="11" fill="#4b5563">17</text>
+<line x1="75" y1="72" x2="75" y2="305" stroke="#374151" stroke-width="1.2"/>
 <line x1="75" y1="305" x2="1082" y2="305" stroke="#374151" stroke-width="1.2"/>
-<text x="18" y="180.0" text-anchor="middle" font-size="12" fill="#374151" transform="rotate(-90 18 180.0)">Số ô</text>
-<rect x="84.5" y="260.9" width="20.0" height="44.1" fill="#2563eb" rx="2"><title>01 (4x4): 3.00</title></rect>
-<rect x="106.5" y="275.6" width="20.0" height="29.4" fill="#16a34a" rx="2"><title>01 (4x4): 2.00</title></rect>
+<text x="18" y="188.5" text-anchor="middle" font-size="12" fill="#374151" transform="rotate(-90 18 188.5)">Số ô</text>
+<rect x="84.5" y="263.9" width="20.0" height="41.1" fill="#2563eb" rx="2"><title>01 (4x4): 3.00</title></rect>
+<rect x="106.5" y="277.6" width="20.0" height="27.4" fill="#16a34a" rx="2"><title>01 (4x4): 2.00</title></rect>
 <text x="106.5" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 106.5 319.0)">01 (4x4)</text>
-<rect x="147.4" y="231.5" width="20.0" height="73.5" fill="#2563eb" rx="2"><title>02 (4x4): 5.00</title></rect>
-<rect x="169.4" y="290.3" width="20.0" height="14.7" fill="#16a34a" rx="2"><title>02 (4x4): 1.00</title></rect>
+<rect x="147.4" y="236.5" width="20.0" height="68.5" fill="#2563eb" rx="2"><title>02 (4x4): 5.00</title></rect>
+<rect x="169.4" y="291.3" width="20.0" height="13.7" fill="#16a34a" rx="2"><title>02 (4x4): 1.00</title></rect>
 <text x="169.4" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 169.4 319.0)">02 (4x4)</text>
 <rect x="210.3" y="305.0" width="20.0" height="1.0" fill="#2563eb" rx="2"><title>03 (4x4): 0.00</title></rect>
 <rect x="232.3" y="305.0" width="20.0" height="1.0" fill="#16a34a" rx="2"><title>03 (4x4): 0.00</title></rect>
 <text x="232.3" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 232.3 319.0)">03 (4x4)</text>
-<rect x="273.3" y="216.8" width="20.0" height="88.2" fill="#2563eb" rx="2"><title>04 (5x5): 6.00</title></rect>
-<rect x="295.3" y="231.5" width="20.0" height="73.5" fill="#16a34a" rx="2"><title>04 (5x5): 5.00</title></rect>
+<rect x="273.3" y="222.8" width="20.0" height="82.2" fill="#2563eb" rx="2"><title>04 (5x5): 6.00</title></rect>
+<rect x="295.3" y="236.5" width="20.0" height="68.5" fill="#16a34a" rx="2"><title>04 (5x5): 5.00</title></rect>
 <text x="295.3" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 295.3 319.0)">04 (5x5)</text>
-<rect x="336.2" y="55.0" width="20.0" height="250.0" fill="#2563eb" rx="2"><title>05 (5x5): 17.00</title></rect>
+<rect x="336.2" y="72.0" width="20.0" height="233.0" fill="#2563eb" rx="2"><title>05 (5x5): 17.00</title></rect>
 <rect x="358.2" y="305.0" width="20.0" height="1.0" fill="#16a34a" rx="2"><title>05 (5x5): 0.00</title></rect>
 <text x="358.2" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 358.2 319.0)">05 (5x5)</text>
-<rect x="399.2" y="216.8" width="20.0" height="88.2" fill="#2563eb" rx="2"><title>06 (5x5): 6.00</title></rect>
-<rect x="421.2" y="290.3" width="20.0" height="14.7" fill="#16a34a" rx="2"><title>06 (5x5): 1.00</title></rect>
+<rect x="399.2" y="222.8" width="20.0" height="82.2" fill="#2563eb" rx="2"><title>06 (5x5): 6.00</title></rect>
+<rect x="421.2" y="291.3" width="20.0" height="13.7" fill="#16a34a" rx="2"><title>06 (5x5): 1.00</title></rect>
 <text x="421.2" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 421.2 319.0)">06 (5x5)</text>
-<rect x="462.1" y="216.8" width="20.0" height="88.2" fill="#2563eb" rx="2"><title>07 (6x6): 6.00</title></rect>
-<rect x="484.1" y="231.5" width="20.0" height="73.5" fill="#16a34a" rx="2"><title>07 (6x6): 5.00</title></rect>
+<rect x="462.1" y="222.8" width="20.0" height="82.2" fill="#2563eb" rx="2"><title>07 (6x6): 6.00</title></rect>
+<rect x="484.1" y="236.5" width="20.0" height="68.5" fill="#16a34a" rx="2"><title>07 (6x6): 5.00</title></rect>
 <text x="484.1" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 484.1 319.0)">07 (6x6)</text>
-<rect x="525.0" y="172.6" width="20.0" height="132.4" fill="#2563eb" rx="2"><title>08 (6x6): 9.00</title></rect>
+<rect x="525.0" y="181.6" width="20.0" height="123.4" fill="#2563eb" rx="2"><title>08 (6x6): 9.00</title></rect>
 <rect x="547.0" y="305.0" width="20.0" height="1.0" fill="#16a34a" rx="2"><title>08 (6x6): 0.00</title></rect>
 <text x="547.0" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 547.0 319.0)">08 (6x6)</text>
-<rect x="588.0" y="202.1" width="20.0" height="102.9" fill="#2563eb" rx="2"><title>09 (7x7): 7.00</title></rect>
-<rect x="610.0" y="216.8" width="20.0" height="88.2" fill="#16a34a" rx="2"><title>09 (7x7): 6.00</title></rect>
+<rect x="588.0" y="209.1" width="20.0" height="95.9" fill="#2563eb" rx="2"><title>09 (7x7): 7.00</title></rect>
+<rect x="610.0" y="222.8" width="20.0" height="82.2" fill="#16a34a" rx="2"><title>09 (7x7): 6.00</title></rect>
 <text x="610.0" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 610.0 319.0)">09 (7x7)</text>
 <rect x="650.9" y="305.0" width="20.0" height="1.0" fill="#2563eb" rx="2"><title>10 (7x7): 0.00</title></rect>
 <rect x="672.9" y="305.0" width="20.0" height="1.0" fill="#16a34a" rx="2"><title>10 (7x7): 0.00</title></rect>
 <text x="672.9" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 672.9 319.0)">10 (7x7)</text>
-<rect x="713.8" y="187.4" width="20.0" height="117.6" fill="#2563eb" rx="2"><title>11 (8x8): 8.00</title></rect>
-<rect x="735.8" y="202.1" width="20.0" height="102.9" fill="#16a34a" rx="2"><title>11 (8x8): 7.00</title></rect>
+<rect x="713.8" y="195.4" width="20.0" height="109.6" fill="#2563eb" rx="2"><title>11 (8x8): 8.00</title></rect>
+<rect x="735.8" y="209.1" width="20.0" height="95.9" fill="#16a34a" rx="2"><title>11 (8x8): 7.00</title></rect>
 <text x="735.8" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 735.8 319.0)">11 (8x8)</text>
 <rect x="776.8" y="305.0" width="20.0" height="1.0" fill="#2563eb" rx="2"><title>12 (8x8): 0.00</title></rect>
-<rect x="798.8" y="143.2" width="20.0" height="161.8" fill="#16a34a" rx="2"><title>12 (8x8): 11.00</title></rect>
+<rect x="798.8" y="154.2" width="20.0" height="150.8" fill="#16a34a" rx="2"><title>12 (8x8): 11.00</title></rect>
 <text x="798.8" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 798.8 319.0)">12 (8x8)</text>
-<rect x="839.7" y="99.1" width="20.0" height="205.9" fill="#2563eb" rx="2"><title>13 (10x10): 14.00</title></rect>
-<rect x="861.7" y="157.9" width="20.0" height="147.1" fill="#16a34a" rx="2"><title>13 (10x10): 10.00</title></rect>
+<rect x="839.7" y="113.1" width="20.0" height="191.9" fill="#2563eb" rx="2"><title>13 (10x10): 14.00</title></rect>
+<rect x="861.7" y="167.9" width="20.0" height="137.1" fill="#16a34a" rx="2"><title>13 (10x10): 10.00</title></rect>
 <text x="861.7" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 861.7 319.0)">13 (10x10)</text>
 <rect x="902.7" y="305.0" width="20.0" height="1.0" fill="#2563eb" rx="2"><title>14 (10x10): 0.00</title></rect>
-<rect x="924.7" y="143.2" width="20.0" height="161.8" fill="#16a34a" rx="2"><title>14 (10x10): 11.00</title></rect>
+<rect x="924.7" y="154.2" width="20.0" height="150.8" fill="#16a34a" rx="2"><title>14 (10x10): 11.00</title></rect>
 <text x="924.7" y="319.0" text-anchor="end" font-size="11" fill="#374151" transform="rotate(-35 924.7 319.0)">14 (10x10)</text>
 <rect x="965.6" y="305.0" width="20.0" height="1.0" fill="#2563eb" rx="2"><title>15 (4x4): 0.00</title></rect>
 <rect x="987.6" y="305.0" width="20.0" height="1.0" fill="#16a34a" rx="2"><title>15 (4x4): 0.00</title></rect>

@@ -16,16 +16,17 @@ from Source.validator import validate_run
 
 CHART_TEXT = {
     "vi": {
-        "runtime_title": "So sánh thời gian chạy (ms): DPLL vs Backtracking vs Local Rules",
+        "runtime_title": "So sánh thời gian chạy (ms): DPLL vs Quay lui vs Luật cục bộ",
         "runtime_y": "Thời gian (ms)",
-        "inferred_title": "Số ô suy luận được (SAFE + MINE): DPLL vs Local Rules",
+        "inferred_title": "Số ô suy luận được (SAFE + MINE): DPLL vs Luật cục bộ",
         "inferred_y": "Số ô",
-        "branches_title": "Số nhánh: DPLL vs Exhaustive Backtracking",
+        "branches_title": "Số nhánh: DPLL vs Quay lui vét cạn",
         "branches_y": "Số nhánh",
         "dpll": "DPLL",
         "dpll_complete": "DPLL (đầy đủ)",
-        "backtracking": "Backtracking",
-        "local": "Local Rules",
+        "backtracking": "Quay lui",
+        "local": "Luật cục bộ",
+        "inferred_note": "0 = không phân loại (UNSAT/TIMEOUT); xem bảng kết quả.",
     },
     "en": {
         "runtime_title": "Runtime Comparison (ms): DPLL vs Backtracking vs Local Rules",
@@ -38,8 +39,14 @@ CHART_TEXT = {
         "dpll_complete": "DPLL (complete)",
         "backtracking": "Backtracking",
         "local": "Local Rules",
+        "inferred_note": "0 = no classification (UNSAT/TIMEOUT); see the results table.",
     },
 }
+
+
+def _na(value: Any) -> Any:
+    """Render a metric that does not apply as the literal string N/A."""
+    return "N/A" if value is None else value
 
 
 def _run_single(
@@ -86,11 +93,14 @@ def _render_grouped_bar_svg(
     labels: list[str],
     series: list[tuple[str, str, list[float]]],
     out_path: Path,
+    note: str | None = None,
 ) -> None:
     """Render a clean, zero-dependency grouped bar chart as SVG."""
     width = max(860, 120 + len(labels) * 62)
     height = 420
-    margin_l, margin_r, margin_t, margin_b = 75, 30, 55, 115
+    margin_l, margin_r = 75, 30
+    margin_t = 72 if note else 55
+    margin_b = 115
     plot_w = width - margin_l - margin_r
     plot_h = height - margin_t - margin_b
 
@@ -101,23 +111,28 @@ def _render_grouped_bar_svg(
     lines: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" style="font-family: -apple-system, Arial, sans-serif; background: #ffffff;">',
-        f'<text x="{width / 2:.1f}" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">{title}</text>',
+        f'<text x="{width / 2:.1f}" y="24" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">{title}</text>',
     ]
+    if note:
+        lines.append(
+            f'<text x="{width / 2:.1f}" y="42" text-anchor="middle" font-size="11" fill="#6b7280">{note}</text>'
+        )
 
     # Legend
+    leg_y = 50 if note else 38
     leg_x = margin_l
     for name, color, _ in series:
-        lines.append(f'<rect x="{leg_x}" y="38" width="12" height="12" fill="{color}" rx="2"/>')
-        lines.append(f'<text x="{leg_x + 17}" y="48" font-size="12" fill="#374151">{name}</text>')
+        lines.append(f'<rect x="{leg_x}" y="{leg_y}" width="12" height="12" fill="{color}" rx="2"/>')
+        lines.append(f'<text x="{leg_x + 17}" y="{leg_y + 10}" font-size="12" fill="#374151">{name}</text>')
         leg_x += 125
 
     # Y-axis gridlines & ticks
     def _fmt_tick(v: float) -> str:
         if v >= 1_000_000:
             return f"{v / 1_000_000:.2f}M"
-        if v >= 10_000:
-            return f"{v / 1_000:.0f}k"
-        return f"{v:.1f}"
+        if v >= 1_000:
+            return f"{v / 1_000:.1f}k"
+        return f"{v:.0f}"
 
     for i in range(6):
         frac = i / 5.0
@@ -248,6 +263,7 @@ def run_benchmark_suite(
                 "time_ms": out_dict["metrics"]["time_ms"],
                 "peak_ram_kb": out_dict["metrics"]["peak_ram_kb"],
                 "valid": out_dict["validation"]["valid"],
+                "board_unknown_count": out_dict["summary"].get("board_unknown_count"),
             }
 
         r_dpll = board_record["results"]["dpll"]
@@ -335,8 +351,8 @@ def run_benchmark_suite(
                         r["unknown"],
                         r["num_variables"],
                         r["num_clauses"],
-                        r["sat_calls"],
-                        r["propagations"],
+                        _na(r["sat_calls"]),
+                        _na(r["propagations"]),
                         r["branches"],
                         r["time_ms"],
                         r["peak_ram_kb"],
@@ -364,10 +380,15 @@ def run_benchmark_suite(
         t_str = str(row["total_mines"]) if row["total_mines"] is not None else "-"
         for algo in ("dpll", "backtracking", "local"):
             r = row["results"][algo]
+            if r["status"] == "SAT":
+                counts = f"{r['safe']} | {r['mine']} | {r['unknown']}"
+            else:
+                # UNSAT/TIMEOUT do not classify cells; 0/0/0 is misleading.
+                counts = "— | — | —"
             md_lines.append(
                 f"| `{row['name']}` | {row['size']} | {t_str} | `{algo}` | `{r['status']}` | "
-                f"{r['safe']} | {r['mine']} | {r['unknown']} | {r['sat_calls']} | "
-                f"{r['propagations']} | {r['branches']} | {r['time_ms']:.2f} | {r['peak_ram_kb']:.1f} | "
+                f"{counts} | {_na(r['sat_calls'])} | "
+                f"{_na(r['propagations'])} | {r['branches']} | {r['time_ms']:.2f} | {r['peak_ram_kb']:.1f} | "
                 f"{'N/A' if r['valid'] is None else r['valid']} |"
             )
 
@@ -405,6 +426,7 @@ def run_benchmark_suite(
             (chart_text["local"], "#16a34a", local_inferred),
         ],
         charts_dir / "inferred_cells_comparison.svg",
+        note=chart_text["inferred_note"],
     )
     _render_grouped_bar_svg(
         chart_text["branches_title"],

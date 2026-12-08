@@ -93,6 +93,8 @@ def solve_with_backtracking(
         isolated_cells = [cell for cell in unknown_cells if cell not in constrained_set]
 
         metrics = SolverMetrics(num_variables=len(search_cells), num_clauses=len(clues))
+        metrics.sat_calls_applicable = False
+        metrics.propagations_applicable = False
 
         if direct_contradiction is not None:
             add_trace("unsat", direct_contradiction)
@@ -106,6 +108,7 @@ def solve_with_backtracking(
                 error=direct_contradiction,
                 scope="full_kb",
                 complete=True,
+                board_unknown_count=len(unknown_cells),
             )
             output.metrics.time_ms = res.time_ms
             output.metrics.peak_ram_kb = res.peak_ram_kb
@@ -281,6 +284,7 @@ def solve_with_backtracking(
         error=error_msg,
         scope="full_kb",
         complete=final_status in (Status.SAT, Status.UNSAT),
+        board_unknown_count=len(unknown_cells),
     )
     return output, witness_models
 
@@ -469,4 +473,5 @@ def solve_with_local_rules(
         error=error_msg,
         scope="clue_only",
         complete=complete,
+        board_unknown_count=len(unknown_cells),
     )

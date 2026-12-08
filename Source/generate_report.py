@@ -18,13 +18,11 @@ HTML_OUT = ROOT / "outputs" / "Report_preview.html"
 TABLE_HEADERS = {
     "vi": [
         "Bảng", "Kích thước", "T", "Thuật toán", "Trạng thái",
-        "SAFE", "MINE", "UNK", "Số lần gọi SAT", "Lan truyền",
-        "Số nhánh", "Thời gian (ms)", "Bộ nhớ (KB)", "Kiểm chứng",
+        "S/M/U", "Gọi SAT", "Lan truyền", "Nhánh", "ms", "KB", "Kiểm chứng",
     ],
     "en": [
         "Board", "Size", "T", "Algorithm", "Status",
-        "SAFE", "MINE", "UNK", "SAT calls", "Prop",
-        "Branches", "Time (ms)", "RAM (KB)", "Valid",
+        "S/M/U", "SAT calls", "Prop", "Branches", "ms", "KB", "Valid",
     ],
 }
 
@@ -33,19 +31,37 @@ def _full_table(lang: str) -> str:
     data = json.loads(SUMMARY.read_text(encoding="utf-8"))
     headers = TABLE_HEADERS[lang]
     lines = ["| " + " | ".join(headers) + " |", "|" + "|".join(["---"] * len(headers)) + "|"]
+
+    def na(value: object) -> str:
+        return "N/A" if value is None else str(value)
+
     for board in data["benchmarks"]:
         for algo in ("dpll", "backtracking", "local"):
             r = board["results"][algo]
             valid = "N/A" if r["valid"] is None else ("✓" if r["valid"] else "✗")
+            if r["status"] == "SAT":
+                smu = f"{r['safe']}/{r['mine']}/{r['unknown']}"
+            else:
+                # UNSAT/TIMEOUT do not classify cells; 0/0/0 would be misleading.
+                smu = "—"
             lines.append(
                 "| "
-                + " | ".join([
-                    f"`{board['name']}`", board["size"],
-                    "-" if board["total_mines"] is None else str(board["total_mines"]),
-                    f"`{algo}`", f"`{r['status']}`", str(r["safe"]), str(r["mine"]),
-                    str(r["unknown"]), str(r["sat_calls"]), str(r["propagations"]),
-                    str(r["branches"]), f"{r['time_ms']:.2f}", f"{r['peak_ram_kb']:.1f}", valid,
-                ])
+                + " | ".join(
+                    [
+                        f"`{board['name']}`",
+                        board["size"],
+                        "-" if board["total_mines"] is None else str(board["total_mines"]),
+                        f"`{algo}`",
+                        f"`{r['status']}`",
+                        smu,
+                        na(r["sat_calls"]),
+                        na(r["propagations"]),
+                        str(r["branches"]),
+                        f"{r['time_ms']:.2f}",
+                        f"{r['peak_ram_kb']:.1f}",
+                        valid,
+                    ]
+                )
                 + " |"
             )
     return "\n".join(lines)
@@ -83,10 +99,13 @@ code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 9pt;
 pre { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #3b82f6;
       padding: 9px 11px; overflow-x: auto; page-break-inside: avoid; }
 pre code { background: transparent; padding: 0; font-size: 8.6pt; }
-table { border-collapse: collapse; width: 100%; font-size: 7.4pt;
+table { border-collapse: collapse; width: 100%; font-size: 7.1pt;
         margin: 7px 0 10px; page-break-inside: auto; }
-th { background: #1e3a8a; color: white; padding: 3px 4px; text-align: left; font-weight: 600; }
-td { border-bottom: 1px solid #e2e8f0; padding: 3px 4px; vertical-align: top; }
+th { background: #0f2a5f; color: #ffffff; padding: 3px 3px; text-align: left;
+     font-weight: 600; font-family: "Segoe UI", Arial, sans-serif; }
+th code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+td { border-bottom: 1px solid #e2e8f0; padding: 2px 3px; vertical-align: top; }
+td:first-child { font-size: 6.7pt; }
 tr { page-break-inside: avoid; }
 blockquote { border-left: 3px solid #f59e0b; margin: 8px 0; padding: 4px 10px;
              background: #fffbeb; color: #78350f; }
@@ -101,6 +120,13 @@ def build(lang: str, source: Path, pdf_path: Path) -> None:
         raise SystemExit(f"Missing Markdown source: {source}")
     if not SUMMARY.exists():
         raise SystemExit("Missing outputs/experiment_summary.json; run `python -m Source.benchmark` first.")
+    screenshot = ROOT / "outputs" / "charts" / "gui_screenshot.png"
+    if not screenshot.exists():
+        raise SystemExit(
+            "Missing outputs/charts/gui_screenshot.png (required for Figure 4). "
+            "Restore the committed screenshot or regenerate the GUI capture; "
+            "the benchmark only writes the three SVG charts."
+        )
     pdf_path = Path(pdf_path).resolve()
     md = source.read_text(encoding="utf-8").replace("{{FULL_RESULTS_TABLE}}", _full_table(lang))
     body = markdown.markdown(md, extensions=["tables", "fenced_code", "sane_lists", "toc"])

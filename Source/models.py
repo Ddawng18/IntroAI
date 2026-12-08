@@ -128,13 +128,20 @@ class SolverMetrics:
     branches: int = 0
     time_ms: float = 0.0
     peak_ram_kb: float = 0.0
+    # Some metrics are not defined for every algorithm (e.g. the exhaustive
+    # backtracking baseline does not call SAT and does not count propagations).
+    # They are serialized as null (N/A) instead of a misleading 0.
+    sat_calls_applicable: bool = True
+    propagations_applicable: bool = True
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "num_variables": self.num_variables,
             "num_clauses": self.num_clauses,
-            "sat_calls": self.sat_calls,
-            "propagations": self.propagations,
+            "sat_calls": self.sat_calls if self.sat_calls_applicable else None,
+            "propagations": (
+                self.propagations if self.propagations_applicable else None
+            ),
             "branches": self.branches,
             "time_ms": round(self.time_ms, 3),
             "peak_ram_kb": round(self.peak_ram_kb, 3),
@@ -168,6 +175,7 @@ class SolverOutput:
     error: str | None = None
     scope: str | None = None  # "full_kb" | "clue_only"
     complete: bool | None = None  # whether this run is a complete SAT/UNSAT decision
+    board_unknown_count: int | None = None  # number of '?' cells in the input
 
     def to_dict(self, include_trace: bool = False) -> dict[str, Any]:
         safe_count = sum(
@@ -191,6 +199,7 @@ class SolverOutput:
                 "mine_count": mine_count,
                 "unknown_count": unknown_count,
                 "classified": self.status == Status.SAT,
+                "board_unknown_count": self.board_unknown_count,
             },
             "metrics": self.metrics.to_dict(),
             "validation": self.validation.to_dict(),

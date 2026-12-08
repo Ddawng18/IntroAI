@@ -8,6 +8,9 @@ import unittest
 from pathlib import Path
 
 from Source.benchmark import run_benchmark_suite
+from Source.baselines import solve_with_backtracking, solve_with_local_rules
+from Source.entailment import solve_with_dpll
+from Source.models import CellConclusion, Status, load_board_file
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -47,6 +50,45 @@ class TestBenchmark(unittest.TestCase):
             )
             self.assertTrue((outputs / "experiment_summary.json").exists())
             self.assertTrue((outputs / "charts" / "runtime_comparison.svg").exists())
+
+    def test_cross_algorithm_conclusions_agree(self) -> None:
+        for name in (
+            "bench_02_4x4_sat_only_121.json",
+            "bench_04_5x5_ambiguous_unknown.json",
+            "bench_10_7x7_unsat_total_mines.json",
+        ):
+            board = load_board_file(ROOT / "tests" / name)
+            dpll_out, _ = solve_with_dpll(board)
+            bt_out, _ = solve_with_backtracking(board)
+            local_out = solve_with_local_rules(board)
+
+            if dpll_out.status == Status.UNSAT:
+                self.assertEqual(bt_out.status, Status.UNSAT)
+                self.assertEqual(local_out.status, Status.UNSAT)
+                self.assertEqual(dpll_out.inferences, {})
+                self.assertEqual(local_out.inferences, {})
+                continue
+
+            self.assertEqual(dpll_out.status, Status.SAT)
+            self.assertEqual(bt_out.status, Status.SAT)
+            self.assertEqual(set(dpll_out.inferences), set(bt_out.inferences))
+            for key, inference in dpll_out.inferences.items():
+                self.assertEqual(
+                    inference.conclusion,
+                    bt_out.inferences[key].conclusion,
+                    f"{name}: {key}",
+                )
+                if inference.conclusion != CellConclusion.UNKNOWN:
+                    local_inference = local_out.inferences.get(key)
+                    if (
+                        local_inference is not None
+                        and local_inference.conclusion != CellConclusion.UNKNOWN
+                    ):
+                        self.assertEqual(
+                            local_inference.conclusion,
+                            inference.conclusion,
+                            f"{name}: local must agree with a proved DPLL conclusion at {key}",
+                        )
 
 
 if __name__ == "__main__":

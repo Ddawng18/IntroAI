@@ -235,7 +235,8 @@ def launch_gui(host: str = "127.0.0.1", port: int = 8765, open_browser: bool = T
             f"Không mở được GUI tại {host}:{port}: {exc}. "
             "Cổng có thể đang bận; thử --port 8766."
         ) from exc
-    url = f"http://{host}:{port}"
+    actual_port = server.server_address[1]
+    url = f"http://{host}:{actual_port}"
     print(f"GUI P04 đang chạy tại {url}")
     print("Nhấn Ctrl+C để dừng.")
     if open_browser:

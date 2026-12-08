@@ -13,6 +13,8 @@ class TestGUIBackend(unittest.TestCase):
         self.assertIn("Bảng mẫu", html)
         self.assertIn("Giải &amp; phát lại", html)
         self.assertIn("Vết phát lại", html)
+        self.assertIn("Mở tệp JSON", html)
+        self.assertIn("Tải JSON kết quả", html)
         self.assertNotIn("🔍", html)
         boards = list_test_boards()
         self.assertGreaterEqual(len(boards), 14)

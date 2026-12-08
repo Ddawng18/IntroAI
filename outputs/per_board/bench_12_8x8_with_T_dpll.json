@@ -1,7 +1,7 @@
 {
   "algorithm": "dpll",
   "status": "TIMEOUT",
-  "error": "Query KB ∧ ¬M_4_7 ended with TIMEOUT.",
+  "error": "Query KB ∧ M_4_7 ended with TIMEOUT.",
   "board_size": [
     8,
     8
@@ -12,16 +12,17 @@
     "safe_count": 0,
     "mine_count": 0,
     "unknown_count": 0,
-    "classified": false
+    "classified": false,
+    "board_unknown_count": 33
   },
   "metrics": {
     "num_variables": 1120,
     "num_clauses": 2210,
-    "sat_calls": 29,
-    "propagations": 23401,
-    "branches": 135,
-    "time_ms": 30006.256,
-    "peak_ram_kb": 1329.044
+    "sat_calls": 28,
+    "propagations": 22340,
+    "branches": 127,
+    "time_ms": 30006.763,
+    "peak_ram_kb": 1329.06
   },
   "validation": {
     "checked": false,

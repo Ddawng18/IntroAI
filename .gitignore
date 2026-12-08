@@ -5,3 +5,11 @@ __pycache__/
 env/
 .pytest_cache/
 outputs/Report_preview.html
+
+# Local-only submission/report materials (not published)
+Report*.pdf
+Report_*.md
+AUDIT_REPORT.md
+AI_USAGE_NOTES.md
+ROADMAP_*.md
+*.zip

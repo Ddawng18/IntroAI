@@ -12,7 +12,8 @@
     "safe_count": 0,
     "mine_count": 0,
     "unknown_count": 0,
-    "classified": false
+    "classified": false,
+    "board_unknown_count": 8
   },
   "metrics": {
     "num_variables": 16,
@@ -20,8 +21,8 @@
     "sat_calls": 1,
     "propagations": 11,
     "branches": 0,
-    "time_ms": 0.457,
-    "peak_ram_kb": 7.789
+    "time_ms": 0.416,
+    "peak_ram_kb": 7.836
   },
   "validation": {
     "checked": false,

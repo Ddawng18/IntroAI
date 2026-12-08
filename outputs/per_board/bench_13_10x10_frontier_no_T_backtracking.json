@@ -739,21 +739,22 @@
     "safe_count": 9,
     "mine_count": 5,
     "unknown_count": 52,
-    "classified": true
+    "classified": true,
+    "board_unknown_count": 66
   },
   "metrics": {
     "num_variables": 14,
     "num_clauses": 34,
-    "sat_calls": 0,
-    "propagations": 0,
+    "sat_calls": null,
+    "propagations": null,
     "branches": 17,
-    "time_ms": 20.117,
-    "peak_ram_kb": 40.414
+    "time_ms": 10.644,
+    "peak_ram_kb": 40.43
   },
   "validation": {
     "checked": true,
     "valid": true,
-    "details": "Validated 1 witness assignment(s) against all clues."
+    "details": "Validated 1 witness assignment(s) against all clues, flags and T; 66 cell conclusion(s) agree with the witness sample."
   },
   "scope": "full_kb",
   "complete": true

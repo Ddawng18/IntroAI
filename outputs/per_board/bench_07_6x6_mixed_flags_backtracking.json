@@ -211,21 +211,22 @@
     "safe_count": 6,
     "mine_count": 0,
     "unknown_count": 12,
-    "classified": true
+    "classified": true,
+    "board_unknown_count": 18
   },
   "metrics": {
     "num_variables": 8,
     "num_clauses": 16,
-    "sat_calls": 0,
-    "propagations": 0,
+    "sat_calls": null,
+    "propagations": null,
     "branches": 10,
-    "time_ms": 3.876,
-    "peak_ram_kb": 15.277
+    "time_ms": 4.431,
+    "peak_ram_kb": 15.105
   },
   "validation": {
     "checked": true,
     "valid": true,
-    "details": "Validated 2 witness assignment(s) against all clues."
+    "details": "Validated 2 witness assignment(s) against all clues, flags and T; 18 cell conclusion(s) agree with the witness sample."
   },
   "scope": "full_kb",
   "complete": true
