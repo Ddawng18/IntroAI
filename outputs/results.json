@@ -2504,5 +2504,2576 @@
     "truth_sound": true,
     "truth_valid": true,
     "truth_errors": []
+  },
+  {
+    "case": "b11_7x7_ngau_nhien",
+    "path": "C:\\Users\\LENOVO\\IntroAI\\tests\\boards\\b11_7x7_ngau_nhien.json",
+    "status": "SAT",
+    "rows": 7,
+    "cols": 7,
+    "unknown_cells": 28,
+    "flags": 0,
+    "total_mines": null,
+    "n_vars": 49,
+    "n_clauses": 197,
+    "clauses_from_clues": 176,
+    "clauses_from_units": 21,
+    "clauses_from_total": 0,
+    "has_total_constraint": false,
+    "sat_calls": 57,
+    "decisions": 34,
+    "propagations": 2258,
+    "pure_literals": 0,
+    "backtracks": 0,
+    "conflicts": 20,
+    "nodes": 91,
+    "max_depth": 1,
+    "time_s": 0.027115,
+    "peak_ram_mb": 0.066496,
+    "models_validated": 37,
+    "safe": 12,
+    "mine": 8,
+    "unknown": 8,
+    "reason": "",
+    "labels": [
+      [
+        0,
+        3,
+        "MINE"
+      ],
+      [
+        0,
+        4,
+        "SAFE"
+      ],
+      [
+        0,
+        5,
+        "SAFE"
+      ],
+      [
+        0,
+        6,
+        "UNKNOWN"
+      ],
+      [
+        1,
+        2,
+        "MINE"
+      ],
+      [
+        1,
+        3,
+        "MINE"
+      ],
+      [
+        1,
+        5,
+        "SAFE"
+      ],
+      [
+        1,
+        6,
+        "UNKNOWN"
+      ],
+      [
+        2,
+        3,
+        "SAFE"
+      ],
+      [
+        2,
+        5,
+        "MINE"
+      ],
+      [
+        2,
+        6,
+        "UNKNOWN"
+      ],
+      [
+        3,
+        1,
+        "MINE"
+      ],
+      [
+        3,
+        2,
+        "MINE"
+      ],
+      [
+        3,
+        6,
+        "UNKNOWN"
+      ],
+      [
+        4,
+        1,
+        "MINE"
+      ],
+      [
+        4,
+        4,
+        "SAFE"
+      ],
+      [
+        4,
+        5,
+        "SAFE"
+      ],
+      [
+        4,
+        6,
+        "UNKNOWN"
+      ],
+      [
+        5,
+        0,
+        "SAFE"
+      ],
+      [
+        5,
+        1,
+        "SAFE"
+      ],
+      [
+        5,
+        2,
+        "SAFE"
+      ],
+      [
+        5,
+        5,
+        "SAFE"
+      ],
+      [
+        5,
+        6,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        0,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        1,
+        "SAFE"
+      ],
+      [
+        6,
+        3,
+        "MINE"
+      ],
+      [
+        6,
+        5,
+        "SAFE"
+      ],
+      [
+        6,
+        6,
+        "UNKNOWN"
+      ]
+    ],
+    "verdicts": [
+      {
+        "cell": [
+          0,
+          3
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (0,3) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          0,
+          4
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (0,4) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          0,
+          5
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (0,5) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          0,
+          6
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (0,6) chưa kết luận được."
+      },
+      {
+        "cell": [
+          1,
+          2
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (1,2) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          1,
+          3
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (1,3) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          1,
+          5
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (1,5) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          1,
+          6
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (1,6) chưa kết luận được."
+      },
+      {
+        "cell": [
+          2,
+          3
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (2,3) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          2,
+          5
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (2,5) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          2,
+          6
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (2,6) chưa kết luận được."
+      },
+      {
+        "cell": [
+          3,
+          1
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (3,1) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          3,
+          2
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (3,2) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          3,
+          6
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (3,6) chưa kết luận được."
+      },
+      {
+        "cell": [
+          4,
+          1
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (4,1) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          4,
+          4
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (4,4) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          4,
+          5
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (4,5) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          4,
+          6
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (4,6) chưa kết luận được."
+      },
+      {
+        "cell": [
+          5,
+          0
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (5,0) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          5,
+          1
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (5,1) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          5,
+          2
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (5,2) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          5,
+          5
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (5,5) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          5,
+          6
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (5,6) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          0
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,0) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          1
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (6,1) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          6,
+          3
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (6,3) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          6,
+          5
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (6,5) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          6,
+          6
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,6) chưa kết luận được."
+      }
+    ],
+    "labels_map": {
+      "0,3": "MINE",
+      "0,4": "SAFE",
+      "0,5": "SAFE",
+      "0,6": "UNKNOWN",
+      "1,2": "MINE",
+      "1,3": "MINE",
+      "1,5": "SAFE",
+      "1,6": "UNKNOWN",
+      "2,3": "SAFE",
+      "2,5": "MINE",
+      "2,6": "UNKNOWN",
+      "3,1": "MINE",
+      "3,2": "MINE",
+      "3,6": "UNKNOWN",
+      "4,1": "MINE",
+      "4,4": "SAFE",
+      "4,5": "SAFE",
+      "4,6": "UNKNOWN",
+      "5,0": "SAFE",
+      "5,1": "SAFE",
+      "5,2": "SAFE",
+      "5,5": "SAFE",
+      "5,6": "UNKNOWN",
+      "6,0": "UNKNOWN",
+      "6,1": "SAFE",
+      "6,3": "MINE",
+      "6,5": "SAFE",
+      "6,6": "UNKNOWN"
+    },
+    "board": [
+      "013????",
+      "01??3??",
+      "134?2??",
+      "2??112?",
+      "2?31???",
+      "???11??",
+      "??1?1??"
+    ],
+    "board_labels": [
+      "013MSS.",
+      "01MM3S.",
+      "134S2M.",
+      "2MM112.",
+      "2M31SS.",
+      "SSS11S.",
+      ".S1M1S."
+    ],
+    "case_note": "Bảng 7x7, 11 mìn, sinh từ ván chơi với seed 4.",
+    "local_safe": 12,
+    "local_mine": 8,
+    "local_unknown": 8,
+    "local_contradiction": false,
+    "local_labels_map": {
+      "3,1": "MINE",
+      "4,6": "UNKNOWN",
+      "5,1": "SAFE",
+      "0,5": "SAFE",
+      "1,6": "UNKNOWN",
+      "2,5": "MINE",
+      "1,3": "MINE",
+      "6,5": "SAFE",
+      "4,5": "SAFE",
+      "5,0": "SAFE",
+      "5,6": "UNKNOWN",
+      "3,6": "UNKNOWN",
+      "1,2": "MINE",
+      "0,4": "SAFE",
+      "1,5": "SAFE",
+      "6,1": "SAFE",
+      "3,2": "MINE",
+      "4,1": "MINE",
+      "5,2": "SAFE",
+      "4,4": "SAFE",
+      "5,5": "SAFE",
+      "0,3": "MINE",
+      "0,6": "UNKNOWN",
+      "2,3": "SAFE",
+      "2,6": "UNKNOWN",
+      "6,0": "UNKNOWN",
+      "6,6": "UNKNOWN",
+      "6,3": "MINE"
+    },
+    "local_total_safe": 12,
+    "local_total_mine": 8,
+    "local_total_unknown": 8,
+    "local_total_contradiction": false,
+    "enum_status": "BỎ_QUA",
+    "enum_agree": null,
+    "enum_problems": [],
+    "truth_available": true,
+    "truth_problems": [],
+    "truth_sound": true,
+    "truth_valid": true,
+    "truth_errors": []
+  },
+  {
+    "case": "b12_7x7_ngau_nhien_T",
+    "path": "C:\\Users\\LENOVO\\IntroAI\\tests\\boards\\b12_7x7_ngau_nhien_T.json",
+    "status": "SAT",
+    "rows": 7,
+    "cols": 7,
+    "unknown_cells": 21,
+    "flags": 1,
+    "total_mines": 12,
+    "n_vars": 469,
+    "n_clauses": 990,
+    "clauses_from_clues": 103,
+    "clauses_from_units": 28,
+    "clauses_from_total": 859,
+    "has_total_constraint": true,
+    "sat_calls": 43,
+    "decisions": 100,
+    "propagations": 15199,
+    "pure_literals": 3748,
+    "backtracks": 0,
+    "conflicts": 12,
+    "nodes": 143,
+    "max_depth": 4,
+    "time_s": 0.7032,
+    "peak_ram_mb": 0.509324,
+    "models_validated": 31,
+    "safe": 4,
+    "mine": 8,
+    "unknown": 9,
+    "reason": "",
+    "labels": [
+      [
+        0,
+        6,
+        "MINE"
+      ],
+      [
+        1,
+        3,
+        "MINE"
+      ],
+      [
+        1,
+        6,
+        "MINE"
+      ],
+      [
+        2,
+        3,
+        "MINE"
+      ],
+      [
+        3,
+        3,
+        "MINE"
+      ],
+      [
+        3,
+        5,
+        "SAFE"
+      ],
+      [
+        3,
+        6,
+        "MINE"
+      ],
+      [
+        4,
+        1,
+        "MINE"
+      ],
+      [
+        4,
+        5,
+        "SAFE"
+      ],
+      [
+        4,
+        6,
+        "UNKNOWN"
+      ],
+      [
+        5,
+        1,
+        "MINE"
+      ],
+      [
+        5,
+        2,
+        "UNKNOWN"
+      ],
+      [
+        5,
+        3,
+        "UNKNOWN"
+      ],
+      [
+        5,
+        5,
+        "UNKNOWN"
+      ],
+      [
+        5,
+        6,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        0,
+        "SAFE"
+      ],
+      [
+        6,
+        1,
+        "SAFE"
+      ],
+      [
+        6,
+        2,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        3,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        5,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        6,
+        "UNKNOWN"
+      ]
+    ],
+    "verdicts": [
+      {
+        "cell": [
+          0,
+          6
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (0,6) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          1,
+          3
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (1,3) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          1,
+          6
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (1,6) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          2,
+          3
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (2,3) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          3,
+          3
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (3,3) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          3,
+          5
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (3,5) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          3,
+          6
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (3,6) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          4,
+          1
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (4,1) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          4,
+          5
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (4,5) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          4,
+          6
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (4,6) chưa kết luận được."
+      },
+      {
+        "cell": [
+          5,
+          1
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (5,1) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          5,
+          2
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (5,2) chưa kết luận được."
+      },
+      {
+        "cell": [
+          5,
+          3
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (5,3) chưa kết luận được."
+      },
+      {
+        "cell": [
+          5,
+          5
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (5,5) chưa kết luận được."
+      },
+      {
+        "cell": [
+          5,
+          6
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (5,6) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          0
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (6,0) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          6,
+          1
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (6,1) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          6,
+          2
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,2) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          3
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,3) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          5
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,5) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          6
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,6) chưa kết luận được."
+      }
+    ],
+    "labels_map": {
+      "0,6": "MINE",
+      "1,3": "MINE",
+      "1,6": "MINE",
+      "2,3": "MINE",
+      "3,3": "MINE",
+      "3,5": "SAFE",
+      "3,6": "MINE",
+      "4,1": "MINE",
+      "4,5": "SAFE",
+      "4,6": "UNKNOWN",
+      "5,1": "MINE",
+      "5,2": "UNKNOWN",
+      "5,3": "UNKNOWN",
+      "5,5": "UNKNOWN",
+      "5,6": "UNKNOWN",
+      "6,0": "SAFE",
+      "6,1": "SAFE",
+      "6,2": "UNKNOWN",
+      "6,3": "UNKNOWN",
+      "6,5": "UNKNOWN",
+      "6,6": "UNKNOWN"
+    },
+    "board": [
+      "00112F?",
+      "002?33?",
+      "003?322",
+      "113?2??",
+      "2?422??",
+      "2???2??",
+      "????2??"
+    ],
+    "board_labels": [
+      "00112FM",
+      "002M33M",
+      "003M322",
+      "113M2SM",
+      "2M422S.",
+      "2M..2..",
+      "SS..2.."
+    ],
+    "case_note": "Bảng 7x7, 12 mìn, sinh từ ván chơi với seed 7.",
+    "local_safe": 4,
+    "local_mine": 8,
+    "local_unknown": 9,
+    "local_contradiction": false,
+    "local_labels_map": {
+      "4,6": "UNKNOWN",
+      "5,1": "MINE",
+      "1,6": "MINE",
+      "1,3": "MINE",
+      "6,2": "UNKNOWN",
+      "6,5": "UNKNOWN",
+      "4,5": "SAFE",
+      "3,3": "MINE",
+      "5,6": "UNKNOWN",
+      "3,6": "MINE",
+      "5,3": "UNKNOWN",
+      "6,1": "SAFE",
+      "4,1": "MINE",
+      "3,5": "SAFE",
+      "5,2": "UNKNOWN",
+      "5,5": "UNKNOWN",
+      "0,6": "MINE",
+      "2,3": "MINE",
+      "6,0": "SAFE",
+      "6,6": "UNKNOWN",
+      "6,3": "UNKNOWN"
+    },
+    "local_total_safe": 4,
+    "local_total_mine": 8,
+    "local_total_unknown": 9,
+    "local_total_contradiction": false,
+    "enum_status": "BỎ_QUA",
+    "enum_agree": null,
+    "enum_problems": [],
+    "truth_available": true,
+    "truth_problems": [],
+    "truth_sound": true,
+    "truth_valid": true,
+    "truth_errors": []
+  },
+  {
+    "case": "b13_8x8_ngau_nhien",
+    "path": "C:\\Users\\LENOVO\\IntroAI\\tests\\boards\\b13_8x8_ngau_nhien.json",
+    "status": "SAT",
+    "rows": 8,
+    "cols": 8,
+    "unknown_cells": 32,
+    "flags": 0,
+    "total_mines": null,
+    "n_vars": 64,
+    "n_clauses": 177,
+    "clauses_from_clues": 145,
+    "clauses_from_units": 32,
+    "clauses_from_total": 0,
+    "has_total_constraint": false,
+    "sat_calls": 65,
+    "decisions": 150,
+    "propagations": 3439,
+    "pure_literals": 0,
+    "backtracks": 0,
+    "conflicts": 20,
+    "nodes": 215,
+    "max_depth": 4,
+    "time_s": 0.03884,
+    "peak_ram_mb": 0.076853,
+    "models_validated": 45,
+    "safe": 11,
+    "mine": 9,
+    "unknown": 12,
+    "reason": "",
+    "labels": [
+      [
+        0,
+        5,
+        "MINE"
+      ],
+      [
+        0,
+        7,
+        "MINE"
+      ],
+      [
+        1,
+        6,
+        "MINE"
+      ],
+      [
+        1,
+        7,
+        "SAFE"
+      ],
+      [
+        2,
+        0,
+        "SAFE"
+      ],
+      [
+        2,
+        1,
+        "MINE"
+      ],
+      [
+        2,
+        4,
+        "MINE"
+      ],
+      [
+        2,
+        7,
+        "MINE"
+      ],
+      [
+        3,
+        0,
+        "UNKNOWN"
+      ],
+      [
+        3,
+        1,
+        "SAFE"
+      ],
+      [
+        3,
+        3,
+        "MINE"
+      ],
+      [
+        4,
+        0,
+        "UNKNOWN"
+      ],
+      [
+        4,
+        1,
+        "SAFE"
+      ],
+      [
+        5,
+        0,
+        "UNKNOWN"
+      ],
+      [
+        5,
+        1,
+        "SAFE"
+      ],
+      [
+        5,
+        2,
+        "MINE"
+      ],
+      [
+        5,
+        5,
+        "SAFE"
+      ],
+      [
+        5,
+        6,
+        "MINE"
+      ],
+      [
+        6,
+        0,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        1,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        3,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        4,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        5,
+        "SAFE"
+      ],
+      [
+        6,
+        7,
+        "SAFE"
+      ],
+      [
+        7,
+        0,
+        "UNKNOWN"
+      ],
+      [
+        7,
+        1,
+        "UNKNOWN"
+      ],
+      [
+        7,
+        2,
+        "UNKNOWN"
+      ],
+      [
+        7,
+        3,
+        "UNKNOWN"
+      ],
+      [
+        7,
+        4,
+        "UNKNOWN"
+      ],
+      [
+        7,
+        5,
+        "SAFE"
+      ],
+      [
+        7,
+        6,
+        "SAFE"
+      ],
+      [
+        7,
+        7,
+        "SAFE"
+      ]
+    ],
+    "verdicts": [
+      {
+        "cell": [
+          0,
+          5
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (0,5) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          0,
+          7
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (0,7) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          1,
+          6
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (1,6) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          1,
+          7
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (1,7) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          2,
+          0
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (2,0) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          2,
+          1
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (2,1) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          2,
+          4
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (2,4) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          2,
+          7
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (2,7) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          3,
+          0
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (3,0) chưa kết luận được."
+      },
+      {
+        "cell": [
+          3,
+          1
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (3,1) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          3,
+          3
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (3,3) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          4,
+          0
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (4,0) chưa kết luận được."
+      },
+      {
+        "cell": [
+          4,
+          1
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (4,1) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          5,
+          0
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (5,0) chưa kết luận được."
+      },
+      {
+        "cell": [
+          5,
+          1
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (5,1) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          5,
+          2
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (5,2) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          5,
+          5
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (5,5) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          5,
+          6
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (5,6) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          6,
+          0
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,0) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          1
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,1) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          3
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,3) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          4
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,4) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          5
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (6,5) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          6,
+          7
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (6,7) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          7,
+          0
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (7,0) chưa kết luận được."
+      },
+      {
+        "cell": [
+          7,
+          1
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (7,1) chưa kết luận được."
+      },
+      {
+        "cell": [
+          7,
+          2
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (7,2) chưa kết luận được."
+      },
+      {
+        "cell": [
+          7,
+          3
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (7,3) chưa kết luận được."
+      },
+      {
+        "cell": [
+          7,
+          4
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (7,4) chưa kết luận được."
+      },
+      {
+        "cell": [
+          7,
+          5
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (7,5) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          7,
+          6
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (7,6) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          7,
+          7
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (7,7) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      }
+    ],
+    "labels_map": {
+      "0,5": "MINE",
+      "0,7": "MINE",
+      "1,6": "MINE",
+      "1,7": "SAFE",
+      "2,0": "SAFE",
+      "2,1": "MINE",
+      "2,4": "MINE",
+      "2,7": "MINE",
+      "3,0": "UNKNOWN",
+      "3,1": "SAFE",
+      "3,3": "MINE",
+      "4,0": "UNKNOWN",
+      "4,1": "SAFE",
+      "5,0": "UNKNOWN",
+      "5,1": "SAFE",
+      "5,2": "MINE",
+      "5,5": "SAFE",
+      "5,6": "MINE",
+      "6,0": "UNKNOWN",
+      "6,1": "UNKNOWN",
+      "6,3": "UNKNOWN",
+      "6,4": "UNKNOWN",
+      "6,5": "SAFE",
+      "6,7": "SAFE",
+      "7,0": "UNKNOWN",
+      "7,1": "UNKNOWN",
+      "7,2": "UNKNOWN",
+      "7,3": "UNKNOWN",
+      "7,4": "UNKNOWN",
+      "7,5": "SAFE",
+      "7,6": "SAFE",
+      "7,7": "SAFE"
+    },
+    "board": [
+      "00001?3?",
+      "111123??",
+      "??22?22?",
+      "??2?2111",
+      "??221111",
+      "???21??1",
+      "??5???1?",
+      "????????"
+    ],
+    "board_labels": [
+      "00001M3M",
+      "111123MS",
+      "SM22M22M",
+      ".S2M2111",
+      ".S221111",
+      ".SM21SM1",
+      "..5..S1S",
+      ".....SSS"
+    ],
+    "case_note": "Bảng 8x8, 14 mìn, sinh từ ván chơi với seed 2.",
+    "local_safe": 11,
+    "local_mine": 9,
+    "local_unknown": 12,
+    "local_contradiction": false,
+    "local_labels_map": {
+      "4,0": "UNKNOWN",
+      "3,1": "SAFE",
+      "5,1": "SAFE",
+      "0,5": "MINE",
+      "1,6": "MINE",
+      "7,4": "UNKNOWN",
+      "7,1": "UNKNOWN",
+      "7,7": "SAFE",
+      "6,5": "SAFE",
+      "3,0": "UNKNOWN",
+      "3,3": "MINE",
+      "5,0": "UNKNOWN",
+      "5,6": "MINE",
+      "0,7": "MINE",
+      "2,4": "MINE",
+      "2,1": "MINE",
+      "2,7": "MINE",
+      "6,1": "UNKNOWN",
+      "7,0": "UNKNOWN",
+      "6,4": "UNKNOWN",
+      "7,3": "UNKNOWN",
+      "6,7": "SAFE",
+      "7,6": "SAFE",
+      "4,1": "SAFE",
+      "5,2": "MINE",
+      "5,5": "SAFE",
+      "2,0": "SAFE",
+      "1,7": "SAFE",
+      "7,2": "UNKNOWN",
+      "6,0": "UNKNOWN",
+      "7,5": "SAFE",
+      "6,3": "UNKNOWN"
+    },
+    "local_total_safe": 11,
+    "local_total_mine": 9,
+    "local_total_unknown": 12,
+    "local_total_contradiction": false,
+    "enum_status": "BỎ_QUA",
+    "enum_agree": null,
+    "enum_problems": [],
+    "truth_available": true,
+    "truth_problems": [],
+    "truth_sound": true,
+    "truth_valid": true,
+    "truth_errors": []
+  },
+  {
+    "case": "b14_8x8_ngau_nhien_T",
+    "path": "C:\\Users\\LENOVO\\IntroAI\\tests\\boards\\b14_8x8_ngau_nhien_T.json",
+    "status": "SAT",
+    "rows": 8,
+    "cols": 8,
+    "unknown_cells": 21,
+    "flags": 2,
+    "total_mines": 14,
+    "n_vars": 484,
+    "n_clauses": 967,
+    "clauses_from_clues": 65,
+    "clauses_from_units": 43,
+    "clauses_from_total": 859,
+    "has_total_constraint": true,
+    "sat_calls": 43,
+    "decisions": 78,
+    "propagations": 14654,
+    "pure_literals": 2502,
+    "backtracks": 0,
+    "conflicts": 15,
+    "nodes": 121,
+    "max_depth": 3,
+    "time_s": 0.474906,
+    "peak_ram_mb": 0.457112,
+    "models_validated": 28,
+    "safe": 5,
+    "mine": 10,
+    "unknown": 6,
+    "reason": "",
+    "labels": [
+      [
+        1,
+        2,
+        "MINE"
+      ],
+      [
+        2,
+        0,
+        "MINE"
+      ],
+      [
+        2,
+        2,
+        "MINE"
+      ],
+      [
+        3,
+        0,
+        "MINE"
+      ],
+      [
+        3,
+        2,
+        "MINE"
+      ],
+      [
+        4,
+        1,
+        "MINE"
+      ],
+      [
+        5,
+        0,
+        "SAFE"
+      ],
+      [
+        5,
+        1,
+        "MINE"
+      ],
+      [
+        5,
+        2,
+        "SAFE"
+      ],
+      [
+        5,
+        3,
+        "MINE"
+      ],
+      [
+        6,
+        0,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        1,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        2,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        3,
+        "SAFE"
+      ],
+      [
+        6,
+        6,
+        "MINE"
+      ],
+      [
+        7,
+        0,
+        "UNKNOWN"
+      ],
+      [
+        7,
+        1,
+        "UNKNOWN"
+      ],
+      [
+        7,
+        2,
+        "UNKNOWN"
+      ],
+      [
+        7,
+        3,
+        "SAFE"
+      ],
+      [
+        7,
+        5,
+        "SAFE"
+      ],
+      [
+        7,
+        7,
+        "MINE"
+      ]
+    ],
+    "verdicts": [
+      {
+        "cell": [
+          1,
+          2
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (1,2) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          2,
+          0
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (2,0) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          2,
+          2
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (2,2) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          3,
+          0
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (3,0) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          3,
+          2
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (3,2) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          4,
+          1
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (4,1) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          5,
+          0
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (5,0) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          5,
+          1
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (5,1) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          5,
+          2
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (5,2) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          5,
+          3
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (5,3) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          6,
+          0
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,0) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          1
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,1) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          2
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (6,2) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          3
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (6,3) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          6,
+          6
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (6,6) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          7,
+          0
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (7,0) chưa kết luận được."
+      },
+      {
+        "cell": [
+          7,
+          1
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (7,1) chưa kết luận được."
+      },
+      {
+        "cell": [
+          7,
+          2
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (7,2) chưa kết luận được."
+      },
+      {
+        "cell": [
+          7,
+          3
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (7,3) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          7,
+          5
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (7,5) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          7,
+          7
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (7,7) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      }
+    ],
+    "labels_map": {
+      "1,2": "MINE",
+      "2,0": "MINE",
+      "2,2": "MINE",
+      "3,0": "MINE",
+      "3,2": "MINE",
+      "4,1": "MINE",
+      "5,0": "SAFE",
+      "5,1": "MINE",
+      "5,2": "SAFE",
+      "5,3": "MINE",
+      "6,0": "UNKNOWN",
+      "6,1": "UNKNOWN",
+      "6,2": "UNKNOWN",
+      "6,3": "SAFE",
+      "6,6": "MINE",
+      "7,0": "UNKNOWN",
+      "7,1": "UNKNOWN",
+      "7,2": "UNKNOWN",
+      "7,3": "SAFE",
+      "7,5": "SAFE",
+      "7,7": "MINE"
+    },
+    "board": [
+      "01110000",
+      "13?20000",
+      "?5?30000",
+      "?5?20000",
+      "3?421000",
+      "????2221",
+      "????3F?2",
+      "????F?3?"
+    ],
+    "board_labels": [
+      "01110000",
+      "13M20000",
+      "M5M30000",
+      "M5M20000",
+      "3M421000",
+      "SMSM2221",
+      "...S3FM2",
+      "...SFS3M"
+    ],
+    "case_note": "Bảng 8x8, 14 mìn, sinh từ ván chơi với seed 85.",
+    "local_safe": 5,
+    "local_mine": 10,
+    "local_unknown": 6,
+    "local_contradiction": false,
+    "local_labels_map": {
+      "5,1": "MINE",
+      "2,2": "MINE",
+      "6,2": "UNKNOWN",
+      "7,1": "UNKNOWN",
+      "7,7": "MINE",
+      "3,0": "MINE",
+      "5,0": "SAFE",
+      "5,3": "MINE",
+      "1,2": "MINE",
+      "6,1": "UNKNOWN",
+      "7,0": "UNKNOWN",
+      "7,3": "SAFE",
+      "3,2": "MINE",
+      "4,1": "MINE",
+      "5,2": "SAFE",
+      "2,0": "MINE",
+      "7,2": "UNKNOWN",
+      "6,0": "UNKNOWN",
+      "6,6": "MINE",
+      "7,5": "SAFE",
+      "6,3": "SAFE"
+    },
+    "local_total_safe": 5,
+    "local_total_mine": 10,
+    "local_total_unknown": 6,
+    "local_total_contradiction": false,
+    "enum_status": "BỎ_QUA",
+    "enum_agree": null,
+    "enum_problems": [],
+    "truth_available": true,
+    "truth_problems": [],
+    "truth_sound": true,
+    "truth_valid": true,
+    "truth_errors": []
+  },
+  {
+    "case": "b15_9x9_ngau_nhien",
+    "path": "C:\\Users\\LENOVO\\IntroAI\\tests\\boards\\b15_9x9_ngau_nhien.json",
+    "status": "SAT",
+    "rows": 9,
+    "cols": 9,
+    "unknown_cells": 27,
+    "flags": 0,
+    "total_mines": null,
+    "n_vars": 81,
+    "n_clauses": 226,
+    "clauses_from_clues": 172,
+    "clauses_from_units": 54,
+    "clauses_from_total": 0,
+    "has_total_constraint": false,
+    "sat_calls": 55,
+    "decisions": 27,
+    "propagations": 4132,
+    "pure_literals": 0,
+    "backtracks": 0,
+    "conflicts": 20,
+    "nodes": 82,
+    "max_depth": 1,
+    "time_s": 0.043923,
+    "peak_ram_mb": 0.068481,
+    "models_validated": 35,
+    "safe": 6,
+    "mine": 14,
+    "unknown": 7,
+    "reason": "",
+    "labels": [
+      [
+        0,
+        2,
+        "MINE"
+      ],
+      [
+        0,
+        5,
+        "MINE"
+      ],
+      [
+        0,
+        7,
+        "SAFE"
+      ],
+      [
+        0,
+        8,
+        "UNKNOWN"
+      ],
+      [
+        1,
+        8,
+        "MINE"
+      ],
+      [
+        2,
+        0,
+        "MINE"
+      ],
+      [
+        2,
+        1,
+        "MINE"
+      ],
+      [
+        2,
+        6,
+        "MINE"
+      ],
+      [
+        2,
+        8,
+        "UNKNOWN"
+      ],
+      [
+        3,
+        6,
+        "SAFE"
+      ],
+      [
+        3,
+        8,
+        "UNKNOWN"
+      ],
+      [
+        4,
+        0,
+        "MINE"
+      ],
+      [
+        4,
+        4,
+        "MINE"
+      ],
+      [
+        5,
+        4,
+        "MINE"
+      ],
+      [
+        5,
+        5,
+        "SAFE"
+      ],
+      [
+        5,
+        6,
+        "MINE"
+      ],
+      [
+        5,
+        7,
+        "MINE"
+      ],
+      [
+        5,
+        8,
+        "UNKNOWN"
+      ],
+      [
+        6,
+        8,
+        "SAFE"
+      ],
+      [
+        7,
+        0,
+        "MINE"
+      ],
+      [
+        7,
+        1,
+        "MINE"
+      ],
+      [
+        7,
+        8,
+        "UNKNOWN"
+      ],
+      [
+        8,
+        0,
+        "UNKNOWN"
+      ],
+      [
+        8,
+        1,
+        "SAFE"
+      ],
+      [
+        8,
+        2,
+        "SAFE"
+      ],
+      [
+        8,
+        3,
+        "MINE"
+      ],
+      [
+        8,
+        8,
+        "UNKNOWN"
+      ]
+    ],
+    "verdicts": [
+      {
+        "cell": [
+          0,
+          2
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (0,2) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          0,
+          5
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (0,5) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          0,
+          7
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (0,7) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          0,
+          8
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (0,8) chưa kết luận được."
+      },
+      {
+        "cell": [
+          1,
+          8
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (1,8) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          2,
+          0
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (2,0) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          2,
+          1
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (2,1) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          2,
+          6
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (2,6) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          2,
+          8
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (2,8) chưa kết luận được."
+      },
+      {
+        "cell": [
+          3,
+          6
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (3,6) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          3,
+          8
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (3,8) chưa kết luận được."
+      },
+      {
+        "cell": [
+          4,
+          0
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (4,0) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          4,
+          4
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (4,4) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          5,
+          4
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (5,4) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          5,
+          5
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (5,5) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          5,
+          6
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (5,6) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          5,
+          7
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (5,7) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          5,
+          8
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (5,8) chưa kết luận được."
+      },
+      {
+        "cell": [
+          6,
+          8
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (6,8) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          7,
+          0
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (7,0) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          7,
+          1
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (7,1) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          7,
+          8
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (7,8) chưa kết luận được."
+      },
+      {
+        "cell": [
+          8,
+          0
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (8,0) chưa kết luận được."
+      },
+      {
+        "cell": [
+          8,
+          1
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (8,1) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          8,
+          2
+        ],
+        "label": "SAFE",
+        "mine_query": "UNSAT",
+        "safe_query": "SAT",
+        "evidence": "Giả thiết ô (8,2) có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+      },
+      {
+        "cell": [
+          8,
+          3
+        ],
+        "label": "MINE",
+        "mine_query": "SAT",
+        "safe_query": "UNSAT",
+        "evidence": "Giả thiết ô (8,3) sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+      },
+      {
+        "cell": [
+          8,
+          8
+        ],
+        "label": "UNKNOWN",
+        "mine_query": "SAT",
+        "safe_query": "SAT",
+        "evidence": "KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên ô (8,8) chưa kết luận được."
+      }
+    ],
+    "labels_map": {
+      "0,2": "MINE",
+      "0,5": "MINE",
+      "0,7": "SAFE",
+      "0,8": "UNKNOWN",
+      "1,8": "MINE",
+      "2,0": "MINE",
+      "2,1": "MINE",
+      "2,6": "MINE",
+      "2,8": "UNKNOWN",
+      "3,6": "SAFE",
+      "3,8": "UNKNOWN",
+      "4,0": "MINE",
+      "4,4": "MINE",
+      "5,4": "MINE",
+      "5,5": "SAFE",
+      "5,6": "MINE",
+      "5,7": "MINE",
+      "5,8": "UNKNOWN",
+      "6,8": "SAFE",
+      "7,0": "MINE",
+      "7,1": "MINE",
+      "7,8": "UNKNOWN",
+      "8,0": "UNKNOWN",
+      "8,1": "SAFE",
+      "8,2": "SAFE",
+      "8,3": "MINE",
+      "8,8": "UNKNOWN"
+    },
+    "board": [
+      "01?11?1??",
+      "23211223?",
+      "??1001?3?",
+      "331112?2?",
+      "?102?3232",
+      "1102?????",
+      "22111223?",
+      "??211001?",
+      "????1001?"
+    ],
+    "board_labels": [
+      "01M11M1S.",
+      "23211223M",
+      "MM1001M3.",
+      "331112S2.",
+      "M102M3232",
+      "1102MSMM.",
+      "22111223S",
+      "MM211001.",
+      ".SSM1001."
+    ],
+    "case_note": "Bảng 9x9, 17 mìn, sinh từ ván chơi với seed 5.",
+    "local_safe": 5,
+    "local_mine": 13,
+    "local_unknown": 9,
+    "local_contradiction": false,
+    "local_labels_map": {
+      "4,0": "MINE",
+      "5,4": "MINE",
+      "5,7": "MINE",
+      "8,0": "UNKNOWN",
+      "0,2": "MINE",
+      "8,3": "MINE",
+      "0,5": "MINE",
+      "0,8": "UNKNOWN",
+      "2,8": "UNKNOWN",
+      "7,1": "MINE",
+      "6,8": "UNKNOWN",
+      "5,6": "MINE",
+      "3,6": "SAFE",
+      "8,2": "SAFE",
+      "0,7": "SAFE",
+      "8,8": "UNKNOWN",
+      "2,1": "MINE",
+      "1,8": "UNKNOWN",
+      "7,0": "MINE",
+      "4,4": "MINE",
+      "3,8": "UNKNOWN",
+      "5,5": "SAFE",
+      "5,8": "UNKNOWN",
+      "8,1": "SAFE",
+      "2,0": "MINE",
+      "2,6": "MINE",
+      "7,8": "UNKNOWN"
+    },
+    "local_total_safe": 5,
+    "local_total_mine": 13,
+    "local_total_unknown": 9,
+    "local_total_contradiction": false,
+    "enum_status": "BỎ_QUA",
+    "enum_agree": null,
+    "enum_problems": [],
+    "truth_available": true,
+    "truth_problems": [],
+    "truth_sound": true,
+    "truth_valid": true,
+    "truth_errors": []
   }
 ]
