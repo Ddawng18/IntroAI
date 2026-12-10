@@ -1,0 +1,10 @@
+{
+  "name": "b05_2x2_co_F_mau_thuan",
+  "notes": "Ô (0,1) = 1 nhưng có 2 cờ kề → quan sát mâu thuẫn, phải báo UNSAT.",
+  "board": [
+    "F1",
+    "F?"
+  ],
+  "total_mines": 2,
+  "true_mines": null
+}

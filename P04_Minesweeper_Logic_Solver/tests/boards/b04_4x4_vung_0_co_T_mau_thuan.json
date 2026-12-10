@@ -1,0 +1,12 @@
+{
+  "name": "b04_4x4_vung_0_co_T_mau_thuan",
+  "notes": "Cùng quan sát b03 nhưng khai báo T = 1 → KB mâu thuẫn (UNSAT).",
+  "board": [
+    "0000",
+    "0000",
+    "00??",
+    "0000"
+  ],
+  "total_mines": 1,
+  "true_mines": null
+}

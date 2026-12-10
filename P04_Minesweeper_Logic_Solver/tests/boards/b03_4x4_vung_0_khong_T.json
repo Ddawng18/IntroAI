@@ -1,0 +1,12 @@
+{
+  "name": "b03_4x4_vung_0_khong_T",
+  "notes": "Vùng 0 bao quanh: hai ô chưa mở chắc chắn an toàn. Không khai báo T.",
+  "board": [
+    "0000",
+    "0000",
+    "00??",
+    "0000"
+  ],
+  "total_mines": null,
+  "true_mines": []
+}

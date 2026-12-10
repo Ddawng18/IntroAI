@@ -1,0 +1,10 @@
+{
+  "name": "b06_2x2_so_mau_thuan",
+  "notes": "Ô (0,0)=1 và (0,1)=2 cùng nhìn hai ô chưa mở → không thể đồng thời đúng.",
+  "board": [
+    "12",
+    "??"
+  ],
+  "total_mines": 1,
+  "true_mines": null
+}

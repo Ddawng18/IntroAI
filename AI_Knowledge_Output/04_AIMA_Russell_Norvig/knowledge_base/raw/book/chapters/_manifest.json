@@ -1,0 +1,272 @@
+[
+  {
+    "slug": "00_front_matter",
+    "pdf_pages": [
+      1,
+      29
+    ],
+    "desc": "Bìa, lời nói đầu, mục lục tổng quan",
+    "chars": 62791
+  },
+  {
+    "slug": "01_introduction",
+    "pdf_pages": [
+      30,
+      60
+    ],
+    "desc": "Chapter 1. Introduction (book p.1)",
+    "chars": 100666
+  },
+  {
+    "slug": "02_intelligent_agents",
+    "pdf_pages": [
+      61,
+      87
+    ],
+    "desc": "Chapter 2. Intelligent Agents (book p.32)",
+    "chars": 76509
+  },
+  {
+    "slug": "03_solving_problems_by_searching",
+    "pdf_pages": [
+      88,
+      122
+    ],
+    "desc": "Chapter 3. Solving Problems by Searching (book p.59)",
+    "chars": 94541
+  },
+  {
+    "slug": "04_informed_search",
+    "pdf_pages": [
+      123,
+      165
+    ],
+    "desc": "Chapter 4. Informed Search and Exploration (book p.94)",
+    "chars": 122499
+  },
+  {
+    "slug": "05_constraint_satisfaction",
+    "pdf_pages": [
+      166,
+      189
+    ],
+    "desc": "Chapter 5. Constraint Satisfaction Problems (book p.137)",
+    "chars": 70437
+  },
+  {
+    "slug": "06_adversarial_search",
+    "pdf_pages": [
+      190,
+      222
+    ],
+    "desc": "Chapter 6. Adversarial Search (book p.161)",
+    "chars": 91930
+  },
+  {
+    "slug": "07_logical_agents",
+    "pdf_pages": [
+      223,
+      268
+    ],
+    "desc": "Chapter 7. Logical Agents (book p.194)",
+    "chars": 128054
+  },
+  {
+    "slug": "08_first_order_logic",
+    "pdf_pages": [
+      269,
+      300
+    ],
+    "desc": "Chapter 8. First-Order Logic (book p.240)",
+    "chars": 87910
+  },
+  {
+    "slug": "09_inference_fol",
+    "pdf_pages": [
+      301,
+      348
+    ],
+    "desc": "Chapter 9. Inference in First-Order Logic (book p.272)",
+    "chars": 134647
+  },
+  {
+    "slug": "10_knowledge_representation",
+    "pdf_pages": [
+      349,
+      403
+    ],
+    "desc": "Chapter 10. Knowledge Representation (book p.320)",
+    "chars": 166015
+  },
+  {
+    "slug": "11_planning",
+    "pdf_pages": [
+      404,
+      445
+    ],
+    "desc": "Chapter 11. Planning (book p.375)",
+    "chars": 121404
+  },
+  {
+    "slug": "12_planning_real_world",
+    "pdf_pages": [
+      446,
+      490
+    ],
+    "desc": "Chapter 12. Planning and Acting in the Real World (book p.417)",
+    "chars": 131558
+  },
+  {
+    "slug": "13_uncertainty",
+    "pdf_pages": [
+      491,
+      520
+    ],
+    "desc": "Chapter 13. Uncertainty (book p.462)",
+    "chars": 85302
+  },
+  {
+    "slug": "14_probabilistic_reasoning",
+    "pdf_pages": [
+      521,
+      565
+    ],
+    "desc": "Chapter 14. Probabilistic Reasoning (book p.492)",
+    "chars": 122686
+  },
+  {
+    "slug": "15_probabilistic_reasoning_over_time",
+    "pdf_pages": [
+      566,
+      612
+    ],
+    "desc": "Chapter 15. Probabilistic Reasoning over Time (book p.537)",
+    "chars": 131941
+  },
+  {
+    "slug": "16_making_simple_decisions",
+    "pdf_pages": [
+      613,
+      641
+    ],
+    "desc": "Chapter 16. Making Simple Decisions (book p.584)",
+    "chars": 80165
+  },
+  {
+    "slug": "17_making_complex_decisions",
+    "pdf_pages": [
+      642,
+      677
+    ],
+    "desc": "Chapter 17. Making Complex Decisions (book p.613)",
+    "chars": 107344
+  },
+  {
+    "slug": "18_learning_from_observations",
+    "pdf_pages": [
+      678,
+      706
+    ],
+    "desc": "Chapter 18. Learning from Observations (book p.649)",
+    "chars": 83749
+  },
+  {
+    "slug": "19_knowledge_in_learning",
+    "pdf_pages": [
+      707,
+      740
+    ],
+    "desc": "Chapter 19. Knowledge in Learning (book p.678)",
+    "chars": 94004
+  },
+  {
+    "slug": "20_statistical_learning",
+    "pdf_pages": [
+      741,
+      791
+    ],
+    "desc": "Chapter 20. Statistical Learning Methods (book p.712)",
+    "chars": 135227
+  },
+  {
+    "slug": "21_reinforcement_learning",
+    "pdf_pages": [
+      792,
+      818
+    ],
+    "desc": "Chapter 21. Reinforcement Learning (book p.763)",
+    "chars": 79599
+  },
+  {
+    "slug": "22_communication",
+    "pdf_pages": [
+      819,
+      862
+    ],
+    "desc": "Chapter 22. Communication (book p.790)",
+    "chars": 118836
+  },
+  {
+    "slug": "23_probabilistic_language_processing",
+    "pdf_pages": [
+      863,
+      891
+    ],
+    "desc": "Chapter 23. Probabilistic Language Processing (book p.834)",
+    "chars": 90522
+  },
+  {
+    "slug": "24_perception",
+    "pdf_pages": [
+      892,
+      929
+    ],
+    "desc": "Chapter 24. Perception (book p.863)",
+    "chars": 95589
+  },
+  {
+    "slug": "25_robotics",
+    "pdf_pages": [
+      930,
+      975
+    ],
+    "desc": "Chapter 25. Robotics (book p.901)",
+    "chars": 124384
+  },
+  {
+    "slug": "26_philosophical_foundations",
+    "pdf_pages": [
+      976,
+      996
+    ],
+    "desc": "Chapter 26. Philosophical Foundations (book p.947)",
+    "chars": 71251
+  },
+  {
+    "slug": "27_ai_present_and_future",
+    "pdf_pages": [
+      997,
+      1005
+    ],
+    "desc": "Chapter 27. AI: Present and Future (book p.968)",
+    "chars": 23337
+  },
+  {
+    "slug": "28_appendix_a_math",
+    "pdf_pages": [
+      1006,
+      1012
+    ],
+    "desc": "Appendix A. Mathematical background (book p.977)",
+    "chars": 17214
+  },
+  {
+    "slug": "29_appendix_b_notation",
+    "pdf_pages": [
+      1013,
+      1112
+    ],
+    "desc": "Appendix B. Notes on Languages and Algorithms (book p.984) + bibliography + index",
+    "chars": 399123
+  }
+]

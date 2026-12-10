@@ -1,0 +1,30 @@
+{
+  "name": "b08_5x5_ngau_nhien",
+  "notes": "Bàn 5×5 sinh ngẫu nhiên (seed 202), mô phỏng ván đang chơi.",
+  "board": [
+    "00011",
+    "0001?",
+    "11122",
+    "????1",
+    "?????"
+  ],
+  "total_mines": 4,
+  "true_mines": [
+    [
+      1,
+      4
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      2
+    ]
+  ]
+}

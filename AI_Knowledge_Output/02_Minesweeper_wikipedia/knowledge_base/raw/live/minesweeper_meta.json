@@ -1,0 +1,179 @@
+{
+ "batchcomplete": "",
+ "query": {
+  "normalized": [
+   {
+    "from": "Minesweeper_(video_game)",
+    "to": "Minesweeper (video game)"
+   }
+  ],
+  "pages": {
+   "19654433": {
+    "pageid": 19654433,
+    "ns": 0,
+    "title": "Minesweeper (video game)",
+    "revisions": [
+     {
+      "revid": 1387433217,
+      "parentid": 1387432197,
+      "user": "GentleHillRacer",
+      "timestamp": "2026-11-23T22:46:48Z",
+      "size": 21559,
+      "comment": "Reverted 1 edit by [[Special:Contributions/~2026-61659-92|~2026-61659-92]] ([[User talk:~2026-61659-92|talk]]): Rm promotional link"
+     }
+    ],
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2026-11-23T22:46:48Z",
+    "lastrevid": 1387433217,
+    "length": 21559,
+    "categories": [
+     {
+      "ns": 14,
+      "title": "Category:1990 video games"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Articles with short description"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Casual games"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Good articles"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Linux games"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Logic puzzles"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Microsoft games"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Minesweeper (video game)"
+     },
+     {
+      "ns": 14,
+      "title": "Category:NP-complete problems"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Puzzle video games"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Short description is different from Wikidata"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Single-player video games"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Use dmy dates from March 2020"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Video games about bomb disposal"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Wikipedia indefinitely move-protected pages"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Windows games"
+     }
+    ],
+    "images": [
+     {
+      "ns": 6,
+      "title": "File:Cube Minesweeper 3D.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Emoji Minesweeper.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Firefox Hexagon Minesweeper - fr.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Firefox Multiple mines.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Kmines Expert Game with Numbers 1-8.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Minesweeper 9x9 10 example 1.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Minesweeper 9x9 10 example 11.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Minesweeper 9x9 10 example 13.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Minesweeper 9x9 10 example 15.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Minesweeper 9x9 10 example 16.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Minesweeper 9x9 10 example 2.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Minesweeper 9x9 10 example 4.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Minesweeper 9x9 10 example 7.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Minesweeper 9x9 10 example 9.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Minesweeper games2relaxnet.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Symbol support vote.svg"
+     },
+     {
+      "ns": 6,
+      "title": "File:Tentaizu puzzle.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Xbomb triangles.png"
+     }
+    ]
+   }
+  }
+ },
+ "limits": {
+  "categories": 500,
+  "images": 500
+ }
+}

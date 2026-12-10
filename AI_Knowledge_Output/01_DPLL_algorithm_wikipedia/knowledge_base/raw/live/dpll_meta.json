@@ -1,0 +1,123 @@
+{
+ "batchcomplete": "",
+ "query": {
+  "normalized": [
+   {
+    "from": "DPLL_algorithm",
+    "to": "DPLL algorithm"
+   }
+  ],
+  "pages": {
+   "2745094": {
+    "pageid": 2745094,
+    "ns": 0,
+    "title": "DPLL algorithm",
+    "revisions": [
+     {
+      "revid": 1341870655,
+      "parentid": 1341841220,
+      "user": "Jochen Burghardt",
+      "timestamp": "2026-03-05T17:17:30Z",
+      "size": 19380,
+      "comment": "Undid revision [[Special:Diff/1341841220|1341841220]] by [[Special:Contributions/~2026-13386-89|~2026-13386-89]] ([[User talk:~2026-13386-89|talk]]): already linked in lead"
+     }
+    ],
+    "contentmodel": "wikitext",
+    "pagelanguage": "en",
+    "pagelanguagehtmlcode": "en",
+    "pagelanguagedir": "ltr",
+    "touched": "2026-11-28T00:01:27Z",
+    "lastrevid": 1341870655,
+    "length": 19380,
+    "categories": [
+     {
+      "ns": 14,
+      "title": "Category:All articles with unsourced statements"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Articles with example pseudocode"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Articles with short description"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Articles with unsourced statements from December 2023"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Automated theorem proving"
+     },
+     {
+      "ns": 14,
+      "title": "Category:CS1 maint: periodical has ISBN"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Constraint programming"
+     },
+     {
+      "ns": 14,
+      "title": "Category:SAT solvers"
+     },
+     {
+      "ns": 14,
+      "title": "Category:Short description is different from Wikidata"
+     }
+    ],
+    "images": [
+     {
+      "ns": 6,
+      "title": "File:Dpll1.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Dpll10.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Dpll11.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Dpll2.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Dpll3.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Dpll4.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Dpll5.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Dpll6.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Dpll7.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Dpll8.png"
+     },
+     {
+      "ns": 6,
+      "title": "File:Dpll9.png"
+     }
+    ]
+   }
+  }
+ },
+ "limits": {
+  "categories": 500,
+  "images": 500
+ }
+}

@@ -1,0 +1,14 @@
+# P04 — Minesweeper Logic Solver
+#
+# Phần LÕI (Source/, main.py, gui.py, tests/) CHỈ dùng thư viện chuẩn của
+# Python 3.10+ — không cần gói nào để chạy solver và giao diện.
+# Các gói dưới đây chỉ phục vụ biểu đồ, đo RAM, sinh báo cáo, chụp ảnh GUI
+# và kiểm tra font:
+#
+#   pip install -r requirements.txt
+
+matplotlib>=3.7     # vẽ biểu đồ trong outputs/figures (tools/run_experiments.py)
+psutil>=5.9         # đo RSS đỉnh (Source/metrics.py); nếu thiếu, dùng tracemalloc
+python-docx>=1.1    # sinh Report.docx (tools/make_report.py)
+pillow>=10.0        # chụp ảnh giao diện (tools/screenshot_gui.py)
+fonttools>=4.40     # đọc bảng mã Times New Roman (tools/check_fonts.py)
