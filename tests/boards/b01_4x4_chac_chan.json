@@ -1,0 +1,10 @@
+{
+  "name": "b01_4x4_chac_chan",
+  "note": "Bảng 4x4, 3 mìn, sinh từ ván chơi với seed 1.",
+  "board": [
+    "012?",
+    "01?2",
+    "1221",
+    "1?10"
+  ]
+}

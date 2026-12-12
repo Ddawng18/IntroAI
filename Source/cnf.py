@@ -1,196 +1,210 @@
-"""Propositional variable management and CNF encodings for ExactlyK constraints.
+# -*- coding: utf-8 -*-
+"""Công thức dạng chuẩn hội (CNF) và các bộ mã hoá ràng buộc đếm.
 
-Supports:
-1. Subset (binomial) enumeration for small scopes (e.g., <= 8 Minesweeper neighbors).
-2. Sinz (2005) Sequential Counter cardinality encoding for large scopes (e.g., total_mines T).
+Mỗi mệnh đề là một bộ literal, literal là số nguyên: biến k dương là M_k,
+biến k âm là ¬M_k. Một mệnh đề rỗng là mâu thuẫn.
+
+Hai bộ mã hoá được dùng:
+    * liệt kê tập con, chỉ dùng cho ràng buộc ExactlyK quanh một ô đã mở,
+      vì số ô kề tối đa là 8;
+    * bộ đếm tuần tự của Sinz, dùng cho ràng buộc tổng số mìn vì số biến
+      có thể lên tới 900, liệt kê tập con là bất khả thi.
 """
 
-from __future__ import annotations
-
 from itertools import combinations
-from typing import Iterable, Sequence
+from math import comb
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
-Clause = tuple[int, ...]
+Clause = Tuple[int, ...]
+Literal = int
 
 
-class VariableManager:
-    """Bidirectional mapping between variable names and positive DIMACS-style integer IDs."""
+class CNF:
+    """Tập mệnh đề kèm bảng tên biến để in ra cho dễ đọc."""
 
     def __init__(self) -> None:
-        self._name_to_id: dict[str, int] = {}
-        self._id_to_name: dict[int, str] = {}
-        self._primary_ids: set[int] = set()
+        self.nvars = 0
+        self.clauses: List[Clause] = []
+        self.names: Dict[int, str] = {}
+        self.tautologies_skipped = 0
+        self.duplicate_literals_removed = 0
 
-    def get_or_create(self, name: str, primary: bool = True) -> int:
-        vid = self._name_to_id.get(name)
-        if vid is None:
-            vid = len(self._name_to_id) + 1
-            self._name_to_id[name] = vid
-            self._id_to_name[vid] = name
-            if primary:
-                self._primary_ids.add(vid)
+    # ------------------------------------------------------------------
+    def new_var(self, name: Optional[str] = None) -> int:
+        self.nvars += 1
+        vid = self.nvars
+        self.names[vid] = name if name is not None else ("x%d" % vid)
         return vid
 
-    def cell_var(self, row: int, col: int) -> int:
-        return self.get_or_create(f"M_{row}_{col}", primary=True)
+    def add_clause(self, literals: Iterable[int]) -> bool:
+        """Thêm một mệnh đề. Trả về True nếu mệnh đề thực sự được thêm.
 
-    def new_aux(self, name: str) -> int:
-        return self.get_or_create(name, primary=False)
+        Mệnh đề có cả l và ¬l là hằng đúng nên bỏ qua. Literal trùng được
+        gộp lại. Mệnh đề rỗng được giữ nguyên để báo mâu thuẫn.
+        """
+        seen = set()
+        ordered: List[int] = []
+        for lit in literals:
+            if lit == 0:
+                raise ValueError("Literal 0 không hợp lệ.")
+            if lit in seen:
+                self.duplicate_literals_removed += 1
+                continue
+            if -lit in seen:
+                self.tautologies_skipped += 1
+                return False
+            seen.add(lit)
+            ordered.append(lit)
+        self.clauses.append(tuple(ordered))
+        return True
 
-    def var_name(self, vid: int) -> str:
-        return self._id_to_name[abs(vid)]
+    def add_unit(self, literal: int) -> None:
+        self.add_clause([literal])
 
-    def is_primary(self, vid: int) -> bool:
-        return abs(vid) in self._primary_ids
+    def add_contradiction(self) -> None:
+        """Thêm mệnh đề rỗng, tức là khẳng định công thức vô nghiệm."""
+        self.clauses.append(tuple())
 
-    @property
-    def num_variables(self) -> int:
-        return len(self._name_to_id)
+    # ------------------------------------------------------------------
+    def has_empty_clause(self) -> bool:
+        return any(len(c) == 0 for c in self.clauses)
 
-    @property
-    def primary_variable_ids(self) -> set[int]:
-        return set(self._primary_ids)
+    def n_clauses(self) -> int:
+        return len(self.clauses)
 
-    def format_literal(self, lit: int) -> str:
-        name = self._id_to_name.get(abs(lit), f"v{abs(lit)}")
-        return name if lit > 0 else f"¬{name}"
+    def n_literals(self) -> int:
+        return sum(len(c) for c in self.clauses)
 
-    def format_clause(self, clause: Clause) -> str:
+    def solve_clauses(self) -> List[Clause]:
+        """Danh sách mệnh đề đưa cho DPLL, không kèm tên biến."""
+        return list(self.clauses)
+
+    def clause_text(self, clause: Clause) -> str:
         if not clause:
-            return "⊥"
-        return "(" + " ∨ ".join(self.format_literal(lit) for lit in clause) + ")"
+            return "[]"
+        parts = []
+        for lit in clause:
+            name = self.names.get(abs(lit), "x%d" % abs(lit))
+            parts.append(name if lit > 0 else "¬" + name)
+        return "(" + " ∨ ".join(parts) + ")"
+
+    def summary(self) -> str:
+        return "%d biến, %d mệnh đề" % (self.nvars, len(self.clauses))
 
 
-def encode_at_most_k_subset(literals: Sequence[int], k: int) -> list[Clause]:
-    """Encode AtMostK(literals, k) using subset enumeration.
-
-    In every subset of size (k + 1), at least one literal must be False.
-    """
-    n = len(literals)
-    if k < 0:
-        return [()]  # Unsatisfiable
-    if k >= n:
-        return []  # Trivially satisfied
-    if k == 0:
-        return [(-lit,) for lit in literals]
-
-    return [
-        tuple(-lit for lit in combo)
-        for combo in combinations(literals, k + 1)
-    ]
-
-
-def encode_at_least_k_subset(literals: Sequence[int], k: int) -> list[Clause]:
-    """Encode AtLeastK(literals, k) using subset enumeration.
-
-    In every subset of size (n - k + 1), at least one literal must be True.
-    """
-    n = len(literals)
-    if k <= 0:
-        return []  # Trivially satisfied
-    if k > n:
-        return [()]  # Unsatisfiable
-    if k == n:
-        return [(lit,) for lit in literals]
-
-    return [
-        tuple(combo)
-        for combo in combinations(literals, n - k + 1)
-    ]
-
-
-def encode_exactly_k_subset(literals: Sequence[int], k: int) -> list[Clause]:
-    """Encode ExactlyK(literals, k) = AtLeastK(literals, k) ∧ AtMostK(literals, k)."""
-    n = len(literals)
+# ----------------------------------------------------------------------
+# Ràng buộc đếm bằng liệt kê tập con
+# ----------------------------------------------------------------------
+def subset_encoding_size(n: int, k: int) -> int:
+    """Số mệnh đề của ExactlyK khi liệt kê tập con, n biến và k mìn."""
+    if n < 0:
+        raise ValueError("Số biến không âm.")
     if k < 0 or k > n:
-        return [()]
-    if k == 0:
-        return [(-lit,) for lit in literals]
-    if k == n:
-        return [(lit,) for lit in literals]
-
-    clauses = encode_at_least_k_subset(literals, k)
-    clauses.extend(encode_at_most_k_subset(literals, k))
-    return clauses
+        return -1
+    at_most = comb(n, k + 1) if k + 1 <= n else 0
+    at_least = comb(n, n - k + 1) if n - k + 1 <= n else 0
+    return at_most + at_least
 
 
-def encode_at_most_k_sequential(
-    literals: Sequence[int],
-    k: int,
-    vm: VariableManager,
-    tag: str,
-) -> list[Clause]:
-    """Encode AtMostK(literals, k) via Sinz (2005) Sequential Counter in O(n*k) clauses."""
-    n = len(literals)
+def exactly_k_subsets(cnf: CNF, literals: Sequence[int], k: int) -> int:
+    """Mã hoá "đúng k literal đúng" bằng liệt kê tập con.
+
+    Ý tưởng: ít nhất k tương đương "không có tập n-k+1 literal nào cùng sai",
+    nhiều nhất k tương đương "không có tập k+1 literal nào cùng đúng".
+
+    Trả về số mệnh đề đã thêm.
+    """
+    lits = list(literals)
+    n = len(lits)
+    if len(set(abs(l) for l in lits)) != n:
+        raise ValueError("Danh sách literal phải ứng với các biến phân biệt.")
+    if k < 0 or k > n:
+        cnf.add_contradiction()
+        return 1
+
+    before = cnf.n_clauses()
+
+    # Nhiều nhất k: mọi tập k+1 literal không được cùng đúng.
+    if k + 1 <= n:
+        for group in combinations(lits, k + 1):
+            cnf.add_clause([-l for l in group])
+
+    # Ít nhất k: mọi tập n-k+1 literal không được cùng sai.
+    need = n - k + 1
+    if need <= n:
+        for group in combinations(lits, need):
+            cnf.add_clause(list(group))
+
+    return cnf.n_clauses() - before
+
+
+# ----------------------------------------------------------------------
+# Ràng buộc đếm bằng bộ đếm tuần tự (Sinz 2005)
+# ----------------------------------------------------------------------
+def at_most_k_sequential(cnf: CNF, literals: Sequence[int], k: int,
+                         prefix: str = "s") -> int:
+    """Mã hoá "nhiều nhất k literal đúng" theo bộ đếm tuần tự.
+
+    Công thức đúng cho k >= 0. Các trường hợp biên k = 0 và k >= n được xử
+    lý riêng bằng mệnh đề đơn vị hoặc không thêm gì. Với 1 <= k < n, số
+    mệnh đề là 2nk + n - 3k - 1 và số biến phụ là (n-1)k, đúng như bài báo.
+    """
+    lits = list(literals)
+    n = len(lits)
     if k < 0:
-        return [()]
+        cnf.add_contradiction()
+        return 1
     if k >= n:
-        return []
+        return 0
     if k == 0:
-        return [(-lit,) for lit in literals]
+        for lit in lits:
+            cnf.add_clause([-lit])
+        return n
 
-    # Auxiliary variables s[i][j] for i in 1..n-1, j in 1..k
-    # Meaning: if at least j of literals[0..i-1] are True, then s[i][j] must be True.
+    before = cnf.n_clauses()
+    aux: Dict[Tuple[int, int], int] = {}
+
     def s(i: int, j: int) -> int:
-        return vm.new_aux(f"S_{tag}_{i}_{j}")
+        key = (i, j)
+        if key not in aux:
+            aux[key] = cnf.new_var("%s_%d_%d" % (prefix, i, j))
+        return aux[key]
 
-    clauses: list[Clause] = []
-
-    # Base step (i = 1, corresponding to literals[0])
-    clauses.append((-literals[0], s(1, 1)))
+    # Nhóm 1: đầu dãy.
+    cnf.add_clause([-lits[0], s(1, 1)])
     for j in range(2, k + 1):
-        clauses.append((-s(1, j),))
+        cnf.add_clause([-s(1, j)])
 
-    # Inductive steps (i = 2..n-1, corresponding to literals[i - 1])
+    # Nhóm 2: các vị trí ở giữa.
     for i in range(2, n):
-        xi = literals[i - 1]
-        clauses.append((-xi, s(i, 1)))
-        clauses.append((-s(i - 1, 1), s(i, 1)))
+        x = lits[i - 1]
+        cnf.add_clause([-x, s(i, 1)])
+        cnf.add_clause([-s(i - 1, 1), s(i, 1)])
         for j in range(2, k + 1):
-            clauses.append((-xi, -s(i - 1, j - 1), s(i, j)))
-            clauses.append((-s(i - 1, j), s(i, j)))
-        clauses.append((-xi, -s(i - 1, k)))
+            cnf.add_clause([-x, -s(i - 1, j - 1), s(i, j)])
+            cnf.add_clause([-s(i - 1, j), s(i, j)])
+        cnf.add_clause([-x, -s(i - 1, k)])
 
-    # Final element (i = n, corresponding to literals[n - 1])
-    clauses.append((-literals[n - 1], -s(n - 1, k)))
-    return clauses
+    # Nhóm 3: cuối dãy, không được đẩy chữ số thứ k vượt ngưỡng.
+    cnf.add_clause([-lits[n - 1], -s(n - 1, k)])
+
+    return cnf.n_clauses() - before
 
 
-def encode_exactly_k_sequential(
-    literals: Sequence[int],
-    k: int,
-    vm: VariableManager,
-    tag: str,
-) -> list[Clause]:
-    """Encode ExactlyK(literals, k) using Sequential Counter for both bounds.
+def exactly_k_sequential(cnf: CNF, literals: Sequence[int], k: int,
+                         prefix: str = "c") -> int:
+    """Mã hoá "đúng k literal đúng" bằng hai bộ đếm tuần tự.
 
-    Uses duality: AtLeastK(X, k) <=> AtMostK(¬X, n - k).
+    Ít nhất k literal đúng tương đương nhiều nhất n-k literal sai, tức là
+    nhiều nhất n-k literal phủ định đúng. Hai bộ đếm dùng tiền tố khác nhau
+    nên không chia sẻ biến phụ.
     """
-    n = len(literals)
+    lits = list(literals)
+    n = len(lits)
     if k < 0 or k > n:
-        return [()]
-    if k == 0:
-        return [(-lit,) for lit in literals]
-    if k == n:
-        return [(lit,) for lit in literals]
-
-    clauses = encode_at_most_k_sequential(literals, k, vm, tag=f"{tag}_am")
-    negated = [-lit for lit in literals]
-    clauses.extend(encode_at_most_k_sequential(negated, n - k, vm, tag=f"{tag}_al"))
-    return clauses
-
-
-def deduplicate_clauses(clauses: Iterable[Clause]) -> list[Clause]:
-    """Remove duplicate clauses while preserving order."""
-    seen: set[Clause] = set()
-    unique: list[Clause] = []
-    for clause in clauses:
-        # Sort literals inside each clause for canonical deduplication
-        canonical = tuple(sorted(set(clause)))
-        # Skip tautological clauses containing both v and -v
-        if any(-lit in canonical for lit in canonical):
-            continue
-        if canonical not in seen:
-            seen.add(canonical)
-            unique.append(canonical)
-    return unique
+        cnf.add_contradiction()
+        return 1
+    before = cnf.n_clauses()
+    at_most_k_sequential(cnf, lits, k, prefix + "_atmost")
+    at_most_k_sequential(cnf, [-l for l in lits], n - k, prefix + "_atleast")
+    return cnf.n_clauses() - before

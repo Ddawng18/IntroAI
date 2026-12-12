@@ -1,15 +1,5 @@
 __pycache__/
-*.py[cod]
-.DS_Store
-.venv/
-env/
+*.pyc
 .pytest_cache/
-outputs/Report_preview.html
-
-# Local-only submission/report materials (not published)
-Report*.pdf
-Report_*.md
-AUDIT_REPORT.md
-AI_USAGE_NOTES.md
-ROADMAP_*.md
-*.zip
+Report_preview.html
+StudentID1_StudentID2_P04_Minesweeper_Logic_Solver.zip

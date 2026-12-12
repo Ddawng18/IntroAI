@@ -1,0 +1,10 @@
+{
+  "name": "b05_4x4_mau_thuan_co",
+  "note": "Cờ mâu thuẫn: ô (0,1) ghi 1 nhưng có hai cờ kề.",
+  "board": [
+    "F1F?",
+    "????",
+    "????",
+    "????"
+  ]
+}

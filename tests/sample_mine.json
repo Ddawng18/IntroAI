@@ -1,5 +1,0 @@
-{
-  "board": ["1?"],
-  "total_mines": 1,
-  "description_vi": "Ví dụ tối thiểu: ô 1 chỉ có một ô kề chưa mở, nên ô đó là MINE."
-}

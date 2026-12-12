@@ -1,0 +1,10 @@
+{
+  "name": "b03_4x5_con_o_chua_biet",
+  "note": "Bảng 4x5, 5 mìn, sinh từ ván chơi với seed 40.",
+  "board": [
+    "02???",
+    "03F??",
+    "02???",
+    "013??"
+  ]
+}

@@ -1,257 +1,292 @@
-"""Safe Minesweeper entailment via two-query DPLL SAT checks."""
+# -*- coding: utf-8 -*-
+"""Suy diễn an toàn cho từng ô bằng hai lần gọi SAT.
 
-from __future__ import annotations
+Với ô chưa biết x, đặt Q1 = KB ∧ M_x và Q2 = KB ∧ ¬M_x.
+    * Q1 vô nghiệm  => mọi mô hình của KB đều có ¬M_x, nên x an toàn.
+    * Q2 vô nghiệm  => mọi mô hình của KB đều có M_x, nên x chắc chắn có mìn.
+    * cả hai đều đạt => chưa kết luận được, giữ UNKNOWN.
+    * cả hai đều vô nghiệm => bản thân KB đã vô nghiệm.
 
-import json
+Không bao giờ lấy một mô hình bất kỳ rồi đọc giá trị của ô đó ra làm kết luận.
+"""
+
+from dataclasses import dataclass, field
 import time
-from pathlib import Path
-from typing import Any
+from typing import Dict, List, Optional
 
-from Source.dpll import DPLLResult, dpll_solve
-from Source.kb import KnowledgeBase, build_kb
-from Source.metrics import measure_resources
-from Source.models import (
-    BoardInput,
-    CellConclusion,
-    CellEvidence,
-    CellInference,
-    SolverMetrics,
-    SolverOutput,
-    Status,
-    TraceEvent,
-)
+from .board import Board, Cell
+from .dpll import (DPLLSolver, DPLLTimeout, SAT, SolverStats, UNSAT,
+                   formula_satisfied)
+from .knowledge import (KnowledgeBase, MINE, SAFE, UNKNOWN_LABEL,
+                        build_knowledge_base)
+from .metrics import measure
+from .validator import check_mine_layout
+
+STATUS_SAT = "SAT"
+STATUS_UNSAT = "UNSAT"
+STATUS_TIMEOUT = "TIMEOUT"
+STATUS_INVALID = "INVALID"
+
+MAX_NODES = 400000
 
 
-def _extract_primary_assignment(
-    kb: KnowledgeBase,
-    raw_assignment: dict[int, bool] | None,
-) -> dict[str, bool] | None:
-    if raw_assignment is None:
+def _left(deadline: float) -> float:
+    return max(0.001, deadline - time.perf_counter())
+
+
+def _timeout_report(report: "SolveReport", unknown: List[Cell],
+                    budget: float) -> "SolveReport":
+    report.status = STATUS_TIMEOUT
+    report.reason = ("Vượt ngân sách thời gian %.2f giây, dừng trước khi kết "
+                     "luận để không trả lời sai." % budget)
+    report.labels = {cell: UNKNOWN_LABEL for cell in unknown}
+    report.verdicts = []
+    return report
+
+
+@dataclass
+class CellVerdict:
+    """Kết luận cho một ô chưa biết, kèm chứng cứ."""
+
+    cell: Cell
+    label: str
+    mine_query: str
+    safe_query: str
+    evidence: str
+
+    def as_dict(self) -> Dict[str, object]:
+        return {
+            "cell": [self.cell[0], self.cell[1]],
+            "label": self.label,
+            "mine_query": self.mine_query,
+            "safe_query": self.safe_query,
+            "evidence": self.evidence,
+        }
+
+
+@dataclass
+class SolveReport:
+    """Toàn bộ kết quả của một bảng."""
+
+    board: Board
+    status: str
+    labels: Dict[Cell, str] = field(default_factory=dict)
+    verdicts: List[CellVerdict] = field(default_factory=list)
+    reason: str = ""
+    n_vars: int = 0
+    n_clauses: int = 0
+    n_clauses_from_clues: int = 0
+    n_clauses_from_units: int = 0
+    n_clauses_from_total: int = 0
+    has_total_constraint: bool = False
+    sat_calls: int = 0
+    stats: SolverStats = field(default_factory=SolverStats)
+    time_s: float = 0.0
+    peak_ram_mb: float = 0.0
+    models_validated: int = 0
+
+    # ------------------------------------------------------------------
+    def counts(self) -> Dict[str, int]:
+        result = {SAFE: 0, MINE: 0, UNKNOWN_LABEL: 0}
+        for label in self.labels.values():
+            result[label] = result.get(label, 0) + 1
+        return result
+
+    def count_safe(self) -> int:
+        return sum(1 for v in self.labels.values() if v == SAFE)
+
+    def count_mine(self) -> int:
+        return sum(1 for v in self.labels.values() if v == MINE)
+
+    def count_unknown(self) -> int:
+        return sum(1 for v in self.labels.values() if v == UNKNOWN_LABEL)
+
+    def safe_cells(self) -> List[Cell]:
+        return [p for p, v in sorted(self.labels.items()) if v == SAFE]
+
+    def mine_cells(self) -> List[Cell]:
+        return [p for p, v in sorted(self.labels.items()) if v == MINE]
+
+    def unknown_cells_left(self) -> List[Cell]:
+        return [p for p, v in sorted(self.labels.items()) if v == UNKNOWN_LABEL]
+
+    def verdict_of(self, cell: Cell) -> Optional[CellVerdict]:
+        for v in self.verdicts:
+            if v.cell == cell:
+                return v
         return None
-    result: dict[str, bool] = {}
-    for r in range(kb.board.height):
-        for c in range(kb.board.width):
-            vid = kb.vm.cell_var(r, c)
-            if vid in raw_assignment:
-                result[f"M_{r}_{c}"] = raw_assignment[vid]
-            else:
-                # Unconstrained variable (e.g., isolated '?' without total_mines)
-                result[f"M_{r}_{c}"] = False
-    return result
+
+    def as_dict(self) -> Dict[str, object]:
+        counts = self.counts()
+        return {
+            "status": self.status,
+            "rows": self.board.rows,
+            "cols": self.board.cols,
+            "unknown_cells": len(self.board.unknown_cells()),
+            "flags": len(self.board.flagged_cells()),
+            "total_mines": self.board.total_mines,
+            "n_vars": self.n_vars,
+            "n_clauses": self.n_clauses,
+            "clauses_from_clues": self.n_clauses_from_clues,
+            "clauses_from_units": self.n_clauses_from_units,
+            "clauses_from_total": self.n_clauses_from_total,
+            "has_total_constraint": self.has_total_constraint,
+            "sat_calls": self.sat_calls,
+            "decisions": self.stats.decisions,
+            "propagations": self.stats.propagations,
+            "pure_literals": self.stats.pure_literals,
+            "backtracks": self.stats.backtracks,
+            "conflicts": self.stats.conflicts,
+            "nodes": self.stats.nodes,
+            "max_depth": self.stats.max_depth,
+            "time_s": round(self.time_s, 6),
+            "peak_ram_mb": round(self.peak_ram_mb, 6),
+            "models_validated": self.models_validated,
+            "safe": counts[SAFE],
+            "mine": counts[MINE],
+            "unknown": counts[UNKNOWN_LABEL],
+            "reason": self.reason,
+            "labels": [[p[0], p[1], v] for p, v in sorted(self.labels.items())],
+            "verdicts": [v.as_dict() for v in self.verdicts],
+        }
 
 
-def solve_with_dpll(
-    board: BoardInput,
-    timeout_sec: float | None = 30.0,
-    memory_limit_mb: float | None = None,
-    use_pure_literal: bool = True,
-    record_trace: bool = False,
-    save_sat_path: str | Path | None = None,
-) -> tuple[SolverOutput, list[dict[str, bool]]]:
-    """Run DPLL-based entailment on a Minesweeper board.
+def _model_mines(kb: KnowledgeBase, model: Dict[int, bool]) -> List[Cell]:
+    mines = []
+    for cell, var in kb.var_of.items():
+        if model.get(var, False):
+            mines.append(cell)
+    return mines
 
-    Returns:
-        (SolverOutput, witness_models):
-        witness_models is a list of primary-variable assignments returned by SAT calls,
-        which can be checked by the validator in Step 6.
-    """
-    trace_events: list[TraceEvent] = []
-    witness_models: list[dict[str, bool]] = []
-    sat_log: dict[str, Any] = {
-        "board_size": [board.height, board.width],
-        "total_mines": board.total_mines,
-        "base_kb": {},
-        "queries": {},
-    }
 
-    def add_trace(action: str, detail: str, **data: Any) -> None:
-        if record_trace:
-            trace_events.append(
-                TraceEvent(step=len(trace_events) + 1, action=action, detail=detail, data=data)
-            )
+def solve_board(board: Board, time_budget_s: float = 30.0,
+                strict: bool = True) -> SolveReport:
+    """Giải một bảng và trả về nhãn cho từng ô chưa biết."""
+    with measure() as m:
+        report = _solve_inner(board, time_budget_s, strict)
 
-    def remaining_time(deadline: float | None) -> float | None:
-        if deadline is None:
-            return None
-        return max(0.0, deadline - time.perf_counter())
+    report.time_s = m.seconds
+    report.peak_ram_mb = m.peak_ram_mb
+    return report
 
-    with measure_resources() as res:
-        deadline = (time.perf_counter() + timeout_sec) if timeout_sec is not None else None
-        kb = build_kb(board)
-        metrics = SolverMetrics(
-            num_variables=kb.num_variables,
-            num_clauses=kb.num_clauses,
-        )
 
-        add_trace(
-            "build_kb",
-            f"Built KB with {kb.num_variables} variables and {kb.num_clauses} clauses "
-            f"(local={kb.local_encoding}, total_mines={kb.total_mines_encoding}).",
-            num_variables=kb.num_variables,
-            num_clauses=kb.num_clauses,
-        )
+def _solve_inner(board: Board, time_budget_s: float, strict: bool) -> SolveReport:
+    kb = build_knowledge_base(board)
+    unknown = board.unknown_cells()
 
-        # 1. Check direct contradiction during KB construction
-        if kb.has_direct_contradiction:
-            reason = "; ".join(kb.contradiction_reasons) or "Direct contradiction in KB."
-            add_trace("kb_unsat", f"Direct contradiction detected: {reason}")
-            sat_log["base_kb"] = {"status": Status.UNSAT.value, "reason": reason}
-            _maybe_save_sat(save_sat_path, sat_log)
-            final_status = Status.UNSAT
-            error_msg = reason
-            inferences: dict[str, CellInference] = {}
+    report = SolveReport(board=board, status=STATUS_SAT)
+    report.n_vars = kb.n_vars
+    report.n_clauses = kb.n_clauses
+    report.n_clauses_from_clues = kb.clauses_from_clues
+    report.n_clauses_from_units = kb.clauses_from_units
+    report.n_clauses_from_total = kb.clauses_from_total
+    report.has_total_constraint = kb.has_total_constraint
+
+    if kb.contradiction:
+        report.status = STATUS_UNSAT
+        report.reason = kb.contradiction_reason or "KB mâu thuẫn."
+        report.labels = {cell: UNKNOWN_LABEL for cell in unknown}
+        return report
+
+    clauses = kb.cnf.solve_clauses()
+    solver = DPLLSolver(clauses, kb.n_vars)
+    deadline = time.perf_counter() + time_budget_s
+
+    try:
+        base = solver.solve(max_seconds=_left(deadline), max_nodes=MAX_NODES)
+    except DPLLTimeout:
+        return _timeout_report(report, unknown, time_budget_s)
+    report.sat_calls += 1
+    report.stats.merge(base.stats)
+
+    if base.status == UNSAT:
+        report.status = STATUS_UNSAT
+        report.reason = "KB vô nghiệm, không có cách đặt mìn nào khớp các con số."
+        report.labels = {cell: UNKNOWN_LABEL for cell in unknown}
+        return report
+
+    _validate_model(board, kb, base.assignment, "KB", strict)
+    report.models_validated += 1
+
+    labels: Dict[Cell, str] = {}
+    verdicts: List[CellVerdict] = []
+
+    for cell in unknown:
+        if time.perf_counter() > deadline:
+            return _timeout_report(report, unknown, time_budget_s)
+
+        # P04 yêu cầu hai truy vấn SAT cho *mỗi* ô chưa mở. Kể cả ô không
+        # xuất hiện trong mệnh đề nào cũng phải hỏi KB ∧ M và KB ∧ ¬M; khi đó
+        # cả hai đều SAT và kết quả là UNKNOWN (không suy ra bằng cách bỏ qua).
+        r, c = cell
+        lit_mine = kb.literal(r, c, True)
+        lit_safe = kb.literal(r, c, False)
+
+        try:
+            q_mine = solver.solve([lit_mine], max_seconds=_left(deadline),
+                                  max_nodes=MAX_NODES)
+            q_safe = solver.solve([lit_safe], max_seconds=_left(deadline),
+                                  max_nodes=MAX_NODES)
+        except DPLLTimeout:
+            return _timeout_report(report, unknown, time_budget_s)
+        report.sat_calls += 2
+        report.stats.merge(q_mine.stats)
+        report.stats.merge(q_safe.stats)
+
+        mine_possible = q_mine.status == SAT
+        safe_possible = q_safe.status == SAT
+
+        if mine_possible and safe_possible:
+            label = UNKNOWN_LABEL
+        elif mine_possible and not safe_possible:
+            label = MINE
+        elif safe_possible and not mine_possible:
+            label = SAFE
         else:
-            # 2. Check satisfiability of base KB
-            base_res = dpll_solve(
-                kb.clauses,
-                vm=kb.vm,
-                use_pure_literal=use_pure_literal,
-                timeout_sec=remaining_time(deadline),
-                memory_limit_mb=memory_limit_mb,
-                record_trace=record_trace,
-            )
-            metrics.sat_calls += 1
-            metrics.propagations += base_res.propagations
-            metrics.branches += base_res.branches
+            report.status = STATUS_UNSAT
+            report.reason = ("Mâu thuẫn nội bộ: KB vừa không thể có mìn vừa không "
+                             "thể an toàn tại ô (%d,%d)." % (r, c))
+            report.labels = {p: UNKNOWN_LABEL for p in unknown}
+            return report
 
-            if base_res.status != Status.SAT:
-                sat_log["base_kb"] = {"status": base_res.status.value}
-                _maybe_save_sat(save_sat_path, sat_log)
-                add_trace(
-                    "kb_check",
-                    f"Base KB returned {base_res.status.value}. No literals inferred.",
-                    solver_trace=base_res.trace,
-                )
-                error_msg = (
-                    "Knowledge base is unsatisfiable (contradictory clues/flags)."
-                    if base_res.status == Status.UNSAT
-                    else f"Base KB check ended with {base_res.status.value}."
-                )
-                final_status = base_res.status
-                inferences = {}
-            else:
-                base_primary = _extract_primary_assignment(kb, base_res.assignment)
-                if base_primary is not None:
-                    witness_models.append(base_primary)
-                sat_log["base_kb"] = {"status": Status.SAT.value, "assignment": base_primary}
-                add_trace("kb_sat", "Base KB is SAT. Beginning entailment queries for unknown cells.")
+        if mine_possible:
+            _validate_model(board, kb, q_mine.assignment, "KB∧M", strict)
+            report.models_validated += 1
+        if safe_possible:
+            _validate_model(board, kb, q_safe.assignment, "KB∧¬M", strict)
+            report.models_validated += 1
 
-                # 3. Two-query entailment for every unknown '?' cell
-                inferences = {}
-                final_status = Status.SAT
-                error_msg = None
+        labels[cell] = label
+        verdicts.append(CellVerdict(
+            cell=cell,
+            label=label,
+            mine_query=q_mine.status,
+            safe_query=q_safe.status,
+            evidence=_evidence_text(label, cell),
+        ))
 
-                for r, c in kb.unknown_cells:
-                    cell_key = f"({r},{c})"
-                    vid = kb.vm.cell_var(r, c)
-
-                    # Query 1: KB ∧ M_r_c
-                    res_mine: DPLLResult = dpll_solve(
-                        kb.clauses + [(vid,)],
-                        vm=kb.vm,
-                        use_pure_literal=use_pure_literal,
-                        timeout_sec=remaining_time(deadline),
-                        memory_limit_mb=memory_limit_mb,
-                        record_trace=record_trace,
-                    )
-                    metrics.sat_calls += 1
-                    metrics.propagations += res_mine.propagations
-                    metrics.branches += res_mine.branches
-
-                    if res_mine.status in (Status.TIMEOUT, Status.OUT_OF_MEMORY):
-                        final_status = res_mine.status
-                        error_msg = f"Query KB ∧ M_{r}_{c} ended with {res_mine.status.value}."
-                        add_trace("abort", error_msg)
-                        break
-
-                    # Query 2: KB ∧ ¬M_r_c
-                    res_safe: DPLLResult = dpll_solve(
-                        kb.clauses + [(-vid,)],
-                        vm=kb.vm,
-                        use_pure_literal=use_pure_literal,
-                        timeout_sec=remaining_time(deadline),
-                        memory_limit_mb=memory_limit_mb,
-                        record_trace=record_trace,
-                    )
-                    metrics.sat_calls += 1
-                    metrics.propagations += res_safe.propagations
-                    metrics.branches += res_safe.branches
-
-                    if res_safe.status in (Status.TIMEOUT, Status.OUT_OF_MEMORY):
-                        final_status = res_safe.status
-                        error_msg = f"Query KB ∧ ¬M_{r}_{c} ended with {res_safe.status.value}."
-                        add_trace("abort", error_msg)
-                        break
-
-                    mine_model = _extract_primary_assignment(kb, res_mine.assignment)
-                    safe_model = _extract_primary_assignment(kb, res_safe.assignment)
-                    if mine_model is not None:
-                        witness_models.append(mine_model)
-                    if safe_model is not None:
-                        witness_models.append(safe_model)
-
-                    sat_log["queries"][cell_key] = {
-                        "query_mine": res_mine.status.value,
-                        "query_safe": res_safe.status.value,
-                        "mine_witness": mine_model,
-                        "safe_witness": safe_model,
-                    }
-
-                    if res_mine.status == Status.UNSAT and res_safe.status == Status.SAT:
-                        conclusion = CellConclusion.SAFE
-                        reason = f"KB ∧ M_{r}_{c} is UNSAT (proved safe by contradiction)."
-                        proof_trace = res_mine.trace if record_trace else []
-                    elif res_mine.status == Status.SAT and res_safe.status == Status.UNSAT:
-                        conclusion = CellConclusion.MINE
-                        reason = f"KB ∧ ¬M_{r}_{c} is UNSAT (proved mine by contradiction)."
-                        proof_trace = res_safe.trace if record_trace else []
-                    elif res_mine.status == Status.SAT and res_safe.status == Status.SAT:
-                        conclusion = CellConclusion.UNKNOWN
-                        reason = f"Both KB ∧ M_{r}_{c} and KB ∧ ¬M_{r}_{c} are SAT."
-                        proof_trace = []
-                    else:
-                        final_status = Status.UNSAT
-                        error_msg = f"Unexpected double UNSAT on cell {cell_key}."
-                        break
-
-                    inferences[cell_key] = CellInference(
-                        row=r,
-                        col=c,
-                        conclusion=conclusion,
-                        evidence=CellEvidence(
-                            query_mine=res_mine.status.value,
-                            query_safe=res_safe.status.value,
-                            reason=reason,
-                            trace=proof_trace,
-                            kind="SAT_QUERY",
-                        ),
-                    )
-                    add_trace("infer", f"Cell {cell_key} -> {conclusion.value}: {reason}")
-
-                _maybe_save_sat(save_sat_path, sat_log)
-
-    metrics.time_ms = res.time_ms
-    metrics.peak_ram_kb = res.peak_ram_kb
-
-    output = SolverOutput(
-        algorithm="dpll",
-        status=final_status,
-        board_size=(board.height, board.width),
-        total_mines=board.total_mines,
-        inferences=inferences if final_status == Status.SAT else {},
-        metrics=metrics,
-        trace=trace_events,
-        error=error_msg,
-        scope="full_kb",
-        complete=final_status in (Status.SAT, Status.UNSAT),
-        board_unknown_count=len(board.unknown_cells()),
-    )
-    return output, witness_models
+    report.labels = labels
+    report.verdicts = verdicts
+    return report
 
 
-def _maybe_save_sat(path: str | Path | None, sat_log: dict[str, Any]) -> None:
-    if path is None:
-        return
-    out_path = Path(path)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(sat_log, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+def _evidence_text(label: str, cell: Cell) -> str:
+    name = "ô (%d,%d)" % cell
+    if label == MINE:
+        return ("Giả thiết %s sạch làm KB vô nghiệm, nên ô này chắc chắn có mìn."
+                % name)
+    if label == SAFE:
+        return ("Giả thiết %s có mìn làm KB vô nghiệm, nên ô này chắc chắn an toàn."
+                % name)
+    return ("KB ∧ M đạt và KB ∧ ¬M cũng đạt, nên %s chưa kết luận được."
+            % name)
+
+
+def _validate_model(board: Board, kb: KnowledgeBase,
+                    model: Dict[int, bool], tag: str, strict: bool) -> None:
+    mines = _model_mines(kb, model)
+    errors = check_mine_layout(board, mines)
+    if not formula_satisfied(kb.cnf.solve_clauses(), model):
+        errors.append("Mô hình không làm đúng toàn bộ mệnh đề của KB.")
+    if errors and strict:
+        raise RuntimeError("Mô hình %s không hợp lệ: %s" % (tag, "; ".join(errors)))
