@@ -1,0 +1,11 @@
+{
+  "name": "b07_5x5_ngau_nhien",
+  "note": "Bảng 5x5, 6 mìn, sinh từ ván chơi với seed 78.",
+  "board": [
+    "012??",
+    "13?4?",
+    "?4???",
+    "13???",
+    "01???"
+  ]
+}

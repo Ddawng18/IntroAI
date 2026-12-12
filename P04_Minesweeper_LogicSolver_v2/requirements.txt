@@ -1,0 +1,8 @@
+# Phần lõi của đồ án chỉ cần Python 3.10 trở lên.
+# Các gói dưới đây chỉ phục vụ kiểm thử, vẽ biểu đồ và tạo báo cáo.
+
+pytest>=8.0          # chạy bộ kiểm thử trong tests/
+matplotlib>=3.8      # vẽ biểu đồ cho báo cáo
+python-docx>=1.1     # tạo Report.docx
+pywin32>=306         # chuyển Report.docx sang Report.pdf trên Windows
+pypdf>=4.0           # kiểm tra lại Report.pdf

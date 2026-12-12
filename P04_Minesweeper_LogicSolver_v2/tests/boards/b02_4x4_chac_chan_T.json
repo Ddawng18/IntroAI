@@ -1,0 +1,11 @@
+{
+  "name": "b02_4x4_chac_chan_T",
+  "note": "Bảng 4x4, 4 mìn, sinh từ ván chơi với seed 7.",
+  "board": [
+    "02??",
+    "14?3",
+    "1??2",
+    "122?"
+  ],
+  "total_mines": 4
+}
