@@ -189,9 +189,3 @@ Số liệu đầy đủ nằm trong `outputs/results.json` và `outputs/summary
 - Chương trình xử lý từng bảng tĩnh, không mô phỏng một ván chơi liên tiếp.
 - Cờ `F` được xem là mìn đã xác thực theo quy ước của đề.
 - Bộ nhớ đỉnh đo bằng `tracemalloc`, nên chỉ phản ánh phần Python cấp phát.
-
-## Ghi chú
-
-Repo công khai không chứa báo cáo, DOCX, PDF, ZIP nộp bài, báo cáo kiểm tra nội
-bộ hoặc ghi chú AI. Các tệp đó được giữ ngoài repo để tránh lẫn tài liệu nội bộ
-với mã nguồn.
